@@ -5,7 +5,7 @@
 
 use std::cell::Cell;
 use std::f32::consts::TAU;
-use std::sync::mpsc::{self, Receiver, Sender};
+use std::sync::mpsc::{self, Receiver, Sender, TryRecvError};
 use std::thread;
 
 use gtk::glib;
@@ -86,7 +86,7 @@ fn run(received: &Receiver<Message>) {
     }
 }
 
-/// Plays until there is nothing left to hear.
+/// Plays until there is nothing left to hear, or the speaker is gone.
 fn sound(mixer: &mut Mixer, received: &Receiver<Message>) -> Result<(), PAErr> {
     let spec = Spec {
         format: Format::S16le,
@@ -112,8 +112,12 @@ fn sound(mixer: &mut Mixer, received: &Receiver<Message>) -> Result<(), PAErr> {
         Some(&buffer),
     )?;
     while !mixer.is_silent() {
-        for message in received.try_iter() {
-            mixer.take(message);
+        loop {
+            match received.try_recv() {
+                Ok(message) => mixer.take(message),
+                Err(TryRecvError::Empty) => break,
+                Err(TryRecvError::Disconnected) => return Ok(()),
+            }
         }
         stream.write(&mixer.mix())?;
     }

@@ -161,9 +161,11 @@ impl Ui {
         );
         pause_button.set_action_name(Some("win.pause"));
         pause_button.set_focus_on_click(false);
-        let mute_button =
-            big_gtk_kit::tooltip::icon_button("audio-volume-high-symbolic", &tr("Mute"), &["flat"]);
-        mute_button.add_css_class("image-button");
+        let mute_button = big_gtk_kit::tooltip::icon_button(
+            "audio-volume-high-symbolic",
+            &tr("Mute"),
+            &["flat", "image-button"],
+        );
         mute_button.set_action_name(Some("win.mute"));
         mute_button.set_focus_on_click(false);
         let menu_button =

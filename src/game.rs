@@ -406,7 +406,10 @@ impl Game {
         self.hold_used = false;
         self.spawn_next();
         if landing.powers.contains(&Distro::Arch) {
-            self.next = Distro::draw(&mut self.chance);
+            let swapped = self.next;
+            while self.next == swapped {
+                self.next = Distro::draw(&mut self.chance);
+            }
         }
         if landing.powers.contains(&Distro::OpenSuse) {
             self.next = Distro::BigLinux;
