@@ -111,12 +111,17 @@ mod imp {
             let left = (widget.width() - cell * WIDTH as i32) / 2;
             let top = (widget.height() - cell * HEIGHT as i32) / 2;
             snapshot.translate(&graphene::Point::new(left as f32, top as f32));
-            let bounds = area(0, 0, WIDTH, HEIGHT, cell);
-            snapshot.push_clip(&bounds);
-            snapshot.append_color(&BACKGROUND, &bounds);
-            draw_lines(snapshot, cell);
+            snapshot.push_clip(&area(0, 0, WIDTH, HEIGHT, cell));
+            self.draw_game(snapshot, &game.borrow(), cell);
+            self.draw_effects(snapshot, cell);
+            snapshot.pop();
+        }
+    }
 
-            let game = game.borrow();
+    impl Board {
+        pub(super) fn draw_game(&self, snapshot: &gtk::Snapshot, game: &Game, cell: i32) {
+            snapshot.append_color(&BACKGROUND, &area(0, 0, WIDTH, HEIGHT, cell));
+            draw_lines(snapshot, cell);
             for (row, blocks) in game.grid().iter().enumerate() {
                 for (column, block) in blocks.iter().enumerate() {
                     if let Some(distro) = *block {
@@ -130,12 +135,8 @@ mod imp {
                     self.draw_block(snapshot, game.piece().distro, position, cell);
                 }
             }
-            self.draw_effects(snapshot, cell);
-            snapshot.pop();
         }
-    }
 
-    impl Board {
         fn draw_block(
             &self,
             snapshot: &gtk::Snapshot,
@@ -160,7 +161,7 @@ mod imp {
             draw_layout(snapshot, layout, &SYMBOL, x as f32, y as f32);
         }
 
-        fn layout(&self, text: &str, pixels: f64) -> pango::Layout {
+        pub(super) fn layout(&self, text: &str, pixels: f64) -> pango::Layout {
             let layout = self.obj().create_pango_layout(Some(text));
             let mut font = pango::FontDescription::new();
             font.set_weight(pango::Weight::Bold);
@@ -240,7 +241,7 @@ fn draw_ghost(snapshot: &gtk::Snapshot, ghost: Piece, cell: i32) {
     }
 }
 
-fn draw_layout(
+pub fn draw_layout(
     snapshot: &gtk::Snapshot,
     layout: &pango::Layout,
     color: &gdk::RGBA,
@@ -268,6 +269,16 @@ impl Board {
         board.update_property(&[gtk::accessible::Property::Label(&tr("Game board"))]);
         board.imp().game.replace(Some(game));
         board
+    }
+
+    /// The grid and its pieces without the effects, at the origin of `snapshot`.
+    pub fn draw_game(&self, snapshot: &gtk::Snapshot, game: &Game, cell: i32) {
+        self.imp().draw_game(snapshot, game, cell);
+    }
+
+    /// Bold text `pixels` high, in the board's font.
+    pub fn layout(&self, text: &str, pixels: f64) -> pango::Layout {
+        self.imp().layout(text, pixels)
     }
 
     /// Starts an effect. Frames are asked for only while one moves.

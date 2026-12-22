@@ -2,6 +2,7 @@
 
 mod block;
 mod board;
+mod card;
 mod game;
 mod scores;
 mod translation;

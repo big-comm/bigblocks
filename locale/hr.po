@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigblocks\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
-"POT-Creation-Date: 2026-12-22 13:50-0300\n"
+"POT-Creation-Date: 2026-12-22 14:41-0300\n"
 "PO-Revision-Date: 2026-12-22 13:50-0300\n"
 "Last-Translator: BigCommunity\n"
 "Language-Team: BigCommunity\n"
@@ -21,6 +21,23 @@ msgstr ""
 msgid "Game board"
 msgstr "Ploča za igru"
 
+#: src/card.rs src/window.rs
+msgid "Score"
+msgstr "Bodovi"
+
+#: src/card.rs src/window.rs
+msgid "Level"
+msgstr "Razina"
+
+#: src/card.rs src/window.rs
+msgid "Lines"
+msgstr "Redovi"
+
+#. Translators: longest run of pieces in a row that cleared lines.
+#: src/card.rs src/window.rs
+msgid "Max Combo"
+msgstr "Maks. combo"
+
 #: src/window.rs
 msgid "Paused"
 msgstr "Pauzirano"
@@ -33,11 +50,6 @@ msgstr "Figure"
 #: src/window.rs
 msgid "Perfect Clears"
 msgstr "Savršena čišćenja"
-
-#. Translators: longest run of pieces in a row that cleared lines.
-#: src/window.rs
-msgid "Max Combo"
-msgstr "Maks. combo"
 
 #. Translators: times the BigLinux power was used.
 #: src/window.rs
@@ -53,20 +65,13 @@ msgid "Game Over"
 msgstr "Kraj igre"
 
 #: src/window.rs
-msgid "Score"
-msgstr "Bodovi"
-
-#: src/window.rs
-msgid "Level"
-msgstr "Razina"
-
-#: src/window.rs
-msgid "Lines"
-msgstr "Redovi"
-
-#: src/window.rs
 msgid "Play Again"
 msgstr "Igraj ponovno"
+
+#. Translators: verb: opens the picture of the score to share it.
+#: src/window.rs
+msgid "Share"
+msgstr "Podijeli"
 
 #: src/window.rs
 msgid "Pause"
@@ -160,6 +165,18 @@ msgstr "_Da"
 #: src/window.rs
 msgid "Top 5 Scores"
 msgstr "5 najboljih rezultata"
+
+#: src/window.rs
+msgid "Copy Image"
+msgstr "Kopiraj sliku"
+
+#: src/window.rs
+msgid "Image Copied"
+msgstr "Slika kopirana"
+
+#: src/window.rs
+msgid "Share Your Score"
+msgstr "Podijelite svoje bodove"
 
 #: src/window.rs
 msgid "Move"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigblocks\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
-"POT-Creation-Date: 2026-12-22 13:50-0300\n"
+"POT-Creation-Date: 2026-12-22 14:41-0300\n"
 "PO-Revision-Date: 2026-12-22 13:50-0300\n"
 "Last-Translator: BigCommunity\n"
 "Language-Team: BigCommunity\n"
@@ -20,6 +20,23 @@ msgstr ""
 msgid "Game board"
 msgstr "Ταμπλό παιχνιδιού"
 
+#: src/card.rs src/window.rs
+msgid "Score"
+msgstr "Σκορ"
+
+#: src/card.rs src/window.rs
+msgid "Level"
+msgstr "Επίπεδο"
+
+#: src/card.rs src/window.rs
+msgid "Lines"
+msgstr "Γραμμές"
+
+#. Translators: longest run of pieces in a row that cleared lines.
+#: src/card.rs src/window.rs
+msgid "Max Combo"
+msgstr "Μέγ. κόμπο"
+
 #: src/window.rs
 msgid "Paused"
 msgstr "Σε παύση"
@@ -32,11 +49,6 @@ msgstr "Κομμάτια"
 #: src/window.rs
 msgid "Perfect Clears"
 msgstr "Τέλεια καθαρίσματα"
-
-#. Translators: longest run of pieces in a row that cleared lines.
-#: src/window.rs
-msgid "Max Combo"
-msgstr "Μέγ. κόμπο"
 
 #. Translators: times the BigLinux power was used.
 #: src/window.rs
@@ -52,20 +64,13 @@ msgid "Game Over"
 msgstr "Τέλος παιχνιδιού"
 
 #: src/window.rs
-msgid "Score"
-msgstr "Σκορ"
-
-#: src/window.rs
-msgid "Level"
-msgstr "Επίπεδο"
-
-#: src/window.rs
-msgid "Lines"
-msgstr "Γραμμές"
-
-#: src/window.rs
 msgid "Play Again"
 msgstr "Παίξτε ξανά"
+
+#. Translators: verb: opens the picture of the score to share it.
+#: src/window.rs
+msgid "Share"
+msgstr "Κοινοποίηση"
 
 #: src/window.rs
 msgid "Pause"
@@ -158,6 +163,18 @@ msgstr "_Ναι"
 #: src/window.rs
 msgid "Top 5 Scores"
 msgstr "5 κορυφαία σκορ"
+
+#: src/window.rs
+msgid "Copy Image"
+msgstr "Αντιγραφή εικόνας"
+
+#: src/window.rs
+msgid "Image Copied"
+msgstr "Η εικόνα αντιγράφηκε"
+
+#: src/window.rs
+msgid "Share Your Score"
+msgstr "Κοινοποιήστε το σκορ σας"
 
 #: src/window.rs
 msgid "Move"
