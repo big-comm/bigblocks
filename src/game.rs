@@ -165,7 +165,7 @@ pub struct Landing {
 
 pub struct Game {
     grid: [[Option<Block>; WIDTH]; HEIGHT],
-    /// Apart from `chance`, so what a player does never changes the pieces of a daily game.
+    /// Apart from `chance`, so a power that rolls does not shift the pieces dealt after it.
     pieces_dice: Dice,
     chance: Dice,
     piece: Piece,
@@ -179,6 +179,8 @@ pub struct Game {
     pub power: u32,
     pub pieces: u32,
     pub perfect_clears: u32,
+    /// By a perfect clear or by the BigLinux Power.
+    pub emptied_board: bool,
     pub max_combo: u32,
     pub power_uses: u32,
     pub blasts: u32,
@@ -219,6 +221,7 @@ impl Game {
             power: 0,
             pieces: 1,
             perfect_clears: 0,
+            emptied_board: false,
             max_combo: 0,
             power_uses: 0,
             blasts: 0,
@@ -367,8 +370,13 @@ impl Game {
         self.power = 0;
         self.power_uses += 1;
         self.grid[HEIGHT - POWER_ROWS..].fill([None; WIDTH]);
+        self.emptied_board |= self.is_empty();
         self.score += 500 * self.level;
         true
+    }
+
+    fn is_empty(&self) -> bool {
+        self.grid.iter().flatten().all(Option::is_none)
     }
 
     fn fits(&self, piece: Piece) -> bool {
@@ -404,13 +412,13 @@ impl Game {
             }
         }
         self.hold_used = false;
-        self.spawn_next();
         if landing.powers.contains(&Distro::Arch) {
             let swapped = self.next;
             while self.next == swapped {
                 self.next = Distro::draw(&mut self.chance);
             }
         }
+        self.spawn_next();
         if landing.powers.contains(&Distro::OpenSuse) {
             self.next = Distro::BigLinux;
         }
@@ -504,7 +512,8 @@ impl Game {
         self.max_combo = self.max_combo.max(self.combo);
         self.power = (self.power + count * POWER_PER_LINE).min(FULL_POWER);
 
-        let perfect = self.grid.iter().flatten().all(Option::is_none);
+        let perfect = self.is_empty();
+        self.emptied_board |= perfect;
         if perfect {
             self.score += 1000 * self.level;
             self.perfect_clears += 1;
@@ -704,6 +713,7 @@ mod tests {
         };
         let (game, powers) = dropped("DDDD##....");
         assert_eq!(powers, [Distro::Debian, Distro::Arch]);
+        assert_ne!(game.piece.distro, Distro::Ubuntu);
         assert_eq!(game.drop_interval(), Duration::from_secs(2));
         assert_eq!(game.slow_falls, 5);
 

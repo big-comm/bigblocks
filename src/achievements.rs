@@ -86,7 +86,7 @@ impl Achievement {
             Self::Rebooted => game.solved_panics > 0,
             Self::YesHead => game.max_combo >= 5,
             Self::SudoAgain => game.power_uses >= 2,
-            Self::RemoveAll => game.perfect_clears > 0,
+            Self::RemoveAll => game.emptied_board,
             Self::Uptime => game.level >= 5,
             Self::DistroHopper => game.has_seen_every_power(),
             Self::CronJob => daily && game.is_over(),

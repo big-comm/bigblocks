@@ -79,15 +79,21 @@ fn run(received: &Receiver<Message>) {
         if mixer.is_silent() {
             continue;
         }
-        if let Err(error) = sound(&mut mixer, received) {
-            glib::g_warning!("bigblocks", "No sound: {error}");
-            return;
+        let stream = match open() {
+            Ok(stream) => stream,
+            Err(error) => {
+                glib::g_warning!("bigblocks", "No sound: {error}");
+                return;
+            }
+        };
+        // The server may be restarting: the next message opens another stream.
+        if let Err(error) = sound(&stream, &mut mixer, received) {
+            glib::g_warning!("bigblocks", "Sound interrupted: {error}");
         }
     }
 }
 
-/// Plays until there is nothing left to hear, or the speaker is gone.
-fn sound(mixer: &mut Mixer, received: &Receiver<Message>) -> Result<(), PAErr> {
+fn open() -> Result<Simple, PAErr> {
     let spec = Spec {
         format: Format::S16le,
         channels: 1,
@@ -101,7 +107,7 @@ fn sound(mixer: &mut Mixer, received: &Receiver<Message>) -> Result<(), PAErr> {
         minreq: chunk_bytes,
         fragsize: u32::MAX,
     };
-    let stream = Simple::new(
+    Simple::new(
         None,
         "Big Blocks",
         Direction::Playback,
@@ -110,7 +116,11 @@ fn sound(mixer: &mut Mixer, received: &Receiver<Message>) -> Result<(), PAErr> {
         &spec,
         None,
         Some(&buffer),
-    )?;
+    )
+}
+
+/// Plays until there is nothing left to hear, or the speaker is gone.
+fn sound(stream: &Simple, mixer: &mut Mixer, received: &Receiver<Message>) -> Result<(), PAErr> {
     while !mixer.is_silent() {
         loop {
             match received.try_recv() {

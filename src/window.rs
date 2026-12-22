@@ -418,10 +418,11 @@ impl Ui {
     fn celebrate(&self, landing: &Landing) {
         if landing.panic {
             self.sound(Sound::Panic);
-            self.say(&tr("KERNEL PANIC!"), FIRE, HEIGHT - 5);
         }
         let Some(&first) = landing.cleared.first() else {
-            if !landing.panic {
+            if landing.panic {
+                self.say(&tr("KERNEL PANIC!"), FIRE, HEIGHT - 5);
+            } else {
                 self.sound(Sound::Land);
             }
             return;
@@ -466,6 +467,9 @@ impl Ui {
         if landing.level_up {
             let text = tr("LEVEL {level}!").replace("{level}", &level.to_string());
             messages.push((text, LIME));
+        }
+        if landing.panic {
+            messages.push((tr("KERNEL PANIC!"), FIRE));
         }
         // They pile up from the cleared row, or from lower when that one is near the top.
         let lowest = first.max(messages.len());
