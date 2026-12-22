@@ -106,7 +106,7 @@ impl Ui {
         let pause_button = big_gtk_kit::tooltip::icon_button(
             "media-playback-pause-symbolic",
             &tr("Pause"),
-            &["flat"],
+            &["flat", "image-button"],
         );
         pause_button.set_action_name(Some("win.pause"));
         pause_button.set_focus_on_click(false);
@@ -184,7 +184,7 @@ impl Ui {
         self.menu_button.connect_active_notify(move |menu| {
             if let Some(ui) = ui.upgrade() {
                 ui.refresh();
-                if !menu.is_active() && ui.phase.get() == Phase::Playing {
+                if !menu.is_active() && ui.phase.get() != Phase::Start {
                     ui.board.grab_focus();
                 }
             }
@@ -192,14 +192,14 @@ impl Ui {
 
         let keys = gtk::EventControllerKey::new();
         let ui = Rc::downgrade(self);
-        keys.connect_key_pressed(move |_, key, _, modifiers| {
+        keys.connect_key_pressed(move |_, key, keycode, modifiers| {
             let shortcut = modifiers.intersects(
                 gdk::ModifierType::CONTROL_MASK
                     | gdk::ModifierType::ALT_MASK
                     | gdk::ModifierType::SUPER_MASK,
             );
             match ui.upgrade() {
-                Some(ui) if !shortcut && !ui.is_suspended() => ui.press(key),
+                Some(ui) if !shortcut && !ui.is_suspended() => ui.press(latin(key, keycode)),
                 _ => glib::Propagation::Proceed,
             }
         });
@@ -383,6 +383,13 @@ impl Ui {
             "play"
         };
         self.pages.set_visible_child_name(page);
+        let (icon, label) = if phase == Phase::Paused {
+            ("media-playback-start-symbolic", tr("Continue"))
+        } else {
+            ("media-playback-pause-symbolic", tr("Pause"))
+        };
+        self.pause_button.set_icon_name(icon);
+        big_gtk_kit::tooltip::name_control(&self.pause_button, &label);
         if phase != Phase::Start {
             self.board.grab_focus();
         }
@@ -393,9 +400,8 @@ impl Ui {
     fn refresh(self: &Rc<Self>) {
         let phase = self.phase.get();
         let game = self.game.borrow();
-        self.pause_button.set_visible(phase != Phase::Start);
-        self.window
-            .action_set_enabled("win.pause", matches!(phase, Phase::Playing | Phase::Paused));
+        self.pause_button
+            .set_visible(matches!(phase, Phase::Playing | Phase::Paused));
         self.pause_veil.root.set_visible(phase == Phase::Paused);
         self.over_veil.root.set_visible(phase == Phase::Over);
         self.pause_veil.set_values([
@@ -460,7 +466,7 @@ impl Ui {
 
         let window = self.window.downgrade();
         alert.choose(move |response| {
-            // The kit asks the next question on this same dialog.
+            // `Alert` asks its next question on this same dialog.
             if let Some(dialog) = keys.widget() {
                 dialog.remove_controller(&keys);
             }
@@ -638,6 +644,24 @@ fn start_page() -> gtk::ScrolledWindow {
         .hscrollbar_policy(gtk::PolicyType::Never)
         .child(&clamp)
         .build()
+}
+
+/// The game's key at the same place on a keyboard that types another alphabet.
+fn latin(key: gdk::Key, keycode: u32) -> gdk::Key {
+    let last_latin_letter = '\u{24f}';
+    if key
+        .to_unicode()
+        .is_none_or(|typed| typed <= last_latin_letter)
+    {
+        return key;
+    }
+    match keycode {
+        28 => gdk::Key::t,
+        33 => gdk::Key::p,
+        52 => gdk::Key::z,
+        54 => gdk::Key::c,
+        _ => key,
+    }
 }
 
 /// The letter that stands after the underscore of a button's label.

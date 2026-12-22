@@ -2,6 +2,7 @@
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use std::time::Duration;
 
 use adw::prelude::*;
 use adw::subclass::prelude::*;
@@ -269,32 +270,48 @@ impl Board {
         board
     }
 
-    /// Starts an effect. Frames are asked for only while one runs.
+    /// Starts an effect. Frames are asked for only while one moves.
     pub fn play(&self, effect: Effect) {
         let imp = self.imp();
         let Some(clock) = self.frame_clock() else {
             return;
         };
+        let duration = Duration::from_micros(effect.duration().unsigned_abs());
         imp.effects.borrow_mut().push(Running {
             effect,
             started: clock.frame_time(),
         });
+        if !adw::is_animations_enabled(self) {
+            self.queue_draw();
+            let board = self.downgrade();
+            glib::timeout_add_local_once(duration, move || {
+                if let Some(board) = board.upgrade() {
+                    board.drop_finished(glib::monotonic_time());
+                }
+            });
+            return;
+        }
         if imp.ticking.replace(true) {
             return;
         }
         self.add_tick_callback(|board, clock| {
+            board.drop_finished(clock.frame_time());
             let imp = board.imp();
-            let now = clock.frame_time();
-            let mut effects = imp.effects.borrow_mut();
-            effects.retain(|running| now - running.started < running.effect.duration());
-            board.queue_draw();
-            if effects.is_empty() {
+            if imp.effects.borrow().is_empty() {
                 imp.ticking.set(false);
                 glib::ControlFlow::Break
             } else {
                 glib::ControlFlow::Continue
             }
         });
+    }
+
+    fn drop_finished(&self, now: i64) {
+        self.imp()
+            .effects
+            .borrow_mut()
+            .retain(|running| now - running.started < running.effect.duration());
+        self.queue_draw();
     }
 
     pub fn clear_effects(&self) {

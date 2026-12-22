@@ -1,10 +1,4 @@
 //! Big Blocks: a falling-block puzzle with Linux distributions for pieces.
-//!
-//! - `game`: the rules
-//! - `scores`: the five best scores on disk
-//! - `translation`: the text people read, in their language
-//! - `block`, `board`: what is painted
-//! - `window`: the pages, the keyboard and the clock that drives a game
 
 mod block;
 mod board;
