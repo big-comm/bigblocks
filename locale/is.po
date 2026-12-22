@@ -1,0 +1,300 @@
+# Icelandic translations for bigblocks package.
+# Copyright (C) 2026 THE bigblocks'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the bigblocks package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bigblocks\n"
+"Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
+"POT-Creation-Date: 2026-12-22 13:50-0300\n"
+"PO-Revision-Date: 2026-12-22 13:50-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: is\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n%10!=1 || n%100==11);\n"
+
+#: src/board.rs
+msgid "Game board"
+msgstr "Leikflötur"
+
+#: src/window.rs
+msgid "Paused"
+msgstr "Í bið"
+
+#: src/window.rs
+msgid "Pieces"
+msgstr "Kubbar"
+
+#. Translators: times a clear left the board empty.
+#: src/window.rs
+msgid "Perfect Clears"
+msgstr "Fullar hreinsanir"
+
+#. Translators: longest run of pieces in a row that cleared lines.
+#: src/window.rs
+msgid "Max Combo"
+msgstr "Mesta keðja"
+
+#. Translators: times the BigLinux power was used.
+#: src/window.rs
+msgid "Super Uses"
+msgstr "Ofurkraftur notaður"
+
+#: src/window.rs
+msgid "Continue"
+msgstr "Halda áfram"
+
+#: src/window.rs
+msgid "Game Over"
+msgstr "Leik lokið"
+
+#: src/window.rs
+msgid "Score"
+msgstr "Stig"
+
+#: src/window.rs
+msgid "Level"
+msgstr "Borð"
+
+#: src/window.rs
+msgid "Lines"
+msgstr "Línur"
+
+#: src/window.rs
+msgid "Play Again"
+msgstr "Spila aftur"
+
+#: src/window.rs
+msgid "Pause"
+msgstr "Gera hlé"
+
+#: src/window.rs
+msgid "Main Menu"
+msgstr "Aðalvalmynd"
+
+#: src/window.rs
+msgid "Top Scores"
+msgstr "Stigatafla"
+
+#: src/window.rs
+msgid "About Big Blocks"
+msgstr "Um Big Blocks"
+
+#: src/window.rs
+msgid "Dismiss"
+msgstr "Hunsa"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not read the top scores: {error}"
+msgstr "Ekki tókst að lesa stigatöfluna: {error}"
+
+#: src/window.rs
+msgid "BIGLINUX SUPER MODE!"
+msgstr "BIGLINUX-OFURHAMUR!"
+
+#: src/window.rs
+#, rust-format
+msgid "{count} LINE!"
+msgid_plural "{count} LINES!"
+msgstr[0] "{count} LÍNA!"
+msgstr[1] "{count} LÍNUR!"
+
+#. Translators: shown after "2 LINES!"; a run of pieces that cleared lines.
+#: src/window.rs
+#, rust-format
+msgid "COMBO x{combo}"
+msgstr "KEÐJA x{combo}"
+
+#: src/window.rs
+msgid "PERFECT CLEAR!"
+msgstr "ALLT HREINSAÐ!"
+
+#: src/window.rs
+#, rust-format
+msgid "LEVEL {level}!"
+msgstr "BORÐ {level}!"
+
+#: src/window.rs
+msgid "New Best Score!"
+msgstr "Nýtt stigamet!"
+
+#. Translators: {place} is 2 to 5, a place among the five best scores.
+#: src/window.rs
+#, rust-format
+msgid "Top {place} Score!"
+msgstr "{place}. sæti á töflunni!"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the top scores: {error}"
+msgstr "Ekki tókst að vista stigatöfluna: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Game over. Score {score}"
+msgstr "Leik lokið. Stig: {score}"
+
+#: src/window.rs
+msgid "Exit Game?"
+msgstr "Hætta í leiknum?"
+
+#: src/window.rs
+msgid "Are you sure you want to quit?"
+msgstr "Ertu viss um að þú viljir hætta?"
+
+#. Translators: the letter after _ answers the question from the keyboard.
+#: src/window.rs
+msgid "_No"
+msgstr "_Nei"
+
+#: src/window.rs
+msgid "_Yes"
+msgstr "_Já"
+
+#: src/window.rs
+msgid "Top 5 Scores"
+msgstr "Fimm bestu skorin"
+
+#: src/window.rs
+msgid "Move"
+msgstr "Færa"
+
+#: src/window.rs
+msgid "Rotate"
+msgstr "Snúa"
+
+#. Translators: Z is a key, not to be translated.
+#: src/window.rs
+msgid "↑ or Z"
+msgstr "↑ eða Z"
+
+#. Translators: makes the falling piece go down faster.
+#: src/window.rs
+msgid "Soft Drop"
+msgstr "Flýta falli"
+
+#. Translators: makes the falling piece land at once.
+#: src/window.rs
+msgid "Hard Drop"
+msgstr "Láta detta"
+
+#: src/window.rs
+msgid "Space"
+msgstr "Bilslá"
+
+#. Translators: verb: keeps the falling piece aside for later.
+#: src/window.rs
+msgid "Hold"
+msgstr "Geyma"
+
+#: src/window.rs
+msgid "BigLinux Power"
+msgstr "BigLinux-kraftur"
+
+#: src/window.rs
+msgid "Space, when charged"
+msgstr "Bilslá, þegar hlaðið er"
+
+#: src/window.rs
+msgid "Exit"
+msgstr "Hætta"
+
+#. Translators: the Esc key, as keyboards of this language name it.
+#: src/window.rs
+msgid "Esc"
+msgstr "Esc"
+
+#: src/window.rs
+msgid "Powered by BigCommunity"
+msgstr "Knúið af BigCommunity"
+
+#: src/window.rs
+#, rust-format
+msgid "{name} piece"
+msgstr "Kubburinn {name}"
+
+#: src/window.rs
+msgid "Start Game"
+msgstr "Hefja leik"
+
+#: src/window.rs
+msgid "Best"
+msgstr "Met"
+
+#: src/window.rs
+msgid "Combo"
+msgstr "Keðja"
+
+#: src/window.rs
+msgid "Next"
+msgstr "Næsti"
+
+#: src/window.rs
+msgid "Hold (C)"
+msgstr "Geymdur (C)"
+
+#: src/window.rs
+#, rust-format
+msgid "Next piece: {name}"
+msgstr "Næsti kubbur: {name}"
+
+#: src/window.rs
+msgid "No held piece"
+msgstr "Enginn geymdur kubbur"
+
+#: src/window.rs
+#, rust-format
+msgid "Held piece: {name}"
+msgstr "Geymdur kubbur: {name}"
+
+#: src/window.rs
+msgid "Press Space!"
+msgstr "Ýttu á bilslá!"
+
+#: src/window.rs
+msgid "Clear lines to charge"
+msgstr "Hreinsaðu línur og hlaðu"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Big Blocks"
+msgstr "Big Blocks"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Fun and challenging block puzzle game with engaging gameplay."
+msgstr "Skemmtileg og krefjandi kubbaþraut með grípandi spilun."
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "game;puzzle;blocks;logic;challenge;entertainment;tetris;"
+msgstr "leikur;þraut;kubbar;rökfræði;áskorun;afþreying;tetris;"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Stack falling blocks themed after Linux distributions"
+msgstr "Staflaðu fallandi kubbum með þema Linux-dreifinga"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Big Blocks is a falling-block puzzle where each piece stands for a Linux "
+"distribution. Complete rows to clear them, chain clears into combos and "
+"charge the BigLinux power, which empties the bottom of the board."
+msgstr ""
+"Big Blocks er þrautaleikur með fallandi kubbum þar sem hver kubbur stendur "
+"fyrir Linux-dreifingu. Fylltu raðir til að hreinsa þær, tengdu hreinsanir "
+"saman í keðjur og hladdu BigLinux-kraftinn, sem tæmir neðsta hluta "
+"leikflatarins."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Hold a piece for later, see where the falling one will land, and keep your "
+"five best scores."
+msgstr ""
+"Geymdu kubb til seinni tíma, sjáðu hvar sá fallandi lendir og haltu utan um "
+"fimm bestu skorin þín."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Rewritten as a native GTK and libadwaita application."
+msgstr "Endurskrifað frá grunni fyrir GTK og libadwaita."

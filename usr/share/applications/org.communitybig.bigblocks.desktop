@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Big Blocks
+Comment=Fun and challenging block puzzle game with engaging gameplay.
+Exec=bigblocks
+Icon=org.communitybig.bigblocks
+StartupNotify=true
+Terminal=false
+Type=Application
+Categories=Game;LogicGame;BlocksGame;
+Keywords=game;puzzle;blocks;logic;challenge;entertainment;tetris;

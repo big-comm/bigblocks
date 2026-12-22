@@ -1,0 +1,300 @@
+# Turkish translations for bigblocks package.
+# Copyright (C) 2026 THE bigblocks'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the bigblocks package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bigblocks\n"
+"Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
+"POT-Creation-Date: 2026-12-22 13:50-0300\n"
+"PO-Revision-Date: 2026-12-22 13:50-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/board.rs
+msgid "Game board"
+msgstr "Oyun tahtası"
+
+#: src/window.rs
+msgid "Paused"
+msgstr "Duraklatıldı"
+
+#: src/window.rs
+msgid "Pieces"
+msgstr "Parçalar"
+
+#. Translators: times a clear left the board empty.
+#: src/window.rs
+msgid "Perfect Clears"
+msgstr "Kusursuz temizlik"
+
+#. Translators: longest run of pieces in a row that cleared lines.
+#: src/window.rs
+msgid "Max Combo"
+msgstr "En uzun kombo"
+
+#. Translators: times the BigLinux power was used.
+#: src/window.rs
+msgid "Super Uses"
+msgstr "Süper güç sayısı"
+
+#: src/window.rs
+msgid "Continue"
+msgstr "Devam Et"
+
+#: src/window.rs
+msgid "Game Over"
+msgstr "Oyun Bitti"
+
+#: src/window.rs
+msgid "Score"
+msgstr "Skor"
+
+#: src/window.rs
+msgid "Level"
+msgstr "Seviye"
+
+#: src/window.rs
+msgid "Lines"
+msgstr "Satır"
+
+#: src/window.rs
+msgid "Play Again"
+msgstr "Yeniden Oyna"
+
+#: src/window.rs
+msgid "Pause"
+msgstr "Duraklat"
+
+#: src/window.rs
+msgid "Main Menu"
+msgstr "Ana Menü"
+
+#: src/window.rs
+msgid "Top Scores"
+msgstr "En İyi Skorlar"
+
+#: src/window.rs
+msgid "About Big Blocks"
+msgstr "Big Blocks Hakkında"
+
+#: src/window.rs
+msgid "Dismiss"
+msgstr "Kapat"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not read the top scores: {error}"
+msgstr "En iyi skorlar okunamadı: {error}"
+
+#: src/window.rs
+msgid "BIGLINUX SUPER MODE!"
+msgstr "BIGLINUX SÜPER MOD!"
+
+#: src/window.rs
+#, rust-format
+msgid "{count} LINE!"
+msgid_plural "{count} LINES!"
+msgstr[0] "{count} SATIR!"
+msgstr[1] "{count} SATIR!"
+
+#. Translators: shown after "2 LINES!"; a run of pieces that cleared lines.
+#: src/window.rs
+#, rust-format
+msgid "COMBO x{combo}"
+msgstr "KOMBO x{combo}"
+
+#: src/window.rs
+msgid "PERFECT CLEAR!"
+msgstr "TAM TEMİZLİK!"
+
+#: src/window.rs
+#, rust-format
+msgid "LEVEL {level}!"
+msgstr "SEVİYE {level}!"
+
+#: src/window.rs
+msgid "New Best Score!"
+msgstr "Yeni Rekor!"
+
+#. Translators: {place} is 2 to 5, a place among the five best scores.
+#: src/window.rs
+#, rust-format
+msgid "Top {place} Score!"
+msgstr "En iyi {place}. skor!"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the top scores: {error}"
+msgstr "En iyi skorlar kaydedilemedi: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Game over. Score {score}"
+msgstr "Oyun bitti. Skor {score}"
+
+#: src/window.rs
+msgid "Exit Game?"
+msgstr "Oyundan Çıkılsın mı?"
+
+#: src/window.rs
+msgid "Are you sure you want to quit?"
+msgstr "Çıkmak istediğinizden emin misiniz?"
+
+#. Translators: the letter after _ answers the question from the keyboard.
+#: src/window.rs
+msgid "_No"
+msgstr "_Hayır"
+
+#: src/window.rs
+msgid "_Yes"
+msgstr "_Evet"
+
+#: src/window.rs
+msgid "Top 5 Scores"
+msgstr "En İyi 5 Skor"
+
+#: src/window.rs
+msgid "Move"
+msgstr "Hareket"
+
+#: src/window.rs
+msgid "Rotate"
+msgstr "Döndürme"
+
+#. Translators: Z is a key, not to be translated.
+#: src/window.rs
+msgid "↑ or Z"
+msgstr "↑ veya Z"
+
+#. Translators: makes the falling piece go down faster.
+#: src/window.rs
+msgid "Soft Drop"
+msgstr "Hızlı İndirme"
+
+#. Translators: makes the falling piece land at once.
+#: src/window.rs
+msgid "Hard Drop"
+msgstr "Anında Bırakma"
+
+#: src/window.rs
+msgid "Space"
+msgstr "Boşluk"
+
+#. Translators: verb: keeps the falling piece aside for later.
+#: src/window.rs
+msgid "Hold"
+msgstr "Saklama"
+
+#: src/window.rs
+msgid "BigLinux Power"
+msgstr "BigLinux Gücü"
+
+#: src/window.rs
+msgid "Space, when charged"
+msgstr "Güç dolunca Boşluk"
+
+#: src/window.rs
+msgid "Exit"
+msgstr "Çıkış"
+
+#. Translators: the Esc key, as keyboards of this language name it.
+#: src/window.rs
+msgid "Esc"
+msgstr "Esc"
+
+#: src/window.rs
+msgid "Powered by BigCommunity"
+msgstr "BigCommunity desteğiyle"
+
+#: src/window.rs
+#, rust-format
+msgid "{name} piece"
+msgstr "{name} parçası"
+
+#: src/window.rs
+msgid "Start Game"
+msgstr "Oyunu Başlat"
+
+#: src/window.rs
+msgid "Best"
+msgstr "Rekor"
+
+#: src/window.rs
+msgid "Combo"
+msgstr "Kombo"
+
+#: src/window.rs
+msgid "Next"
+msgstr "Sıradaki"
+
+#: src/window.rs
+msgid "Hold (C)"
+msgstr "Sakla (C)"
+
+#: src/window.rs
+#, rust-format
+msgid "Next piece: {name}"
+msgstr "Sıradaki parça: {name}"
+
+#: src/window.rs
+msgid "No held piece"
+msgstr "Saklanan parça yok"
+
+#: src/window.rs
+#, rust-format
+msgid "Held piece: {name}"
+msgstr "Saklanan parça: {name}"
+
+#: src/window.rs
+msgid "Press Space!"
+msgstr "Boşluk tuşuna basın!"
+
+#: src/window.rs
+msgid "Clear lines to charge"
+msgstr "Satır silip doldur"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Big Blocks"
+msgstr "Big Blocks"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Fun and challenging block puzzle game with engaging gameplay."
+msgstr "Sürükleyici oynanışlı, eğlenceli ve zorlu bir blok bulmaca oyunu."
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "game;puzzle;blocks;logic;challenge;entertainment;tetris;"
+msgstr "oyun;bulmaca;bloklar;mantık;meydanokuma;eğlence;tetris;"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Stack falling blocks themed after Linux distributions"
+msgstr "Linux dağıtımları temalı düşen blokları dizin"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Big Blocks is a falling-block puzzle where each piece stands for a Linux "
+"distribution. Complete rows to clear them, chain clears into combos and "
+"charge the BigLinux power, which empties the bottom of the board."
+msgstr ""
+"Big Blocks, her parçanın bir Linux dağıtımını temsil ettiği, düşen bloklu "
+"bir bulmaca oyunudur. Satırları doldurup temizleyin, temizlikleri "
+"zincirleyerek kombo yapın ve tahtanın alt kısmını boşaltan BigLinux gücünü "
+"doldurun."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Hold a piece for later, see where the falling one will land, and keep your "
+"five best scores."
+msgstr ""
+"Bir parçayı sonrası için saklayın, düşen parçanın nereye ineceğini görün ve "
+"en iyi beş skorunuzu tutun."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Rewritten as a native GTK and libadwaita application."
+msgstr "Yerel bir GTK ve libadwaita uygulaması olarak yeniden yazıldı."

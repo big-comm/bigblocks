@@ -1,0 +1,302 @@
+# Croatian translations for bigblocks package.
+# Copyright (C) 2026 THE bigblocks'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the bigblocks package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bigblocks\n"
+"Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
+"POT-Creation-Date: 2026-12-22 13:50-0300\n"
+"PO-Revision-Date: 2026-12-22 13:50-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: src/board.rs
+msgid "Game board"
+msgstr "Ploča za igru"
+
+#: src/window.rs
+msgid "Paused"
+msgstr "Pauzirano"
+
+#: src/window.rs
+msgid "Pieces"
+msgstr "Figure"
+
+#. Translators: times a clear left the board empty.
+#: src/window.rs
+msgid "Perfect Clears"
+msgstr "Savršena čišćenja"
+
+#. Translators: longest run of pieces in a row that cleared lines.
+#: src/window.rs
+msgid "Max Combo"
+msgstr "Maks. combo"
+
+#. Translators: times the BigLinux power was used.
+#: src/window.rs
+msgid "Super Uses"
+msgstr "Supermoći"
+
+#: src/window.rs
+msgid "Continue"
+msgstr "Nastavi"
+
+#: src/window.rs
+msgid "Game Over"
+msgstr "Kraj igre"
+
+#: src/window.rs
+msgid "Score"
+msgstr "Bodovi"
+
+#: src/window.rs
+msgid "Level"
+msgstr "Razina"
+
+#: src/window.rs
+msgid "Lines"
+msgstr "Redovi"
+
+#: src/window.rs
+msgid "Play Again"
+msgstr "Igraj ponovno"
+
+#: src/window.rs
+msgid "Pause"
+msgstr "Pauziraj"
+
+#: src/window.rs
+msgid "Main Menu"
+msgstr "Glavni izbornik"
+
+#: src/window.rs
+msgid "Top Scores"
+msgstr "Najbolji rezultati"
+
+#: src/window.rs
+msgid "About Big Blocks"
+msgstr "O igri Big Blocks"
+
+#: src/window.rs
+msgid "Dismiss"
+msgstr "Odbaci"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not read the top scores: {error}"
+msgstr "Nije moguće pročitati najbolje rezultate: {error}"
+
+#: src/window.rs
+msgid "BIGLINUX SUPER MODE!"
+msgstr "BIGLINUX SUPER MOD!"
+
+#: src/window.rs
+#, rust-format
+msgid "{count} LINE!"
+msgid_plural "{count} LINES!"
+msgstr[0] "{count} RED!"
+msgstr[1] "{count} REDA!"
+msgstr[2] "{count} REDOVA!"
+
+#. Translators: shown after "2 LINES!"; a run of pieces that cleared lines.
+#: src/window.rs
+#, rust-format
+msgid "COMBO x{combo}"
+msgstr "COMBO x{combo}"
+
+#: src/window.rs
+msgid "PERFECT CLEAR!"
+msgstr "SAVRŠENO ČIŠĆENJE!"
+
+#: src/window.rs
+#, rust-format
+msgid "LEVEL {level}!"
+msgstr "RAZINA {level}!"
+
+#: src/window.rs
+msgid "New Best Score!"
+msgstr "Novi rekord!"
+
+#. Translators: {place} is 2 to 5, a place among the five best scores.
+#: src/window.rs
+#, rust-format
+msgid "Top {place} Score!"
+msgstr "{place}. najbolji rezultat!"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the top scores: {error}"
+msgstr "Nije moguće spremiti najbolje rezultate: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Game over. Score {score}"
+msgstr "Kraj igre. Bodovi: {score}"
+
+#: src/window.rs
+msgid "Exit Game?"
+msgstr "Izaći iz igre?"
+
+#: src/window.rs
+msgid "Are you sure you want to quit?"
+msgstr "Jeste li sigurni da želite izaći?"
+
+#. Translators: the letter after _ answers the question from the keyboard.
+#: src/window.rs
+msgid "_No"
+msgstr "_Ne"
+
+#: src/window.rs
+msgid "_Yes"
+msgstr "_Da"
+
+#: src/window.rs
+msgid "Top 5 Scores"
+msgstr "5 najboljih rezultata"
+
+#: src/window.rs
+msgid "Move"
+msgstr "Pomicanje"
+
+#: src/window.rs
+msgid "Rotate"
+msgstr "Rotiranje"
+
+#. Translators: Z is a key, not to be translated.
+#: src/window.rs
+msgid "↑ or Z"
+msgstr "↑ ili Z"
+
+#. Translators: makes the falling piece go down faster.
+#: src/window.rs
+msgid "Soft Drop"
+msgstr "Brže spuštanje"
+
+#. Translators: makes the falling piece land at once.
+#: src/window.rs
+msgid "Hard Drop"
+msgstr "Trenutačni pad"
+
+#: src/window.rs
+msgid "Space"
+msgstr "Razmaknica"
+
+#. Translators: verb: keeps the falling piece aside for later.
+#: src/window.rs
+msgid "Hold"
+msgstr "Spremanje"
+
+#: src/window.rs
+msgid "BigLinux Power"
+msgstr "Moć BigLinuxa"
+
+#: src/window.rs
+msgid "Space, when charged"
+msgstr "Razmaknica, kad je puna"
+
+#: src/window.rs
+msgid "Exit"
+msgstr "Izlaz"
+
+#. Translators: the Esc key, as keyboards of this language name it.
+#: src/window.rs
+msgid "Esc"
+msgstr "Esc"
+
+#: src/window.rs
+msgid "Powered by BigCommunity"
+msgstr "Pokreće BigCommunity"
+
+#: src/window.rs
+#, rust-format
+msgid "{name} piece"
+msgstr "Figura {name}"
+
+#: src/window.rs
+msgid "Start Game"
+msgstr "Započni igru"
+
+#: src/window.rs
+msgid "Best"
+msgstr "Rekord"
+
+#: src/window.rs
+msgid "Combo"
+msgstr "Combo"
+
+#: src/window.rs
+msgid "Next"
+msgstr "Sljedeća"
+
+#: src/window.rs
+msgid "Hold (C)"
+msgstr "Pričuva (C)"
+
+#: src/window.rs
+#, rust-format
+msgid "Next piece: {name}"
+msgstr "Sljedeća figura: {name}"
+
+#: src/window.rs
+msgid "No held piece"
+msgstr "Nema spremljene figure"
+
+#: src/window.rs
+#, rust-format
+msgid "Held piece: {name}"
+msgstr "Spremljena figura: {name}"
+
+#: src/window.rs
+msgid "Press Space!"
+msgstr "Pritisnite razmaknicu!"
+
+#: src/window.rs
+msgid "Clear lines to charge"
+msgstr "Brišite redove za moć"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Big Blocks"
+msgstr "Big Blocks"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Fun and challenging block puzzle game with engaging gameplay."
+msgstr "Zabavna i izazovna slagalica s blokovima i zanimljivom igrivošću."
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "game;puzzle;blocks;logic;challenge;entertainment;tetris;"
+msgstr "igra;slagalica;blokovi;logika;izazov;zabava;tetris;"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Stack falling blocks themed after Linux distributions"
+msgstr "Slažite padajuće blokove s motivima distribucija Linuxa"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Big Blocks is a falling-block puzzle where each piece stands for a Linux "
+"distribution. Complete rows to clear them, chain clears into combos and "
+"charge the BigLinux power, which empties the bottom of the board."
+msgstr ""
+"Big Blocks je slagalica s padajućim blokovima u kojoj svaka figura "
+"predstavlja jednu distribuciju Linuxa. Popunite redove kako biste ih "
+"očistili, nižite čišćenja u combo i punite moć BigLinuxa koja prazni dno "
+"ploče."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Hold a piece for later, see where the falling one will land, and keep your "
+"five best scores."
+msgstr ""
+"Spremite figuru za kasnije, pogledajte kamo će pasti trenutačna i čuvajte "
+"svojih pet najboljih rezultata."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Rewritten as a native GTK and libadwaita application."
+msgstr "Ponovno napisano kao nativna aplikacija u GTK-u i libadwaiti."

@@ -1,0 +1,11 @@
+# Cargo build output
+/target
+
+# makepkg work and output
+/pkgbuild/src/
+/pkgbuild/pkg/
+/pkgbuild/bigblocks/
+*.pkg.tar.*
+
+# Compiled translations (the package builds them)
+*.mo

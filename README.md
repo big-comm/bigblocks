@@ -1,7 +1,7 @@
 # Big Blocks
 
 <p align="center">
-  <img src="https://github.com/big-comm/bigblocks/blob/main/usr/share/icons/hicolor/scalable/apps/bigblocks.svg" alt="Big Blocks Logo" width="128" height="128">
+  <img src="https://github.com/big-comm/bigblocks/blob/main/usr/share/icons/hicolor/scalable/apps/org.communitybig.bigblocks.svg" alt="Big Blocks Logo" width="128" height="128">
 </p>
 
 <p align="center">
@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/big-comm/bigblocks/releases"><img src="https://img.shields.io/badge/Version-1.0.0-blue.svg" alt="Version"/></a>
+  <a href="https://github.com/big-comm/bigblocks/releases"><img src="https://img.shields.io/badge/Version-2.0.0-blue.svg" alt="Version"/></a>
   <a href="https://bigcommunity.com"><img src="https://img.shields.io/badge/BigCommunity-Platform-blue" alt="BigCommunity Platform"/></a>
   <a href="https://github.com/big-comm/bigblocks/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"/></a>
-  <a href="https://www.qt.io/"><img src="https://img.shields.io/badge/Qt-6.5+-orange.svg" alt="Qt Version"/></a>
-  <a href="https://doc.qt.io/qt-6/qtquick-index.html"><img src="https://img.shields.io/badge/QML-QtQuick-purple.svg" alt="QML QtQuick"/></a>
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-2024-orange.svg" alt="Rust edition"/></a>
+  <a href="https://gnome.pages.gitlab.gnome.org/libadwaita/"><img src="https://img.shields.io/badge/GTK4-libadwaita-purple.svg" alt="GTK4 and libadwaita"/></a>
 </p>
 
 ## Overview
@@ -31,16 +31,7 @@ Big Blocks is an innovative puzzle game that combines classic falling-block game
 
 ## Screenshots
 
-> Screenshots will be available soon. The game features a modern dark theme with colorful Linux distribution-themed blocks and smooth animations.
-<p align="center">
-  <img width="722" height="760" alt="bigblock_welcome" src="https://github.com/user-attachments/assets/5b697f7a-25c5-40ad-893d-b9c9eab465ad" />
-</p>
-
-<p align="center">
-  <img width="722" height="760" alt="bigblocks_game" src="https://github.com/user-attachments/assets/1a020d3d-cdac-4424-8794-4cc38ad66c35" />
-</p>
-
-
+> New screenshots of the GTK version will be available soon.
 
 ## Installation
 
@@ -91,7 +82,7 @@ sudo pacman -S bigblocks
 | **T** | View top 5 scores |
 | **Enter** | Start game / Play again |
 | **ESC** | Exit confirmation / Return to menu |
-| **Y/N** | Confirm/cancel actions |
+| **Y/N** | Answer the exit question |
 
 ## Gameplay Mechanics
 
@@ -103,9 +94,9 @@ sudo pacman -S bigblocks
 
 ## Technical Requirements
 
-**Dependencies:** Qt 6.5+ with QML support, QtQuick.Controls 6.5+, QtQuick.Shapes 6.5+
+**Dependencies:** GTK 4.24+, libadwaita 1.10+
 
-**System:** 256MB RAM, 50MB storage, 700×700 display resolution
+Top scores are kept in `~/.local/share/bigblocks/top-scores`. Scores from the earlier Qt version are carried over.
 
 ## Development
 
@@ -119,13 +110,18 @@ cd bigblocks
 
 2. Install dependencies:
 ```bash
-sudo pacman -S qt6-base qt6-declarative
+sudo pacman -S rust gtk4 libadwaita
 ```
 
-3. Run directly:
+3. Run the game and its tests:
 ```bash
-qml usr/share/biglinux/bigblocks/BigBlocks.qml
+cargo run
+cargo test
 ```
+
+### Translations
+
+The game speaks 30 languages. The catalogs are in `locale/`; after changing a text in the code, run `locale/update.sh` to bring them up to date. Translations show once the package is installed.
 
 ## Contributing
 
@@ -139,12 +135,12 @@ We welcome contributions to Big Blocks! Here's how you can help:
 ### Feature Requests
 - Suggest new Linux distributions to include
 - Propose gameplay enhancements
-- Request localization for new languages
+- Suggest a language or a better translation
 
 ### Code Contributions
 - Fork the repository
 - Create a feature branch
-- Follow QML coding standards
+- Run `cargo fmt`, `cargo clippy --all-targets` and `cargo test`
 - Test thoroughly before submitting PR
 
 ## Game Statistics
@@ -161,7 +157,7 @@ Big Blocks tracks comprehensive gameplay statistics:
 
 ### Development
 - **BigCommunity**: Game design and development
-- **Qt Framework**: Cross-platform application framework
+- **GTK and libadwaita**: Application toolkit
 - **Linux Community**: Inspiration for distro themes
 
 ## License
@@ -175,4 +171,4 @@ This project is licensed under the MIT. See the [LICENSE](LICENSE) file for deta
 - **GitHub Issues**: [https://github.com/big-comm/bigblocks/issues](https://github.com/big-comm/bigblocks/issues)
 
 ### Documentation
-- **Qt QML Documentation**: [https://doc.qt.io/qt-6/qtquick-index.html](https://doc.qt.io/qt-6/qtquick-index.html)
+- **gtk-rs book**: [https://gtk-rs.org/gtk4-rs/stable/latest/book/](https://gtk-rs.org/gtk4-rs/stable/latest/book/)
