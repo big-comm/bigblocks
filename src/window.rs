@@ -10,6 +10,7 @@ use gtk::{gdk, gio, glib};
 
 use crate::block::PieceView;
 use crate::board::{Board, Effect, GOLD, LIME, YELLOW};
+use crate::card;
 use crate::game::{Distro, FULL_POWER, Game, HEIGHT, Landing};
 use crate::scores::TopScores;
 use crate::translation::{ntr, tr};
@@ -82,6 +83,14 @@ impl Ui {
             &tr("Play Again"),
         );
         over_veil.title.add_css_class("game-over");
+        let share_button = gtk::Button::builder()
+            // Translators: verb: opens the picture of the score to share it.
+            .label(tr("Share"))
+            .action_name("win.share")
+            .focus_on_click(false)
+            .css_classes(["pill"])
+            .build();
+        over_veil.buttons.append(&share_button);
 
         let table = gtk::Box::builder()
             .spacing(24)
@@ -168,6 +177,7 @@ impl Ui {
         action("pause", Self::toggle_pause);
         action("top-scores", Self::show_top_scores);
         action("about", Self::show_about);
+        action("share", Self::show_share);
         self.pause_veil.button.set_action_name(Some("win.pause"));
         self.over_veil.button.set_action_name(Some("win.start"));
 
@@ -235,6 +245,9 @@ impl Ui {
             (gdk::Key::p, Phase::Playing | Phase::Paused) => self.toggle_pause(),
             (gdk::Key::Return | gdk::Key::KP_Enter, Phase::Start | Phase::Over) => self.start(),
             (key, Phase::Playing) => return self.play(key),
+            // A move that comes after the game ends does not walk to a button Space would press.
+            (gdk::Key::Left | gdk::Key::Right | gdk::Key::Up | gdk::Key::Down, Phase::Over)
+                if self.board.has_focus() => {}
             _ => return glib::Propagation::Proceed,
         }
         glib::Propagation::Stop
@@ -513,6 +526,54 @@ impl Ui {
         big_gtk_kit::dialog::Dialog::builder(Some(&self.window))
             .title(tr("Top 5 Scores"))
             .content_width(360)
+            .child(&view)
+            .build()
+            .present();
+    }
+
+    fn show_share(self: &Rc<Self>) {
+        if self.phase.get() != Phase::Over || self.window.visible_dialog().is_some() {
+            return;
+        }
+        let game = self.game.borrow();
+        let rank = self.rank.is_visible().then(|| self.rank.label());
+        let Some(picture) = card::render(&self.board, &game, rank.as_deref()) else {
+            return;
+        };
+        let preview = gtk::Picture::builder()
+            .paintable(&picture)
+            .alternative_text(
+                tr("Game over. Score {score}").replace("{score}", &game.score.to_string()),
+            )
+            .build();
+        let copy_button = gtk::Button::builder()
+            .label(tr("Copy Image"))
+            .halign(gtk::Align::Center)
+            .css_classes(["pill", "suggested-action"])
+            .build();
+        copy_button.connect_clicked(move |button| {
+            button.clipboard().set_texture(&picture);
+            let copied = tr("Image Copied");
+            button.set_label(&copied);
+            button.announce(&copied, gtk::AccessibleAnnouncementPriority::Medium);
+        });
+        let content = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .spacing(18)
+            .margin_top(6)
+            .margin_bottom(24)
+            .margin_start(18)
+            .margin_end(18)
+            .build();
+        content.append(&preview);
+        content.append(&copy_button);
+        let view = adw::ToolbarView::builder().content(&content).build();
+        view.add_top_bar(&big_gtk_kit::window_handle::header_bar(
+            adw::HeaderBar::builder(),
+        ));
+        big_gtk_kit::dialog::Dialog::builder(Some(&self.window))
+            .title(tr("Share Your Score"))
+            .content_width(560)
             .child(&view)
             .build()
             .present();
@@ -814,12 +875,13 @@ impl Panel {
     }
 }
 
-/// A page laid over the board, with numbers and one way on.
+/// A page laid over the board, with numbers and the ways on.
 struct Veil {
     root: gtk::Box,
     title: gtk::Label,
     values: [gtk::Label; 4],
     button: gtk::Button,
+    buttons: gtk::Box,
 }
 
 impl Veil {
@@ -855,9 +917,13 @@ impl Veil {
         card.append(&numbers);
         let button = gtk::Button::builder()
             .label(button)
-            .halign(gtk::Align::Center)
             .css_classes(["pill", "suggested-action"])
             .build();
+        let buttons = gtk::Box::builder()
+            .spacing(12)
+            .halign(gtk::Align::Center)
+            .build();
+        buttons.append(&button);
 
         let column = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)
@@ -871,7 +937,7 @@ impl Veil {
             column.append(note);
         }
         column.append(&card);
-        column.append(&button);
+        column.append(&buttons);
         let root = gtk::Box::builder()
             .css_classes(["veil"])
             .visible(false)
@@ -882,6 +948,7 @@ impl Veil {
             title,
             values,
             button,
+            buttons,
         }
     }
 

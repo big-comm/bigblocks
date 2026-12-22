@@ -39,6 +39,7 @@ Stack Ubuntu, Debian, Fedora, Arch, Mint, openSUSE and BigLinux, complete rows a
 - **Hold and next piece**, with a preview of where the falling piece will land.
 - **Combos, perfect clears and levels** that speed the game up.
 - **Top 5 scores**, kept between games.
+- **A picture of your game**, ready to copy and paste in a chat when it ends.
 - **Native and light**: Rust, GTK 4 and libadwaita, in 30 languages.
 
 <p align="center">

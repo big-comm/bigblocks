@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigblocks\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
-"POT-Creation-Date: 2026-12-22 13:50-0300\n"
+"POT-Creation-Date: 2026-12-22 14:41-0300\n"
 "PO-Revision-Date: 2026-12-22 13:50-0300\n"
 "Last-Translator: BigCommunity\n"
 "Language-Team: BigCommunity\n"
@@ -20,6 +20,23 @@ msgstr ""
 msgid "Game board"
 msgstr "Spillebrett"
 
+#: src/card.rs src/window.rs
+msgid "Score"
+msgstr "Poeng"
+
+#: src/card.rs src/window.rs
+msgid "Level"
+msgstr "Nivå"
+
+#: src/card.rs src/window.rs
+msgid "Lines"
+msgstr "Linjer"
+
+#. Translators: longest run of pieces in a row that cleared lines.
+#: src/card.rs src/window.rs
+msgid "Max Combo"
+msgstr "Maks kombo"
+
 #: src/window.rs
 msgid "Paused"
 msgstr "Satt på pause"
@@ -32,11 +49,6 @@ msgstr "Brikker"
 #: src/window.rs
 msgid "Perfect Clears"
 msgstr "Perfekte tømminger"
-
-#. Translators: longest run of pieces in a row that cleared lines.
-#: src/window.rs
-msgid "Max Combo"
-msgstr "Maks kombo"
 
 #. Translators: times the BigLinux power was used.
 #: src/window.rs
@@ -52,20 +64,13 @@ msgid "Game Over"
 msgstr "Spillet er over"
 
 #: src/window.rs
-msgid "Score"
-msgstr "Poeng"
-
-#: src/window.rs
-msgid "Level"
-msgstr "Nivå"
-
-#: src/window.rs
-msgid "Lines"
-msgstr "Linjer"
-
-#: src/window.rs
 msgid "Play Again"
 msgstr "Spill igjen"
+
+#. Translators: verb: opens the picture of the score to share it.
+#: src/window.rs
+msgid "Share"
+msgstr "Del"
 
 #: src/window.rs
 msgid "Pause"
@@ -158,6 +163,18 @@ msgstr "_Ja"
 #: src/window.rs
 msgid "Top 5 Scores"
 msgstr "Topp 5-resultater"
+
+#: src/window.rs
+msgid "Copy Image"
+msgstr "Kopier bilde"
+
+#: src/window.rs
+msgid "Image Copied"
+msgstr "Bildet er kopiert"
+
+#: src/window.rs
+msgid "Share Your Score"
+msgstr "Del poengene dine"
 
 #: src/window.rs
 msgid "Move"

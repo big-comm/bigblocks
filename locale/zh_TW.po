@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigblocks\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
-"POT-Creation-Date: 2026-12-22 13:50-0300\n"
+"POT-Creation-Date: 2026-12-22 14:41-0300\n"
 "PO-Revision-Date: 2026-12-22 13:50-0300\n"
 "Last-Translator: BigCommunity\n"
 "Language-Team: BigCommunity\n"
@@ -21,6 +21,23 @@ msgstr ""
 msgid "Game board"
 msgstr "遊戲盤面"
 
+#: src/card.rs src/window.rs
+msgid "Score"
+msgstr "分數"
+
+#: src/card.rs src/window.rs
+msgid "Level"
+msgstr "等級"
+
+#: src/card.rs src/window.rs
+msgid "Lines"
+msgstr "行數"
+
+#. Translators: longest run of pieces in a row that cleared lines.
+#: src/card.rs src/window.rs
+msgid "Max Combo"
+msgstr "最大連擊"
+
 #: src/window.rs
 msgid "Paused"
 msgstr "已暫停"
@@ -33,11 +50,6 @@ msgstr "方塊數"
 #: src/window.rs
 msgid "Perfect Clears"
 msgstr "全消次數"
-
-#. Translators: longest run of pieces in a row that cleared lines.
-#: src/window.rs
-msgid "Max Combo"
-msgstr "最大連擊"
 
 #. Translators: times the BigLinux power was used.
 #: src/window.rs
@@ -53,20 +65,13 @@ msgid "Game Over"
 msgstr "遊戲結束"
 
 #: src/window.rs
-msgid "Score"
-msgstr "分數"
-
-#: src/window.rs
-msgid "Level"
-msgstr "等級"
-
-#: src/window.rs
-msgid "Lines"
-msgstr "行數"
-
-#: src/window.rs
 msgid "Play Again"
 msgstr "再玩一次"
+
+#. Translators: verb: opens the picture of the score to share it.
+#: src/window.rs
+msgid "Share"
+msgstr "分享"
 
 #: src/window.rs
 msgid "Pause"
@@ -158,6 +163,18 @@ msgstr "是(_Y)"
 #: src/window.rs
 msgid "Top 5 Scores"
 msgstr "前 5 名高分"
+
+#: src/window.rs
+msgid "Copy Image"
+msgstr "複製影像"
+
+#: src/window.rs
+msgid "Image Copied"
+msgstr "影像已複製"
+
+#: src/window.rs
+msgid "Share Your Score"
+msgstr "分享您的分數"
 
 #: src/window.rs
 msgid "Move"
