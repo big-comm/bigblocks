@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# Copyright (C) YEAR BigCommunity
 # This file is distributed under the same license as the bigblocks package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigblocks\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
-"POT-Creation-Date: 2026-12-22 13:55-0300\n"
+"POT-Creation-Date: 2026-12-22 14:13-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"

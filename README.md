@@ -18,7 +18,7 @@
 
 ## Overview
 
-Big Blocks is an innovative puzzle game that combines classic falling-block gameplay with Linux distribution themes. Each game piece represents a different Linux distro, complete with unique colors, symbols, and special abilities. Challenge yourself with combo chains, perfect clears, and the powerful BigLinux Super Mode!
+Big Blocks is an innovative puzzle game that combines classic falling-block gameplay with Linux distribution themes. Each game piece represents a different Linux distro, with its own shape, color, and letter. Challenge yourself with combo chains, perfect clears, and the powerful BigLinux Super Mode!
 
 ## Features
 
@@ -82,7 +82,7 @@ sudo pacman -S bigblocks
 | **T** | View top 5 scores |
 | **Enter** | Start game / Play again |
 | **ESC** | Exit confirmation / Return to menu |
-| **Y/N** | Answer the exit question |
+| **Y/N** | Answer the exit question (or the shortcut letter in your language) |
 
 ## Gameplay Mechanics
 
@@ -110,7 +110,7 @@ cd bigblocks
 
 2. Install dependencies:
 ```bash
-sudo pacman -S rust gtk4 libadwaita
+sudo pacman -S base-devel rust gtk4 libadwaita
 ```
 
 3. Run the game and its tests:
