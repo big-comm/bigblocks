@@ -13,6 +13,7 @@ pub struct TopScores([u32; COUNT]);
 
 impl TopScores {
     /// Reads the saved scores, or those of the Qt version while there are none.
+    /// A file it cannot read is renamed to end in `.damaged`, so the next save spares it.
     pub fn load() -> io::Result<Self> {
         let qt_settings = glib::user_config_dir().join("QtProject/Qml Runtime.conf");
         Self::load_from(&path(), &qt_settings)
@@ -39,8 +40,15 @@ impl TopScores {
     }
 
     fn load_from(file: &Path, qt_settings: &Path) -> io::Result<Self> {
-        if let Some(text) = read_existing(file)? {
-            return Self::parse(text.lines());
+        let saved = read_existing(file)
+            .and_then(|text| text.map(|text| Self::parse(text.lines())).transpose());
+        match saved {
+            Ok(Some(scores)) => return Ok(scores),
+            Ok(None) => {}
+            Err(error) => {
+                fs::rename(file, file.with_added_extension("damaged"))?;
+                return Err(error);
+            }
         }
         let settings = read_existing(qt_settings)?.unwrap_or_default();
         settings
@@ -137,13 +145,16 @@ mod tests {
     }
 
     #[test]
-    fn damaged_file_is_refused() {
+    fn damaged_file_is_set_aside() {
         let scratch = Scratch::new("damaged");
-        let file = scratch.0.join("top-scores");
+        let (file, qt) = (scratch.0.join("top-scores"), scratch.0.join("qt.conf"));
         for text in ["", "1\n2\n3\n", "1\n2\nx\n4\n5\n"] {
             fs::write(&file, text).unwrap();
-            let error = TopScores::load_from(&file, &file).unwrap_err();
+            let error = TopScores::load_from(&file, &qt).unwrap_err();
             assert_eq!(error.kind(), io::ErrorKind::InvalidData, "{text:?}");
+            TopScores::default().save_to(&file).unwrap();
+            let damaged = scratch.0.join("top-scores.damaged");
+            assert_eq!(fs::read_to_string(damaged).unwrap(), text);
         }
     }
 }

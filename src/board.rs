@@ -144,20 +144,19 @@ mod imp {
         ) {
             block::draw(snapshot, distro, &area(column, row, 1, 1, cell));
             let mut symbols = self.symbols.borrow_mut();
-            if symbols.as_ref().is_none_or(|symbols| symbols.cell != cell) {
-                *symbols = Some(Symbols {
+            let symbols = match &mut *symbols {
+                Some(symbols) if symbols.cell == cell => symbols,
+                outdated => outdated.insert(Symbols {
                     cell,
                     layouts: Distro::ALL
                         .map(|distro| self.layout(distro.symbol(), f64::from(cell) * 0.5)),
-                });
-            }
-            if let Some(symbols) = symbols.as_ref() {
-                let layout = &symbols.layouts[distro as usize];
-                let (width, height) = layout.pixel_size();
-                let x = column * cell + (cell - width) / 2;
-                let y = row * cell + (cell - height) / 2;
-                draw_layout(snapshot, layout, &SYMBOL, x as f32, y as f32);
-            }
+                }),
+            };
+            let layout = &symbols.layouts[distro as usize];
+            let (width, height) = layout.pixel_size();
+            let x = column * cell + (cell - width) / 2;
+            let y = row * cell + (cell - height) / 2;
+            draw_layout(snapshot, layout, &SYMBOL, x as f32, y as f32);
         }
 
         fn layout(&self, text: &str, pixels: f64) -> pango::Layout {
@@ -179,7 +178,7 @@ mod imp {
                 match &running.effect {
                     Effect::Flash { row } if animated => snapshot.append_color(
                         &gdk::RGBA::WHITE.with_alpha(0.8 * left),
-                        &area(0, *row, WIDTH, 1, cell),
+                        &area(0, *row as i32, WIDTH, 1, cell),
                     ),
                     Effect::Flash { .. } => {}
                     Effect::Tint => {
@@ -207,17 +206,10 @@ mod imp {
 }
 
 /// A rectangle of cells, in pixels.
-fn area<N: TryInto<i32>>(
-    column: N,
-    row: N,
-    columns: usize,
-    rows: usize,
-    cell: i32,
-) -> graphene::Rect {
-    let pixels = |cells: N| cells.try_into().map_or(0, |cells: i32| cells * cell) as f32;
+fn area(column: i32, row: i32, columns: usize, rows: usize, cell: i32) -> graphene::Rect {
     graphene::Rect::new(
-        pixels(column),
-        pixels(row),
+        (column * cell) as f32,
+        (row * cell) as f32,
         (columns as i32 * cell) as f32,
         (rows as i32 * cell) as f32,
     )

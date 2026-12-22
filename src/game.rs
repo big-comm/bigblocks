@@ -328,7 +328,7 @@ impl Game {
         }
 
         let count = cleared.len() as u32;
-        let base = [100, 300, 500, 800][cleared.len().min(4) - 1];
+        let base = [100, 300, 500, 800][cleared.len() - 1];
         // Half as much again for each clear before this one; `base` is even.
         self.score += base * self.level * (2 + self.combo) / 2;
         self.lines += count;

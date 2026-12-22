@@ -203,9 +203,7 @@ impl Ui {
                 _ => glib::Propagation::Proceed,
             }
         });
-        if let Some(content) = self.window.content() {
-            content.add_controller(keys);
-        }
+        self.window.add_controller(keys);
     }
 
     fn load_scores(&self) {
@@ -458,10 +456,14 @@ impl Ui {
             }
             glib::Propagation::Stop
         });
-        alert.add_controller(keys);
+        alert.add_controller(keys.clone());
 
         let window = self.window.downgrade();
         alert.choose(move |response| {
+            // The kit asks the next question on this same dialog.
+            if let Some(dialog) = keys.widget() {
+                dialog.remove_controller(&keys);
+            }
             if response == "yes"
                 && let Some(window) = window.upgrade()
             {
@@ -810,11 +812,9 @@ impl Veil {
             .margin_start(24)
             .margin_end(24)
             .build();
-        let mut rows = 0..;
-        let values = names.each_ref().map(|name| {
-            let row = rows.next().unwrap_or_default();
+        let values = std::array::from_fn(|row| {
             let name = gtk::Label::builder()
-                .label(name)
+                .label(&names[row])
                 .xalign(0.0)
                 .css_classes(["dimmed"])
                 .build();
@@ -823,8 +823,8 @@ impl Veil {
                 .hexpand(true)
                 .css_classes(["heading", "numeric"])
                 .build();
-            numbers.attach(&name, 0, row, 1, 1);
-            numbers.attach(&value, 1, row, 1, 1);
+            numbers.attach(&name, 0, row as i32, 1, 1);
+            numbers.attach(&value, 1, row as i32, 1, 1);
             value
         });
         let card = gtk::Box::builder().css_classes(["card"]).build();
