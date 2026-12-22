@@ -1,174 +1,131 @@
-# Big Blocks
+<p align="center">
+  <img src="usr/share/icons/hicolor/scalable/apps/org.communitybig.bigblocks.svg" alt="Big Blocks icon" width="128" height="128">
+</p>
+
+<h1 align="center">Big Blocks</h1>
 
 <p align="center">
-  <img src="https://github.com/big-comm/bigblocks/blob/main/usr/share/icons/hicolor/scalable/apps/org.communitybig.bigblocks.svg" alt="Big Blocks Logo" width="128" height="128">
+  <strong>The falling-block puzzle where every piece is a Linux distribution.</strong>
 </p>
 
 <p align="center">
-  <strong>Linux Distribution Themed Puzzle Game</strong>
+  <a href="https://github.com/big-comm/bigblocks/releases"><img src="https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbig-comm%2Fbigblocks%2Fmain%2FCargo.toml&query=%24.package.version&label=version&color=blue" alt="Version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/Rust-2024-B7410E.svg?logo=rust&logoColor=white" alt="Rust 2024">
+  <img src="https://img.shields.io/badge/GTK-4%20%2B%20libadwaita-4A86CF.svg?logo=gtk&logoColor=white" alt="GTK 4 and libadwaita">
+  <img src="https://img.shields.io/badge/languages-30-orange.svg" alt="30 languages">
+  <a href="https://communitybig.org"><img src="https://img.shields.io/badge/BigCommunity-platform-blue.svg" alt="BigCommunity"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/big-comm/bigblocks/releases"><img src="https://img.shields.io/badge/Version-2.0.0-blue.svg" alt="Version"/></a>
-  <a href="https://bigcommunity.com"><img src="https://img.shields.io/badge/BigCommunity-Platform-blue" alt="BigCommunity Platform"/></a>
-  <a href="https://github.com/big-comm/bigblocks/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"/></a>
-  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-2024-orange.svg" alt="Rust edition"/></a>
-  <a href="https://gnome.pages.gitlab.gnome.org/libadwaita/"><img src="https://img.shields.io/badge/GTK4-libadwaita-purple.svg" alt="GTK4 and libadwaita"/></a>
+  <a href="#how-to-play">How to play</a> •
+  <a href="#scoring">Scoring</a> •
+  <a href="#installation">Installation</a> •
+  <a href="#building-from-source">Building</a> •
+  <a href="#contributing">Contributing</a>
 </p>
 
-## Overview
+<p align="center">
+  <img src="docs/screenshots/start.png" alt="Start page with the seven pieces and the keys" width="49%">
+  <img src="docs/screenshots/game.png" alt="A game in progress: a cleared line makes a x2 combo" width="49%">
+</p>
 
-Big Blocks is an innovative puzzle game that combines classic falling-block gameplay with Linux distribution themes. Each game piece represents a different Linux distro, with its own shape, color, and letter. Challenge yourself with combo chains, perfect clears, and the powerful BigLinux Super Mode!
+Stack Ubuntu, Debian, Fedora, Arch, Mint, openSUSE and BigLinux, complete rows and chain combos. Each cleared line charges the **BigLinux Power**, ready to sweep the bottom of the board when the stack gets too high.
 
 ## Features
 
-- **7 Linux distribution themes**: Ubuntu, Debian, Fedora, Arch Linux, Linux Mint, openSUSE, and BigLinux
-- **BigLinux Power System**: Charge and unleash devastating clearing power
-- **Ghost piece preview** and hold functionality for strategic gameplay
-- **Dynamic scoring** with combos, perfect clears, and level progression
-- **Top 5 high scores** with persistent storage and comprehensive statistics
-- **Smooth animations**, visual effects, and distro-themed styling
+- **Seven pieces**, each with the color and the initial of its distribution. The five-block BigLinux cross is the rare one.
+- **BigLinux Power**, a charge that empties the three bottom rows.
+- **Hold and next piece**, with a preview of where the falling piece will land.
+- **Combos, perfect clears and levels** that speed the game up.
+- **Top 5 scores**, kept between games.
+- **Native and light**: Rust, GTK 4 and libadwaita, in 30 languages.
 
-## Screenshots
+<p align="center">
+  <img src="docs/screenshots/power.png" alt="The BigLinux Power emptying the bottom of the board" width="49%">
+  <img src="docs/screenshots/scores.png" alt="The five best scores" width="49%">
+</p>
 
-> New screenshots of the GTK version will be available soon.
+## How to play
+
+| Key | Action |
+|:---:|--------|
+| <kbd>←</kbd> <kbd>→</kbd> | Move the piece |
+| <kbd>↑</kbd> or <kbd>Z</kbd> | Rotate it clockwise |
+| <kbd>↓</kbd> | Soft drop |
+| <kbd>Space</kbd> | Hard drop, or the BigLinux Power when it is charged |
+| <kbd>C</kbd> | Hold the piece, once per piece |
+| <kbd>P</kbd> | Pause and continue |
+| <kbd>T</kbd> | Top scores |
+| <kbd>Enter</kbd> | Start, or play again |
+| <kbd>Esc</kbd> | Exit, or go back to the start page after a game |
+
+## Scoring
+
+| Move | Points |
+|------|--------|
+| 1, 2, 3 or 4 lines at once | 100, 300, 500 or 800 × level |
+| Combo | +50% for each clear in a row before this one |
+| Perfect clear (empty board) | 1000 × level |
+| BigLinux Power | 500 × level |
+| Soft drop, hard drop | 1 or 2 for each row |
+
+Every 10 lines raise the level, and each level makes the pieces fall faster. Each line charges 15% of the BigLinux Power.
 
 ## Installation
 
-### BigCommunity Distributions
-
-If you're using a BigCommunity distribution, simply install via pacman:
+On BigCommunity:
 
 ```bash
 sudo pacman -S bigblocks
 ```
 
-### Other Arch-based Distributions
+<details>
+<summary><strong>Other Arch-based distributions</strong></summary>
 
-For other Arch Linux based distributions, you need to add the BigCommunity repository first:
+1. Add the BigCommunity repository to `/etc/pacman.conf`:
 
-1. Add the repository to your `/etc/pacman.conf`:
+   ```ini
+   [community-stable]
+   SigLevel = PackageRequired
+   Server = https://repo.communitybig.org/$repo/$arch
+   ```
 
-```ini
-[community-stable]
-SigLevel = PackageRequired
-Server = https://repo.communitybig.org/$repo/$arch
-```
+2. Import its key:
 
-2. Import the GPG keys:
+   ```bash
+   sudo pacman-key --recv-keys 1EA0CEEEB09B44A3
+   sudo pacman-key --lsign-key 1EA0CEEEB09B44A3
+   ```
+
+3. Update the system and install the game:
+
+   ```bash
+   sudo pacman -Syu bigblocks
+   ```
+
+</details>
+
+It needs GTK 4.24 and libadwaita 1.10 or newer. The top scores are in `~/.local/share/bigblocks/top-scores`, and those of the earlier Qt version are carried over.
+
+## Building from source
 
 ```bash
-sudo pacman-key --recv-keys 1EA0CEEEB09B44A3
-sudo pacman-key --lsign-key 1EA0CEEEB09B44A3
-```
-
-3. Update package databases and install:
-
-```bash
-sudo pacman -Sy
-sudo pacman -S bigblocks
-```
-
-## Game Controls
-
-| Key | Action |
-|-----|--------|
-| **←/→** | Move piece left/right |
-| **↓** | Soft drop (faster descent) |
-| **↑/Z** | Rotate piece clockwise |
-| **Space** | Hard drop / BigLinux Power (when charged) |
-| **C** | Hold current piece |
-| **P** | Pause/unpause game |
-| **T** | View top 5 scores |
-| **Enter** | Start game / Play again |
-| **ESC** | Exit confirmation / Return to menu |
-| **Y/N** | Answer the exit question (or the shortcut letter in your language) |
-
-## Gameplay Mechanics
-
-**Scoring:** Lines cleared give 100-800 × level points, with combo bonuses (50% per combo) and perfect clear bonuses (1000 × level).
-
-**Level Progression:** Advance every 10 lines with increasing speed.
-
-**BigLinux Power:** Charge 15% per line cleared. At 100%, press Space to clear bottom 3 rows and gain 500 × level bonus points.
-
-## Technical Requirements
-
-**Dependencies:** GTK 4.24+, libadwaita 1.10+
-
-Top scores are kept in `~/.local/share/bigblocks/top-scores`. Scores from the earlier Qt version are carried over.
-
-## Development
-
-### Building from Source
-
-1. Clone the repository:
-```bash
+sudo pacman -S --needed base-devel git rust gtk4 libadwaita
 git clone https://github.com/big-comm/bigblocks.git
 cd bigblocks
+cargo run --release
 ```
 
-2. Install dependencies:
-```bash
-sudo pacman -S base-devel rust gtk4 libadwaita
-```
-
-3. Run the game and its tests:
-```bash
-cargo run
-cargo test
-```
-
-### Translations
-
-The game speaks 30 languages. The catalogs are in `locale/`; after changing a text in the code, run `locale/update.sh` to bring them up to date. Translations show once the package is installed.
+The game runs in English this way: the package is what installs the translations.
 
 ## Contributing
 
-We welcome contributions to Big Blocks! Here's how you can help:
+Bug reports, new ideas and translations are welcome in the [issues](https://github.com/big-comm/bigblocks/issues).
 
-### Bug Reports
-- Use GitHub Issues to report bugs
-- Include system information and steps to reproduce
-- Attach screenshots if relevant
-
-### Feature Requests
-- Suggest new Linux distributions to include
-- Propose gameplay enhancements
-- Suggest a language or a better translation
-
-### Code Contributions
-- Fork the repository
-- Create a feature branch
-- Run `cargo fmt`, `cargo clippy --all-targets` and `cargo test`
-- Test thoroughly before submitting PR
-
-## Game Statistics
-
-Big Blocks tracks comprehensive gameplay statistics:
-
-- **Pieces placed**: Total pieces used
-- **Perfect clears**: Complete board clears
-- **Maximum combo**: Highest combo achieved
-- **Super mode uses**: BigLinux power activations
-- **Top 5 scores**: Best historical performances
-
-## Credits
-
-### Development
-- **BigCommunity**: Game design and development
-- **GTK and libadwaita**: Application toolkit
-- **Linux Community**: Inspiration for distro themes
+- **Code:** run `cargo fmt`, `cargo clippy --all-targets` and `cargo test` before opening a pull request.
+- **Translations:** the catalogs are the `locale/*.po` files. After changing a text in the code, run `locale/update.sh` to bring them up to date.
 
 ## License
 
-This project is licensed under the MIT. See the [LICENSE](LICENSE) file for details.
-
-## Support
-
-### Community Support
-- **BigCommunity**: [https://communitybig.org/](https://communitybig.org/)
-- **GitHub Issues**: [https://github.com/big-comm/bigblocks/issues](https://github.com/big-comm/bigblocks/issues)
-
-### Documentation
-- **gtk-rs book**: [https://gtk-rs.org/gtk4-rs/stable/latest/book/](https://gtk-rs.org/gtk4-rs/stable/latest/book/)
+[MIT](LICENSE), by [BigCommunity](https://communitybig.org).
