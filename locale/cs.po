@@ -1,0 +1,299 @@
+# Czech translations for bigblocks package.
+# Copyright (C) 2026 BigCommunity
+# This file is distributed under the same license as the bigblocks package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bigblocks\n"
+"Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
+"POT-Creation-Date: 2026-12-22 13:50-0300\n"
+"PO-Revision-Date: 2026-12-22 13:50-0300\n"
+"Last-Translator: BigCommunity\n"
+"Language-Team: BigCommunity\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#: src/board.rs
+msgid "Game board"
+msgstr "Herní pole"
+
+#: src/window.rs
+msgid "Paused"
+msgstr "Pozastaveno"
+
+#: src/window.rs
+msgid "Pieces"
+msgstr "Dílky"
+
+#. Translators: times a clear left the board empty.
+#: src/window.rs
+msgid "Perfect Clears"
+msgstr "Dokonalá vyčištění"
+
+#. Translators: longest run of pieces in a row that cleared lines.
+#: src/window.rs
+msgid "Max Combo"
+msgstr "Max. kombo"
+
+#. Translators: times the BigLinux power was used.
+#: src/window.rs
+msgid "Super Uses"
+msgstr "Použití superschopnosti"
+
+#: src/window.rs
+msgid "Continue"
+msgstr "Pokračovat"
+
+#: src/window.rs
+msgid "Game Over"
+msgstr "Konec hry"
+
+#: src/window.rs
+msgid "Score"
+msgstr "Skóre"
+
+#: src/window.rs
+msgid "Level"
+msgstr "Úroveň"
+
+#: src/window.rs
+msgid "Lines"
+msgstr "Řady"
+
+#: src/window.rs
+msgid "Play Again"
+msgstr "Hrát znovu"
+
+#: src/window.rs
+msgid "Pause"
+msgstr "Pozastavit"
+
+#: src/window.rs
+msgid "Main Menu"
+msgstr "Hlavní nabídka"
+
+#: src/window.rs
+msgid "Top Scores"
+msgstr "Nejlepší skóre"
+
+#: src/window.rs
+msgid "About Big Blocks"
+msgstr "O hře Big Blocks"
+
+#: src/window.rs
+msgid "Dismiss"
+msgstr "Zavřít"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not read the top scores: {error}"
+msgstr "Nejlepší skóre se nepodařilo načíst: {error}"
+
+#: src/window.rs
+msgid "BIGLINUX SUPER MODE!"
+msgstr "SUPER REŽIM BIGLINUX"
+
+#: src/window.rs
+#, rust-format
+msgid "{count} LINE!"
+msgid_plural "{count} LINES!"
+msgstr[0] "{count} ŘADA!"
+msgstr[1] "{count} ŘADY!"
+msgstr[2] "{count} ŘAD!"
+
+#. Translators: shown after "2 LINES!"; a run of pieces that cleared lines.
+#: src/window.rs
+#, rust-format
+msgid "COMBO x{combo}"
+msgstr "KOMBO x{combo}"
+
+#: src/window.rs
+msgid "PERFECT CLEAR!"
+msgstr "ČISTÝ STŮL!"
+
+#: src/window.rs
+#, rust-format
+msgid "LEVEL {level}!"
+msgstr "ÚROVEŇ {level}!"
+
+#: src/window.rs
+msgid "New Best Score!"
+msgstr "Nový rekord!"
+
+#. Translators: {place} is 2 to 5, a place among the five best scores.
+#: src/window.rs
+#, rust-format
+msgid "Top {place} Score!"
+msgstr "{place}. nejlepší skóre!"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the top scores: {error}"
+msgstr "Nejlepší skóre se nepodařilo uložit: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Game over. Score {score}"
+msgstr "Konec hry. Skóre {score}"
+
+#: src/window.rs
+msgid "Exit Game?"
+msgstr "Ukončit hru?"
+
+#: src/window.rs
+msgid "Are you sure you want to quit?"
+msgstr "Opravdu chcete skončit?"
+
+#. Translators: the letter after _ answers the question from the keyboard.
+#: src/window.rs
+msgid "_No"
+msgstr "_Ne"
+
+#: src/window.rs
+msgid "_Yes"
+msgstr "_Ano"
+
+#: src/window.rs
+msgid "Top 5 Scores"
+msgstr "5 nejlepších skóre"
+
+#: src/window.rs
+msgid "Move"
+msgstr "Posun"
+
+#: src/window.rs
+msgid "Rotate"
+msgstr "Otočení"
+
+#. Translators: Z is a key, not to be translated.
+#: src/window.rs
+msgid "↑ or Z"
+msgstr "↑ nebo Z"
+
+#. Translators: makes the falling piece go down faster.
+#: src/window.rs
+msgid "Soft Drop"
+msgstr "Rychlejší pád"
+
+#. Translators: makes the falling piece land at once.
+#: src/window.rs
+msgid "Hard Drop"
+msgstr "Okamžitý pád"
+
+#: src/window.rs
+msgid "Space"
+msgstr "Mezerník"
+
+#. Translators: verb: keeps the falling piece aside for later.
+#: src/window.rs
+msgid "Hold"
+msgstr "Odložení"
+
+#: src/window.rs
+msgid "BigLinux Power"
+msgstr "Síla BigLinuxu"
+
+#: src/window.rs
+msgid "Space, when charged"
+msgstr "Mezerník po nabití"
+
+#: src/window.rs
+msgid "Exit"
+msgstr "Ukončení"
+
+#. Translators: the Esc key, as keyboards of this language name it.
+#: src/window.rs
+msgid "Esc"
+msgstr "Esc"
+
+#: src/window.rs
+msgid "Powered by BigCommunity"
+msgstr "Běží díky BigCommunity"
+
+#: src/window.rs
+#, rust-format
+msgid "{name} piece"
+msgstr "Dílek {name}"
+
+#: src/window.rs
+msgid "Start Game"
+msgstr "Začít hru"
+
+#: src/window.rs
+msgid "Best"
+msgstr "Rekord"
+
+#: src/window.rs
+msgid "Combo"
+msgstr "Kombo"
+
+#: src/window.rs
+msgid "Next"
+msgstr "Další"
+
+#: src/window.rs
+msgid "Hold (C)"
+msgstr "Záloha (C)"
+
+#: src/window.rs
+#, rust-format
+msgid "Next piece: {name}"
+msgstr "Další dílek: {name}"
+
+#: src/window.rs
+msgid "No held piece"
+msgstr "Žádný odložený dílek"
+
+#: src/window.rs
+#, rust-format
+msgid "Held piece: {name}"
+msgstr "Odložený dílek: {name}"
+
+#: src/window.rs
+msgid "Press Space!"
+msgstr "Stiskněte mezerník!"
+
+#: src/window.rs
+msgid "Clear lines to charge"
+msgstr "Nabijte mazáním řad"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Big Blocks"
+msgstr "Big Blocks"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Fun and challenging block puzzle game with engaging gameplay."
+msgstr "Zábavná a náročná logická hra s kostkami a poutavou hratelností."
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "game;puzzle;blocks;logic;challenge;entertainment;tetris;"
+msgstr "hra;hlavolam;kostky;logika;výzva;zábava;tetris;"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Stack falling blocks themed after Linux distributions"
+msgstr "Skládejte padající kostky v motivech linuxových distribucí"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Big Blocks is a falling-block puzzle where each piece stands for a Linux "
+"distribution. Complete rows to clear them, chain clears into combos and "
+"charge the BigLinux power, which empties the bottom of the board."
+msgstr ""
+"Big Blocks je hlavolam s padajícími kostkami, v němž každý dílek představuje "
+"jednu linuxovou distribuci. Zaplňujte řady a mažte je, řetězte mazání do "
+"komb a nabíjejte sílu BigLinuxu, která vyprázdní spodní část hrací plochy."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Hold a piece for later, see where the falling one will land, and keep your "
+"five best scores."
+msgstr ""
+"Odložte si dílek na později, sledujte, kam padající dílek dopadne, a "
+"uchovávejte si pět nejlepších skóre."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Rewritten as a native GTK and libadwaita application."
+msgstr "Přepsáno jako nativní aplikace v GTK a libadwaita."

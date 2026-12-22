@@ -1,0 +1,300 @@
+# Hungarian translations for bigblocks package.
+# Copyright (C) 2026 BigCommunity
+# This file is distributed under the same license as the bigblocks package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bigblocks\n"
+"Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
+"POT-Creation-Date: 2026-12-22 13:50-0300\n"
+"PO-Revision-Date: 2026-12-22 13:50-0300\n"
+"Last-Translator: BigCommunity\n"
+"Language-Team: BigCommunity\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/board.rs
+msgid "Game board"
+msgstr "Játéktábla"
+
+#: src/window.rs
+msgid "Paused"
+msgstr "Szüneteltetve"
+
+#: src/window.rs
+msgid "Pieces"
+msgstr "Elemek"
+
+#. Translators: times a clear left the board empty.
+#: src/window.rs
+msgid "Perfect Clears"
+msgstr "Tökéletes törlések"
+
+#. Translators: longest run of pieces in a row that cleared lines.
+#: src/window.rs
+msgid "Max Combo"
+msgstr "Max. kombó"
+
+#. Translators: times the BigLinux power was used.
+#: src/window.rs
+msgid "Super Uses"
+msgstr "Szupererő-használat"
+
+#: src/window.rs
+msgid "Continue"
+msgstr "Folytatás"
+
+#: src/window.rs
+msgid "Game Over"
+msgstr "Játék vége"
+
+#: src/window.rs
+msgid "Score"
+msgstr "Pontszám"
+
+#: src/window.rs
+msgid "Level"
+msgstr "Szint"
+
+#: src/window.rs
+msgid "Lines"
+msgstr "Sorok"
+
+#: src/window.rs
+msgid "Play Again"
+msgstr "Új játék"
+
+#: src/window.rs
+msgid "Pause"
+msgstr "Szünet"
+
+#: src/window.rs
+msgid "Main Menu"
+msgstr "Főmenü"
+
+#: src/window.rs
+msgid "Top Scores"
+msgstr "Legjobb pontszámok"
+
+#: src/window.rs
+msgid "About Big Blocks"
+msgstr "A Big Blocks névjegye"
+
+#: src/window.rs
+msgid "Dismiss"
+msgstr "Elvetés"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not read the top scores: {error}"
+msgstr "A legjobb pontszámok nem olvashatók be: {error}"
+
+#: src/window.rs
+msgid "BIGLINUX SUPER MODE!"
+msgstr "BIGLINUX SZUPER MÓD!"
+
+#: src/window.rs
+#, rust-format
+msgid "{count} LINE!"
+msgid_plural "{count} LINES!"
+msgstr[0] "{count} SOR!"
+msgstr[1] "{count} SOR!"
+
+#. Translators: shown after "2 LINES!"; a run of pieces that cleared lines.
+#: src/window.rs
+#, rust-format
+msgid "COMBO x{combo}"
+msgstr "KOMBÓ x{combo}"
+
+#: src/window.rs
+msgid "PERFECT CLEAR!"
+msgstr "TELJES TÖRLÉS!"
+
+#: src/window.rs
+#, rust-format
+msgid "LEVEL {level}!"
+msgstr "{level}. SZINT!"
+
+#: src/window.rs
+msgid "New Best Score!"
+msgstr "Új rekord!"
+
+#. Translators: {place} is 2 to 5, a place among the five best scores.
+#: src/window.rs
+#, rust-format
+msgid "Top {place} Score!"
+msgstr "{place}. legjobb pontszám!"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the top scores: {error}"
+msgstr "A legjobb pontszámok nem menthetők: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Game over. Score {score}"
+msgstr "Játék vége. Pontszám: {score}"
+
+#: src/window.rs
+msgid "Exit Game?"
+msgstr "Kilép a játékból?"
+
+#: src/window.rs
+msgid "Are you sure you want to quit?"
+msgstr "Biztosan ki szeretne lépni?"
+
+#. Translators: the letter after _ answers the question from the keyboard.
+#: src/window.rs
+msgid "_No"
+msgstr "_Nem"
+
+#: src/window.rs
+msgid "_Yes"
+msgstr "_Igen"
+
+#: src/window.rs
+msgid "Top 5 Scores"
+msgstr "Az 5 legjobb pontszám"
+
+#: src/window.rs
+msgid "Move"
+msgstr "Mozgatás"
+
+#: src/window.rs
+msgid "Rotate"
+msgstr "Forgatás"
+
+#. Translators: Z is a key, not to be translated.
+#: src/window.rs
+msgid "↑ or Z"
+msgstr "↑ vagy Z"
+
+#. Translators: makes the falling piece go down faster.
+#: src/window.rs
+msgid "Soft Drop"
+msgstr "Gyorsabb esés"
+
+#. Translators: makes the falling piece land at once.
+#: src/window.rs
+msgid "Hard Drop"
+msgstr "Azonnali ejtés"
+
+#: src/window.rs
+msgid "Space"
+msgstr "Szóköz"
+
+#. Translators: verb: keeps the falling piece aside for later.
+#: src/window.rs
+msgid "Hold"
+msgstr "Félretevés"
+
+#: src/window.rs
+msgid "BigLinux Power"
+msgstr "BigLinux-erő"
+
+#: src/window.rs
+msgid "Space, when charged"
+msgstr "Szóköz, ha feltöltött"
+
+#: src/window.rs
+msgid "Exit"
+msgstr "Kilépés"
+
+#. Translators: the Esc key, as keyboards of this language name it.
+#: src/window.rs
+msgid "Esc"
+msgstr "Esc"
+
+#: src/window.rs
+msgid "Powered by BigCommunity"
+msgstr "Működteti: BigCommunity"
+
+#: src/window.rs
+#, rust-format
+msgid "{name} piece"
+msgstr "{name} elem"
+
+#: src/window.rs
+msgid "Start Game"
+msgstr "Játék indítása"
+
+#: src/window.rs
+msgid "Best"
+msgstr "Rekord"
+
+#: src/window.rs
+msgid "Combo"
+msgstr "Kombó"
+
+#: src/window.rs
+msgid "Next"
+msgstr "Következő"
+
+#: src/window.rs
+msgid "Hold (C)"
+msgstr "Tartalék (C)"
+
+#: src/window.rs
+#, rust-format
+msgid "Next piece: {name}"
+msgstr "Következő elem: {name}"
+
+#: src/window.rs
+msgid "No held piece"
+msgstr "Nincs félretett elem"
+
+#: src/window.rs
+#, rust-format
+msgid "Held piece: {name}"
+msgstr "Félretett elem: {name}"
+
+#: src/window.rs
+msgid "Press Space!"
+msgstr "Nyomja meg a Szóközt!"
+
+#: src/window.rs
+msgid "Clear lines to charge"
+msgstr "A törölt sorok töltik"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Big Blocks"
+msgstr "Big Blocks"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Fun and challenging block puzzle game with engaging gameplay."
+msgstr ""
+"Szórakoztató és kihívást jelentő kockás logikai játék lebilincselő "
+"játékmenettel."
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "game;puzzle;blocks;logic;challenge;entertainment;tetris;"
+msgstr "játék;logikai;kockák;logika;kihívás;szórakozás;tetris;"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Stack falling blocks themed after Linux distributions"
+msgstr "Rakosgasson Linux-disztribúciókat idéző, hulló kockákat"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Big Blocks is a falling-block puzzle where each piece stands for a Linux "
+"distribution. Complete rows to clear them, chain clears into combos and "
+"charge the BigLinux power, which empties the bottom of the board."
+msgstr ""
+"A Big Blocks hulló kockás logikai játék, amelyben minden elem egy Linux-"
+"disztribúciót jelképez. Töltsön ki sorokat a törlésükhöz, fűzze a törléseket "
+"kombókba, és töltse fel a BigLinux-erőt, amely kiüríti a tábla alját."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Hold a piece for later, see where the falling one will land, and keep your "
+"five best scores."
+msgstr ""
+"Tegyen félre egy elemet későbbre, nézze meg, hová érkezik a hulló elem, és "
+"őrizze meg öt legjobb pontszámát."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Rewritten as a native GTK and libadwaita application."
+msgstr "Újraírva natív GTK- és libadwaita-alkalmazásként."

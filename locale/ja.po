@@ -1,0 +1,297 @@
+# Japanese translations for bigblocks package.
+# Copyright (C) 2026 BigCommunity
+# This file is distributed under the same license as the bigblocks package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bigblocks\n"
+"Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
+"POT-Creation-Date: 2026-12-22 13:50-0300\n"
+"PO-Revision-Date: 2026-12-22 13:50-0300\n"
+"Last-Translator: BigCommunity\n"
+"Language-Team: BigCommunity\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/board.rs
+msgid "Game board"
+msgstr "ゲーム盤"
+
+#: src/window.rs
+msgid "Paused"
+msgstr "一時停止中"
+
+#: src/window.rs
+msgid "Pieces"
+msgstr "ブロック数"
+
+#. Translators: times a clear left the board empty.
+#: src/window.rs
+msgid "Perfect Clears"
+msgstr "全消し回数"
+
+#. Translators: longest run of pieces in a row that cleared lines.
+#: src/window.rs
+msgid "Max Combo"
+msgstr "最大コンボ"
+
+#. Translators: times the BigLinux power was used.
+#: src/window.rs
+msgid "Super Uses"
+msgstr "スーパー使用"
+
+#: src/window.rs
+msgid "Continue"
+msgstr "再開"
+
+#: src/window.rs
+msgid "Game Over"
+msgstr "ゲームオーバー"
+
+#: src/window.rs
+msgid "Score"
+msgstr "スコア"
+
+#: src/window.rs
+msgid "Level"
+msgstr "レベル"
+
+#: src/window.rs
+msgid "Lines"
+msgstr "ライン"
+
+#: src/window.rs
+msgid "Play Again"
+msgstr "もう一度遊ぶ"
+
+#: src/window.rs
+msgid "Pause"
+msgstr "一時停止"
+
+#: src/window.rs
+msgid "Main Menu"
+msgstr "メインメニュー"
+
+#: src/window.rs
+msgid "Top Scores"
+msgstr "ハイスコア"
+
+#: src/window.rs
+msgid "About Big Blocks"
+msgstr "Big Blocks について"
+
+#: src/window.rs
+msgid "Dismiss"
+msgstr "閉じる"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not read the top scores: {error}"
+msgstr "ハイスコアを読み込めませんでした: {error}"
+
+#: src/window.rs
+msgid "BIGLINUX SUPER MODE!"
+msgstr "BIGLINUXスーパーモード!"
+
+#: src/window.rs
+#, rust-format
+msgid "{count} LINE!"
+msgid_plural "{count} LINES!"
+msgstr[0] "{count}ライン!"
+
+#. Translators: shown after "2 LINES!"; a run of pieces that cleared lines.
+#: src/window.rs
+#, rust-format
+msgid "COMBO x{combo}"
+msgstr "{combo}コンボ!"
+
+#: src/window.rs
+msgid "PERFECT CLEAR!"
+msgstr "全消し!"
+
+#: src/window.rs
+#, rust-format
+msgid "LEVEL {level}!"
+msgstr "レベル{level}!"
+
+#: src/window.rs
+msgid "New Best Score!"
+msgstr "自己ベスト更新!"
+
+#. Translators: {place} is 2 to 5, a place among the five best scores.
+#: src/window.rs
+#, rust-format
+msgid "Top {place} Score!"
+msgstr "ハイスコア{place}位!"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the top scores: {error}"
+msgstr "ハイスコアを保存できませんでした: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Game over. Score {score}"
+msgstr "ゲームオーバー。スコア {score}"
+
+#: src/window.rs
+msgid "Exit Game?"
+msgstr "ゲームを終了しますか？"
+
+#: src/window.rs
+msgid "Are you sure you want to quit?"
+msgstr "本当に終了しますか？"
+
+#. Translators: the letter after _ answers the question from the keyboard.
+#: src/window.rs
+msgid "_No"
+msgstr "いいえ(_N)"
+
+#: src/window.rs
+msgid "_Yes"
+msgstr "はい(_Y)"
+
+#: src/window.rs
+msgid "Top 5 Scores"
+msgstr "ハイスコア トップ5"
+
+#: src/window.rs
+msgid "Move"
+msgstr "移動"
+
+#: src/window.rs
+msgid "Rotate"
+msgstr "回転"
+
+#. Translators: Z is a key, not to be translated.
+#: src/window.rs
+msgid "↑ or Z"
+msgstr "↑ または Z"
+
+#. Translators: makes the falling piece go down faster.
+#: src/window.rs
+msgid "Soft Drop"
+msgstr "ソフトドロップ"
+
+#. Translators: makes the falling piece land at once.
+#: src/window.rs
+msgid "Hard Drop"
+msgstr "ハードドロップ"
+
+#: src/window.rs
+msgid "Space"
+msgstr "スペース"
+
+#. Translators: verb: keeps the falling piece aside for later.
+#: src/window.rs
+msgid "Hold"
+msgstr "ホールド"
+
+#: src/window.rs
+msgid "BigLinux Power"
+msgstr "BigLinuxパワー"
+
+#: src/window.rs
+msgid "Space, when charged"
+msgstr "チャージ後にスペース"
+
+#: src/window.rs
+msgid "Exit"
+msgstr "終了"
+
+#. Translators: the Esc key, as keyboards of this language name it.
+#: src/window.rs
+msgid "Esc"
+msgstr "Esc"
+
+#: src/window.rs
+msgid "Powered by BigCommunity"
+msgstr "Powered by BigCommunity"
+
+#: src/window.rs
+#, rust-format
+msgid "{name} piece"
+msgstr "{name} のブロック"
+
+#: src/window.rs
+msgid "Start Game"
+msgstr "ゲーム開始"
+
+#: src/window.rs
+msgid "Best"
+msgstr "ベスト"
+
+#: src/window.rs
+msgid "Combo"
+msgstr "コンボ"
+
+#: src/window.rs
+msgid "Next"
+msgstr "ネクスト"
+
+#: src/window.rs
+msgid "Hold (C)"
+msgstr "ホールド (C)"
+
+#: src/window.rs
+#, rust-format
+msgid "Next piece: {name}"
+msgstr "次のブロック: {name}"
+
+#: src/window.rs
+msgid "No held piece"
+msgstr "ホールド中のブロックはありません"
+
+#: src/window.rs
+#, rust-format
+msgid "Held piece: {name}"
+msgstr "ホールド中のブロック: {name}"
+
+#: src/window.rs
+msgid "Press Space!"
+msgstr "スペースを押せ!"
+
+#: src/window.rs
+msgid "Clear lines to charge"
+msgstr "ラインを消してチャージ"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Big Blocks"
+msgstr "Big Blocks"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Fun and challenging block puzzle game with engaging gameplay."
+msgstr "夢中になれる、楽しくて歯ごたえのあるブロックパズルゲームです。"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "game;puzzle;blocks;logic;challenge;entertainment;tetris;"
+msgstr "ゲーム;パズル;ブロック;ロジック;チャレンジ;娯楽;テトリス;"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Stack falling blocks themed after Linux distributions"
+msgstr "Linux ディストリビューションをモチーフにした落ちものブロックを積もう"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Big Blocks is a falling-block puzzle where each piece stands for a Linux "
+"distribution. Complete rows to clear them, chain clears into combos and "
+"charge the BigLinux power, which empties the bottom of the board."
+msgstr ""
+"Big Blocks は、各ブロックが Linux ディストリビューションを表す落ちものパズル"
+"です。横一列をそろえて消し、連続で消してコンボをつなぎ、盤面の下部を一掃する "
+"BigLinux パワーをチャージしましょう。"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Hold a piece for later, see where the falling one will land, and keep your "
+"five best scores."
+msgstr ""
+"ブロックをホールドして後で使い、落下中のブロックの着地点を確認し、ベストスコ"
+"アを5件まで記録できます。"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Rewritten as a native GTK and libadwaita application."
+msgstr "GTK と libadwaita のネイティブアプリとして書き直しました。"

@@ -1,0 +1,27 @@
+window.bigblocks {
+  --accent-bg-color: #ffd700;
+  --accent-fg-color: rgb(0 0 0 / 87%);
+  --accent-color: #ffd700;
+  background: linear-gradient(to bottom, #0a0e27, #151933, #0a0e27);
+}
+
+.veil {
+  background-color: rgb(5 7 20 / 92%);
+}
+
+.gold {
+  color: #ffd700;
+}
+
+.ready {
+  color: #57e389;
+}
+
+.game-over {
+  color: #ff7b73;
+}
+
+progressbar.power > trough,
+progressbar.power > trough > progress {
+  min-height: 14px;
+}

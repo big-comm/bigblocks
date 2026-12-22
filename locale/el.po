@@ -1,0 +1,300 @@
+# Greek translations for bigblocks package.
+# Copyright (C) 2026 BigCommunity
+# This file is distributed under the same license as the bigblocks package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bigblocks\n"
+"Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
+"POT-Creation-Date: 2026-12-22 13:50-0300\n"
+"PO-Revision-Date: 2026-12-22 13:50-0300\n"
+"Last-Translator: BigCommunity\n"
+"Language-Team: BigCommunity\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/board.rs
+msgid "Game board"
+msgstr "Ταμπλό παιχνιδιού"
+
+#: src/window.rs
+msgid "Paused"
+msgstr "Σε παύση"
+
+#: src/window.rs
+msgid "Pieces"
+msgstr "Κομμάτια"
+
+#. Translators: times a clear left the board empty.
+#: src/window.rs
+msgid "Perfect Clears"
+msgstr "Τέλεια καθαρίσματα"
+
+#. Translators: longest run of pieces in a row that cleared lines.
+#: src/window.rs
+msgid "Max Combo"
+msgstr "Μέγ. κόμπο"
+
+#. Translators: times the BigLinux power was used.
+#: src/window.rs
+msgid "Super Uses"
+msgstr "Χρήσεις υπερδύναμης"
+
+#: src/window.rs
+msgid "Continue"
+msgstr "Συνέχεια"
+
+#: src/window.rs
+msgid "Game Over"
+msgstr "Τέλος παιχνιδιού"
+
+#: src/window.rs
+msgid "Score"
+msgstr "Σκορ"
+
+#: src/window.rs
+msgid "Level"
+msgstr "Επίπεδο"
+
+#: src/window.rs
+msgid "Lines"
+msgstr "Γραμμές"
+
+#: src/window.rs
+msgid "Play Again"
+msgstr "Παίξτε ξανά"
+
+#: src/window.rs
+msgid "Pause"
+msgstr "Παύση"
+
+#: src/window.rs
+msgid "Main Menu"
+msgstr "Κύριο μενού"
+
+#: src/window.rs
+msgid "Top Scores"
+msgstr "Κορυφαία σκορ"
+
+#: src/window.rs
+msgid "About Big Blocks"
+msgstr "Περί του Big Blocks"
+
+#: src/window.rs
+msgid "Dismiss"
+msgstr "Απόρριψη"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not read the top scores: {error}"
+msgstr "Αδύνατη η ανάγνωση των κορυφαίων σκορ: {error}"
+
+#: src/window.rs
+msgid "BIGLINUX SUPER MODE!"
+msgstr "ΥΠΕΡΔΥΝΑΜΗ BIGLINUX!"
+
+#: src/window.rs
+#, rust-format
+msgid "{count} LINE!"
+msgid_plural "{count} LINES!"
+msgstr[0] "{count} ΓΡΑΜΜΗ!"
+msgstr[1] "{count} ΓΡΑΜΜΕΣ!"
+
+#. Translators: shown after "2 LINES!"; a run of pieces that cleared lines.
+#: src/window.rs
+#, rust-format
+msgid "COMBO x{combo}"
+msgstr "ΚΟΜΠΟ x{combo}"
+
+#: src/window.rs
+msgid "PERFECT CLEAR!"
+msgstr "ΤΕΛΕΙΟ ΚΑΘΑΡΙΣΜΑ!"
+
+#: src/window.rs
+#, rust-format
+msgid "LEVEL {level}!"
+msgstr "ΕΠΙΠΕΔΟ {level}!"
+
+#: src/window.rs
+msgid "New Best Score!"
+msgstr "Νέο ρεκόρ!"
+
+#. Translators: {place} is 2 to 5, a place among the five best scores.
+#: src/window.rs
+#, rust-format
+msgid "Top {place} Score!"
+msgstr "{place}ο καλύτερο σκορ!"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the top scores: {error}"
+msgstr "Αδύνατη η αποθήκευση των κορυφαίων σκορ: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Game over. Score {score}"
+msgstr "Τέλος παιχνιδιού. Σκορ {score}"
+
+#: src/window.rs
+msgid "Exit Game?"
+msgstr "Έξοδος από το παιχνίδι;"
+
+#: src/window.rs
+msgid "Are you sure you want to quit?"
+msgstr "Θέλετε σίγουρα να βγείτε;"
+
+#. Translators: the letter after _ answers the question from the keyboard.
+#: src/window.rs
+msgid "_No"
+msgstr "Ό_χι"
+
+#: src/window.rs
+msgid "_Yes"
+msgstr "_Ναι"
+
+#: src/window.rs
+msgid "Top 5 Scores"
+msgstr "5 κορυφαία σκορ"
+
+#: src/window.rs
+msgid "Move"
+msgstr "Μετακίνηση"
+
+#: src/window.rs
+msgid "Rotate"
+msgstr "Περιστροφή"
+
+#. Translators: Z is a key, not to be translated.
+#: src/window.rs
+msgid "↑ or Z"
+msgstr "↑ ή Z"
+
+#. Translators: makes the falling piece go down faster.
+#: src/window.rs
+msgid "Soft Drop"
+msgstr "Ταχύτερη πτώση"
+
+#. Translators: makes the falling piece land at once.
+#: src/window.rs
+msgid "Hard Drop"
+msgstr "Άμεση πτώση"
+
+#: src/window.rs
+msgid "Space"
+msgstr "Διάστημα"
+
+#. Translators: verb: keeps the falling piece aside for later.
+#: src/window.rs
+msgid "Hold"
+msgstr "Κράτημα"
+
+#: src/window.rs
+msgid "BigLinux Power"
+msgstr "Δύναμη BigLinux"
+
+#: src/window.rs
+msgid "Space, when charged"
+msgstr "Διάστημα, όταν γεμίσει"
+
+#: src/window.rs
+msgid "Exit"
+msgstr "Έξοδος"
+
+#. Translators: the Esc key, as keyboards of this language name it.
+#: src/window.rs
+msgid "Esc"
+msgstr "Esc"
+
+#: src/window.rs
+msgid "Powered by BigCommunity"
+msgstr "Με την υποστήριξη του BigCommunity"
+
+#: src/window.rs
+#, rust-format
+msgid "{name} piece"
+msgstr "Κομμάτι {name}"
+
+#: src/window.rs
+msgid "Start Game"
+msgstr "Έναρξη παιχνιδιού"
+
+#: src/window.rs
+msgid "Best"
+msgstr "Ρεκόρ"
+
+#: src/window.rs
+msgid "Combo"
+msgstr "Κόμπο"
+
+#: src/window.rs
+msgid "Next"
+msgstr "Επόμενο"
+
+#: src/window.rs
+msgid "Hold (C)"
+msgstr "Κράτημα (C)"
+
+#: src/window.rs
+#, rust-format
+msgid "Next piece: {name}"
+msgstr "Επόμενο κομμάτι: {name}"
+
+#: src/window.rs
+msgid "No held piece"
+msgstr "Κανένα κρατημένο κομμάτι"
+
+#: src/window.rs
+#, rust-format
+msgid "Held piece: {name}"
+msgstr "Κρατημένο κομμάτι: {name}"
+
+#: src/window.rs
+msgid "Press Space!"
+msgstr "Πατήστε Διάστημα!"
+
+#: src/window.rs
+msgid "Clear lines to charge"
+msgstr "Γεμίστε με γραμμές"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Big Blocks"
+msgstr "Big Blocks"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Fun and challenging block puzzle game with engaging gameplay."
+msgstr ""
+"Διασκεδαστικό και απαιτητικό παζλ με τουβλάκια και συναρπαστικό παιχνίδι."
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "game;puzzle;blocks;logic;challenge;entertainment;tetris;"
+msgstr "παιχνίδι;παζλ;τουβλάκια;λογική;πρόκληση;ψυχαγωγία;tetris;"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Stack falling blocks themed after Linux distributions"
+msgstr "Στοιβάξτε τουβλάκια που πέφτουν, με θέμα τις διανομές Linux"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Big Blocks is a falling-block puzzle where each piece stands for a Linux "
+"distribution. Complete rows to clear them, chain clears into combos and "
+"charge the BigLinux power, which empties the bottom of the board."
+msgstr ""
+"Το Big Blocks είναι ένα παζλ με τουβλάκια που πέφτουν, όπου κάθε κομμάτι "
+"αντιπροσωπεύει μια διανομή Linux. Συμπληρώστε σειρές για να τις καθαρίσετε, "
+"ενώστε καθαρίσματα σε κόμπο και φορτίστε τη δύναμη BigLinux, που αδειάζει το "
+"κάτω μέρος του ταμπλό."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Hold a piece for later, see where the falling one will land, and keep your "
+"five best scores."
+msgstr ""
+"Κρατήστε ένα κομμάτι για αργότερα, δείτε πού θα προσγειωθεί αυτό που πέφτει "
+"και διατηρήστε τα πέντε καλύτερα σκορ σας."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Rewritten as a native GTK and libadwaita application."
+msgstr "Γράφτηκε ξανά ως εγγενής εφαρμογή GTK και libadwaita."

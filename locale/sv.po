@@ -1,0 +1,298 @@
+# Swedish translations for bigblocks package.
+# Copyright (C) 2026 BigCommunity
+# This file is distributed under the same license as the bigblocks package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bigblocks\n"
+"Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
+"POT-Creation-Date: 2026-12-22 13:50-0300\n"
+"PO-Revision-Date: 2026-12-22 13:50-0300\n"
+"Last-Translator: BigCommunity\n"
+"Language-Team: BigCommunity\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/board.rs
+msgid "Game board"
+msgstr "Spelplan"
+
+#: src/window.rs
+msgid "Paused"
+msgstr "Pausat"
+
+#: src/window.rs
+msgid "Pieces"
+msgstr "Bitar"
+
+#. Translators: times a clear left the board empty.
+#: src/window.rs
+msgid "Perfect Clears"
+msgstr "Perfekta rensningar"
+
+#. Translators: longest run of pieces in a row that cleared lines.
+#: src/window.rs
+msgid "Max Combo"
+msgstr "Max kombo"
+
+#. Translators: times the BigLinux power was used.
+#: src/window.rs
+msgid "Super Uses"
+msgstr "Superkraft använd"
+
+#: src/window.rs
+msgid "Continue"
+msgstr "Fortsätt"
+
+#: src/window.rs
+msgid "Game Over"
+msgstr "Spelet är slut"
+
+#: src/window.rs
+msgid "Score"
+msgstr "Poäng"
+
+#: src/window.rs
+msgid "Level"
+msgstr "Nivå"
+
+#: src/window.rs
+msgid "Lines"
+msgstr "Rader"
+
+#: src/window.rs
+msgid "Play Again"
+msgstr "Spela igen"
+
+#: src/window.rs
+msgid "Pause"
+msgstr "Pausa"
+
+#: src/window.rs
+msgid "Main Menu"
+msgstr "Huvudmeny"
+
+#: src/window.rs
+msgid "Top Scores"
+msgstr "Topplista"
+
+#: src/window.rs
+msgid "About Big Blocks"
+msgstr "Om Big Blocks"
+
+#: src/window.rs
+msgid "Dismiss"
+msgstr "Avfärda"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not read the top scores: {error}"
+msgstr "Kunde inte läsa topplistan: {error}"
+
+#: src/window.rs
+msgid "BIGLINUX SUPER MODE!"
+msgstr "BIGLINUX-SUPERLÄGE!"
+
+#: src/window.rs
+#, rust-format
+msgid "{count} LINE!"
+msgid_plural "{count} LINES!"
+msgstr[0] "{count} RAD!"
+msgstr[1] "{count} RADER!"
+
+#. Translators: shown after "2 LINES!"; a run of pieces that cleared lines.
+#: src/window.rs
+#, rust-format
+msgid "COMBO x{combo}"
+msgstr "KOMBO x{combo}"
+
+#: src/window.rs
+msgid "PERFECT CLEAR!"
+msgstr "ALLT RENSAT!"
+
+#: src/window.rs
+#, rust-format
+msgid "LEVEL {level}!"
+msgstr "NIVÅ {level}!"
+
+#: src/window.rs
+msgid "New Best Score!"
+msgstr "Nytt rekord!"
+
+#. Translators: {place} is 2 to 5, a place among the five best scores.
+#: src/window.rs
+#, rust-format
+msgid "Top {place} Score!"
+msgstr "Plats {place} på listan!"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the top scores: {error}"
+msgstr "Kunde inte spara topplistan: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Game over. Score {score}"
+msgstr "Spelet är slut. Poäng: {score}"
+
+#: src/window.rs
+msgid "Exit Game?"
+msgstr "Avsluta spelet?"
+
+#: src/window.rs
+msgid "Are you sure you want to quit?"
+msgstr "Är du säker på att du vill avsluta?"
+
+#. Translators: the letter after _ answers the question from the keyboard.
+#: src/window.rs
+msgid "_No"
+msgstr "_Nej"
+
+#: src/window.rs
+msgid "_Yes"
+msgstr "_Ja"
+
+#: src/window.rs
+msgid "Top 5 Scores"
+msgstr "Topp 5-resultat"
+
+#: src/window.rs
+msgid "Move"
+msgstr "Flytta"
+
+#: src/window.rs
+msgid "Rotate"
+msgstr "Rotera"
+
+#. Translators: Z is a key, not to be translated.
+#: src/window.rs
+msgid "↑ or Z"
+msgstr "↑ eller Z"
+
+#. Translators: makes the falling piece go down faster.
+#: src/window.rs
+msgid "Soft Drop"
+msgstr "Sänk snabbare"
+
+#. Translators: makes the falling piece land at once.
+#: src/window.rs
+msgid "Hard Drop"
+msgstr "Släpp ner"
+
+#: src/window.rs
+msgid "Space"
+msgstr "Blanksteg"
+
+#. Translators: verb: keeps the falling piece aside for later.
+#: src/window.rs
+msgid "Hold"
+msgstr "Spara"
+
+#: src/window.rs
+msgid "BigLinux Power"
+msgstr "BigLinux-kraft"
+
+#: src/window.rs
+msgid "Space, when charged"
+msgstr "Blanksteg, när laddad"
+
+#: src/window.rs
+msgid "Exit"
+msgstr "Avsluta"
+
+#. Translators: the Esc key, as keyboards of this language name it.
+#: src/window.rs
+msgid "Esc"
+msgstr "Esc"
+
+#: src/window.rs
+msgid "Powered by BigCommunity"
+msgstr "Drivs av BigCommunity"
+
+#: src/window.rs
+#, rust-format
+msgid "{name} piece"
+msgstr "Biten {name}"
+
+#: src/window.rs
+msgid "Start Game"
+msgstr "Starta spel"
+
+#: src/window.rs
+msgid "Best"
+msgstr "Rekord"
+
+#: src/window.rs
+msgid "Combo"
+msgstr "Kombo"
+
+#: src/window.rs
+msgid "Next"
+msgstr "Nästa"
+
+#: src/window.rs
+msgid "Hold (C)"
+msgstr "Sparad (C)"
+
+#: src/window.rs
+#, rust-format
+msgid "Next piece: {name}"
+msgstr "Nästa bit: {name}"
+
+#: src/window.rs
+msgid "No held piece"
+msgstr "Ingen sparad bit"
+
+#: src/window.rs
+#, rust-format
+msgid "Held piece: {name}"
+msgstr "Sparad bit: {name}"
+
+#: src/window.rs
+msgid "Press Space!"
+msgstr "Tryck på blanksteg!"
+
+#: src/window.rs
+msgid "Clear lines to charge"
+msgstr "Rensa rader och ladda"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Big Blocks"
+msgstr "Big Blocks"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Fun and challenging block puzzle game with engaging gameplay."
+msgstr "Roligt och utmanande blockpussel med engagerande spelupplevelse."
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "game;puzzle;blocks;logic;challenge;entertainment;tetris;"
+msgstr "spel;pussel;block;logik;utmaning;underhållning;tetris;"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Stack falling blocks themed after Linux distributions"
+msgstr "Stapla fallande block med tema från Linuxdistributioner"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Big Blocks is a falling-block puzzle where each piece stands for a Linux "
+"distribution. Complete rows to clear them, chain clears into combos and "
+"charge the BigLinux power, which empties the bottom of the board."
+msgstr ""
+"Big Blocks är ett pussel med fallande block där varje bit står för en "
+"Linuxdistribution. Fyll rader för att rensa dem, kedja ihop rensningar till "
+"kombor och ladda upp BigLinux-kraften, som tömmer botten av spelplanen."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Hold a piece for later, see where the falling one will land, and keep your "
+"five best scores."
+msgstr ""
+"Spara en bit till senare, se var den fallande kommer att landa och behåll "
+"dina fem bästa resultat."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Rewritten as a native GTK and libadwaita application."
+msgstr "Omskrivet från grunden för GTK och libadwaita."

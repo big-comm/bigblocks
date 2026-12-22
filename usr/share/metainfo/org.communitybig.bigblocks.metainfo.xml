@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.communitybig.bigblocks</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name translate="no">Big Blocks</name>
+  <summary>Stack falling blocks themed after Linux distributions</summary>
+  <description>
+    <p>
+      Big Blocks is a falling-block puzzle where each piece stands for a Linux
+      distribution. Complete rows to clear them, chain clears into combos and
+      charge the BigLinux power, which empties the bottom of the board.
+    </p>
+    <p>
+      Hold a piece for later, see where the falling one will land, and keep
+      your five best scores.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.communitybig.bigblocks.desktop</launchable>
+  <developer id="org.communitybig">
+    <name translate="no">BigCommunity</name>
+  </developer>
+  <url type="homepage">https://github.com/big-comm/bigblocks</url>
+  <url type="bugtracker">https://github.com/big-comm/bigblocks/issues</url>
+  <provides>
+    <binary>bigblocks</binary>
+  </provides>
+  <translation type="gettext">bigblocks</translation>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="2.0.0" date="2026-12-22">
+      <description>
+        <p>Rewritten as a native GTK and libadwaita application.</p>
+      </description>
+    </release>
+  </releases>
+</component>

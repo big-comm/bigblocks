@@ -1,0 +1,295 @@
+# Chinese translations for bigblocks package
+# bigblocks 软件包的简体中文翻译.
+# Copyright (C) 2026 BigCommunity
+# This file is distributed under the same license as the bigblocks package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bigblocks\n"
+"Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
+"POT-Creation-Date: 2026-12-22 13:50-0300\n"
+"PO-Revision-Date: 2026-12-22 13:50-0300\n"
+"Last-Translator: BigCommunity\n"
+"Language-Team: BigCommunity\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/board.rs
+msgid "Game board"
+msgstr "游戏面板"
+
+#: src/window.rs
+msgid "Paused"
+msgstr "已暂停"
+
+#: src/window.rs
+msgid "Pieces"
+msgstr "方块数"
+
+#. Translators: times a clear left the board empty.
+#: src/window.rs
+msgid "Perfect Clears"
+msgstr "全消次数"
+
+#. Translators: longest run of pieces in a row that cleared lines.
+#: src/window.rs
+msgid "Max Combo"
+msgstr "最大连击"
+
+#. Translators: times the BigLinux power was used.
+#: src/window.rs
+msgid "Super Uses"
+msgstr "超级技能次数"
+
+#: src/window.rs
+msgid "Continue"
+msgstr "继续"
+
+#: src/window.rs
+msgid "Game Over"
+msgstr "游戏结束"
+
+#: src/window.rs
+msgid "Score"
+msgstr "分数"
+
+#: src/window.rs
+msgid "Level"
+msgstr "等级"
+
+#: src/window.rs
+msgid "Lines"
+msgstr "行数"
+
+#: src/window.rs
+msgid "Play Again"
+msgstr "再玩一次"
+
+#: src/window.rs
+msgid "Pause"
+msgstr "暂停"
+
+#: src/window.rs
+msgid "Main Menu"
+msgstr "主菜单"
+
+#: src/window.rs
+msgid "Top Scores"
+msgstr "排行榜"
+
+#: src/window.rs
+msgid "About Big Blocks"
+msgstr "关于 Big Blocks"
+
+#: src/window.rs
+msgid "Dismiss"
+msgstr "关闭"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not read the top scores: {error}"
+msgstr "无法读取排行榜：{error}"
+
+#: src/window.rs
+msgid "BIGLINUX SUPER MODE!"
+msgstr "BIGLINUX 超级模式！"
+
+#: src/window.rs
+#, rust-format
+msgid "{count} LINE!"
+msgid_plural "{count} LINES!"
+msgstr[0] "消除 {count} 行！"
+
+#. Translators: shown after "2 LINES!"; a run of pieces that cleared lines.
+#: src/window.rs
+#, rust-format
+msgid "COMBO x{combo}"
+msgstr "连击 x{combo}"
+
+#: src/window.rs
+msgid "PERFECT CLEAR!"
+msgstr "全消！"
+
+#: src/window.rs
+#, rust-format
+msgid "LEVEL {level}!"
+msgstr "等级 {level}！"
+
+#: src/window.rs
+msgid "New Best Score!"
+msgstr "新纪录！"
+
+#. Translators: {place} is 2 to 5, a place among the five best scores.
+#: src/window.rs
+#, rust-format
+msgid "Top {place} Score!"
+msgstr "排行榜第 {place} 名！"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the top scores: {error}"
+msgstr "无法保存排行榜：{error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Game over. Score {score}"
+msgstr "游戏结束。分数 {score}"
+
+#: src/window.rs
+msgid "Exit Game?"
+msgstr "退出游戏？"
+
+#: src/window.rs
+msgid "Are you sure you want to quit?"
+msgstr "确定要退出吗？"
+
+#. Translators: the letter after _ answers the question from the keyboard.
+#: src/window.rs
+msgid "_No"
+msgstr "否(_N)"
+
+#: src/window.rs
+msgid "_Yes"
+msgstr "是(_Y)"
+
+#: src/window.rs
+msgid "Top 5 Scores"
+msgstr "最高分前 5 名"
+
+#: src/window.rs
+msgid "Move"
+msgstr "移动"
+
+#: src/window.rs
+msgid "Rotate"
+msgstr "旋转"
+
+#. Translators: Z is a key, not to be translated.
+#: src/window.rs
+msgid "↑ or Z"
+msgstr "↑ 或 Z"
+
+#. Translators: makes the falling piece go down faster.
+#: src/window.rs
+msgid "Soft Drop"
+msgstr "软降"
+
+#. Translators: makes the falling piece land at once.
+#: src/window.rs
+msgid "Hard Drop"
+msgstr "硬降"
+
+#: src/window.rs
+msgid "Space"
+msgstr "空格键"
+
+#. Translators: verb: keeps the falling piece aside for later.
+#: src/window.rs
+msgid "Hold"
+msgstr "暂存"
+
+#: src/window.rs
+msgid "BigLinux Power"
+msgstr "BigLinux 能量"
+
+#: src/window.rs
+msgid "Space, when charged"
+msgstr "蓄满后按空格键"
+
+#: src/window.rs
+msgid "Exit"
+msgstr "退出"
+
+#. Translators: the Esc key, as keyboards of this language name it.
+#: src/window.rs
+msgid "Esc"
+msgstr "Esc"
+
+#: src/window.rs
+msgid "Powered by BigCommunity"
+msgstr "由 BigCommunity 提供支持"
+
+#: src/window.rs
+#, rust-format
+msgid "{name} piece"
+msgstr "{name} 方块"
+
+#: src/window.rs
+msgid "Start Game"
+msgstr "开始游戏"
+
+#: src/window.rs
+msgid "Best"
+msgstr "最高分"
+
+#: src/window.rs
+msgid "Combo"
+msgstr "连击"
+
+#: src/window.rs
+msgid "Next"
+msgstr "下一个"
+
+#: src/window.rs
+msgid "Hold (C)"
+msgstr "暂存 (C)"
+
+#: src/window.rs
+#, rust-format
+msgid "Next piece: {name}"
+msgstr "下一个方块：{name}"
+
+#: src/window.rs
+msgid "No held piece"
+msgstr "没有暂存的方块"
+
+#: src/window.rs
+#, rust-format
+msgid "Held piece: {name}"
+msgstr "暂存的方块：{name}"
+
+#: src/window.rs
+msgid "Press Space!"
+msgstr "按空格键！"
+
+#: src/window.rs
+msgid "Clear lines to charge"
+msgstr "消行以蓄能"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Big Blocks"
+msgstr "Big Blocks"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Fun and challenging block puzzle game with engaging gameplay."
+msgstr "有趣又富有挑战性的方块益智游戏，玩法引人入胜。"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "game;puzzle;blocks;logic;challenge;entertainment;tetris;"
+msgstr "游戏;益智;方块;逻辑;挑战;娱乐;俄罗斯方块;tetris;"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Stack falling blocks themed after Linux distributions"
+msgstr "堆叠以 Linux 发行版为主题的下落方块"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Big Blocks is a falling-block puzzle where each piece stands for a Linux "
+"distribution. Complete rows to clear them, chain clears into combos and "
+"charge the BigLinux power, which empties the bottom of the board."
+msgstr ""
+"Big Blocks 是一款下落方块益智游戏，每种方块代表一个 Linux 发行版。填满整行即"
+"可消除，连续消除可形成连击，并为 BigLinux 能量蓄力，释放后可清空面板底部。"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Hold a piece for later, see where the falling one will land, and keep your "
+"five best scores."
+msgstr "暂存方块留待后用，查看下落方块的落点，并保留您的五个最高分。"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Rewritten as a native GTK and libadwaita application."
+msgstr "已重写为原生 GTK 和 libadwaita 应用。"

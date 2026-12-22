@@ -1,0 +1,298 @@
+# Korean translations for bigblocks package.
+# Copyright (C) 2026 BigCommunity
+# This file is distributed under the same license as the bigblocks package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bigblocks\n"
+"Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
+"POT-Creation-Date: 2026-12-22 13:50-0300\n"
+"PO-Revision-Date: 2026-12-22 13:50-0300\n"
+"Last-Translator: BigCommunity\n"
+"Language-Team: BigCommunity\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/board.rs
+msgid "Game board"
+msgstr "게임판"
+
+#: src/window.rs
+msgid "Paused"
+msgstr "일시 정지됨"
+
+#: src/window.rs
+msgid "Pieces"
+msgstr "블록 수"
+
+#. Translators: times a clear left the board empty.
+#: src/window.rs
+msgid "Perfect Clears"
+msgstr "퍼펙트 클리어"
+
+#. Translators: longest run of pieces in a row that cleared lines.
+#: src/window.rs
+msgid "Max Combo"
+msgstr "최대 콤보"
+
+#. Translators: times the BigLinux power was used.
+#: src/window.rs
+msgid "Super Uses"
+msgstr "슈퍼 사용"
+
+#: src/window.rs
+msgid "Continue"
+msgstr "계속하기"
+
+#: src/window.rs
+msgid "Game Over"
+msgstr "게임 오버"
+
+#: src/window.rs
+msgid "Score"
+msgstr "점수"
+
+#: src/window.rs
+msgid "Level"
+msgstr "레벨"
+
+#: src/window.rs
+msgid "Lines"
+msgstr "라인"
+
+#: src/window.rs
+msgid "Play Again"
+msgstr "다시 하기"
+
+#: src/window.rs
+msgid "Pause"
+msgstr "일시 정지"
+
+#: src/window.rs
+msgid "Main Menu"
+msgstr "메인 메뉴"
+
+#: src/window.rs
+msgid "Top Scores"
+msgstr "최고 점수"
+
+#: src/window.rs
+msgid "About Big Blocks"
+msgstr "Big Blocks 정보"
+
+#: src/window.rs
+msgid "Dismiss"
+msgstr "닫기"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not read the top scores: {error}"
+msgstr "최고 점수를 읽을 수 없습니다: {error}"
+
+#: src/window.rs
+msgid "BIGLINUX SUPER MODE!"
+msgstr "BIGLINUX 슈퍼 모드!"
+
+#: src/window.rs
+#, rust-format
+msgid "{count} LINE!"
+msgid_plural "{count} LINES!"
+msgstr[0] "{count}줄 삭제!"
+
+#. Translators: shown after "2 LINES!"; a run of pieces that cleared lines.
+#: src/window.rs
+#, rust-format
+msgid "COMBO x{combo}"
+msgstr "{combo} 콤보!"
+
+#: src/window.rs
+msgid "PERFECT CLEAR!"
+msgstr "퍼펙트 클리어!"
+
+#: src/window.rs
+#, rust-format
+msgid "LEVEL {level}!"
+msgstr "레벨 {level}!"
+
+#: src/window.rs
+msgid "New Best Score!"
+msgstr "최고 기록 달성!"
+
+#. Translators: {place} is 2 to 5, a place among the five best scores.
+#: src/window.rs
+#, rust-format
+msgid "Top {place} Score!"
+msgstr "최고 점수 {place}위!"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the top scores: {error}"
+msgstr "최고 점수를 저장할 수 없습니다: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Game over. Score {score}"
+msgstr "게임 오버. 점수 {score}"
+
+#: src/window.rs
+msgid "Exit Game?"
+msgstr "게임을 종료할까요?"
+
+#: src/window.rs
+msgid "Are you sure you want to quit?"
+msgstr "정말 종료하시겠습니까?"
+
+#. Translators: the letter after _ answers the question from the keyboard.
+#: src/window.rs
+msgid "_No"
+msgstr "아니요(_N)"
+
+#: src/window.rs
+msgid "_Yes"
+msgstr "예(_Y)"
+
+#: src/window.rs
+msgid "Top 5 Scores"
+msgstr "최고 점수 TOP 5"
+
+#: src/window.rs
+msgid "Move"
+msgstr "이동"
+
+#: src/window.rs
+msgid "Rotate"
+msgstr "회전"
+
+#. Translators: Z is a key, not to be translated.
+#: src/window.rs
+msgid "↑ or Z"
+msgstr "↑ 또는 Z"
+
+#. Translators: makes the falling piece go down faster.
+#: src/window.rs
+msgid "Soft Drop"
+msgstr "소프트 드롭"
+
+#. Translators: makes the falling piece land at once.
+#: src/window.rs
+msgid "Hard Drop"
+msgstr "하드 드롭"
+
+#: src/window.rs
+msgid "Space"
+msgstr "스페이스 바"
+
+#. Translators: verb: keeps the falling piece aside for later.
+#: src/window.rs
+msgid "Hold"
+msgstr "홀드"
+
+#: src/window.rs
+msgid "BigLinux Power"
+msgstr "BigLinux 파워"
+
+#: src/window.rs
+msgid "Space, when charged"
+msgstr "충전되면 스페이스 바"
+
+#: src/window.rs
+msgid "Exit"
+msgstr "종료"
+
+#. Translators: the Esc key, as keyboards of this language name it.
+#: src/window.rs
+msgid "Esc"
+msgstr "Esc"
+
+#: src/window.rs
+msgid "Powered by BigCommunity"
+msgstr "Powered by BigCommunity"
+
+#: src/window.rs
+#, rust-format
+msgid "{name} piece"
+msgstr "{name} 블록"
+
+#: src/window.rs
+msgid "Start Game"
+msgstr "게임 시작"
+
+#: src/window.rs
+msgid "Best"
+msgstr "최고"
+
+#: src/window.rs
+msgid "Combo"
+msgstr "콤보"
+
+#: src/window.rs
+msgid "Next"
+msgstr "다음"
+
+#: src/window.rs
+msgid "Hold (C)"
+msgstr "홀드 (C)"
+
+#: src/window.rs
+#, rust-format
+msgid "Next piece: {name}"
+msgstr "다음 블록: {name}"
+
+#: src/window.rs
+msgid "No held piece"
+msgstr "홀드한 블록 없음"
+
+#: src/window.rs
+#, rust-format
+msgid "Held piece: {name}"
+msgstr "홀드한 블록: {name}"
+
+#: src/window.rs
+msgid "Press Space!"
+msgstr "스페이스 바!"
+
+#: src/window.rs
+msgid "Clear lines to charge"
+msgstr "줄을 지워 충전"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Big Blocks"
+msgstr "Big Blocks"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Fun and challenging block puzzle game with engaging gameplay."
+msgstr ""
+"몰입감 있는 플레이를 즐길 수 있는 재미있고 도전적인 블록 퍼즐 게임입니다."
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "game;puzzle;blocks;logic;challenge;entertainment;tetris;"
+msgstr "게임;퍼즐;블록;논리;도전;오락;테트리스;"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Stack falling blocks themed after Linux distributions"
+msgstr "Linux 배포판을 테마로 한 떨어지는 블록을 쌓으세요"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Big Blocks is a falling-block puzzle where each piece stands for a Linux "
+"distribution. Complete rows to clear them, chain clears into combos and "
+"charge the BigLinux power, which empties the bottom of the board."
+msgstr ""
+"Big Blocks는 각 블록이 Linux 배포판을 나타내는 낙하 블록 퍼즐입니다. 가로줄"
+"을 채워 지우고, 연속으로 지워 콤보를 이어 가며, 게임판 아래쪽을 비우는 "
+"BigLinux 파워를 충전하세요."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Hold a piece for later, see where the falling one will land, and keep your "
+"five best scores."
+msgstr ""
+"블록을 홀드해 두었다가 나중에 쓰고, 떨어지는 블록이 놓일 위치를 확인하며, 최"
+"고 점수 다섯 개를 기록하세요."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Rewritten as a native GTK and libadwaita application."
+msgstr "네이티브 GTK 및 libadwaita 앱으로 새로 작성했습니다."

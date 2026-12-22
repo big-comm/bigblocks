@@ -1,72 +1,46 @@
 # Maintainer: Tales A. Mendonça <talesam@gmail.com>
 
 pkgname=bigblocks
-pkgdesc="Fun and challenging block puzzle game with engaging gameplay"
-# Uncomment and edit the following lines as needed
-depends=('qt6-declarative' 'qt6-tools')
-#makedepends=('')
-#optdepends=('')
-#conflicts=('')
-#provides=('')
-#replaces=('')
+pkgdesc="Falling-block puzzle game themed after Linux distributions"
+depends=('gtk4>=1:4.24' 'libadwaita>=1:1.10' 'glib2' 'pango' 'graphene' 'gcc-libs' 'glibc' 'hicolor-icon-theme')
+makedepends=('cargo' 'git' 'gettext')
+options=('!debug')
 pkgver=$(date +%y.%m.%d)
 pkgrel=$(date +%H%M)
-arch=('any')
+arch=('x86_64')
 license=('MIT')
 url="https://github.com/big-comm/${pkgname}"
 source=("git+${url}.git")
 md5sums=('SKIP')
 
-# Automatically detect and use the correct install file
-if [ -e "${pkgname}.install" ]; then
-    install=${pkgname}.install
-elif [ -e "pkgbuild.install" ]; then
-    install=pkgbuild.install
-fi
-
 prepare() {
     cd "${srcdir}/${pkgname}"
-    # Add any preparation steps here, if needed
-    # For example: patch -p1 < "${srcdir}/patch-file.patch"
+    cargo fetch --locked --target "$(rustc --print host-tuple)"
 }
 
 build() {
     cd "${srcdir}/${pkgname}"
-    # Add build steps here, if needed
-    # For example: make
+    cargo build --frozen --release
 }
 
 check() {
     cd "${srcdir}/${pkgname}"
-    # Add check/test steps here, if needed
-    # For example: make check
+    cargo test --frozen --release
 }
 
 package() {
     cd "${srcdir}/${pkgname}"
-
-    # Determine the correct source directory
-    if [ -d "${pkgname}" ]; then
-        srcdir="${srcdir}/${pkgname}/${pkgname}"
-    else
-        srcdir="${srcdir}/${pkgname}"
-    fi
-
-    # Install files
-    local dirs=("usr" "etc" "opt")
-    for dir in "${dirs[@]}"; do
-        if [ -d "${srcdir}/${dir}" ]; then
-            cp -a "${srcdir}/${dir}" "${pkgdir}/"
-        fi
-    done
-
-    # Install license file if present
-    if [ -f "LICENSE" ]; then
-        install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-    fi
-
-    # Install documentation if present
-    if [ -f "README.md" ]; then
-        install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
-    fi
+    install -Dm755 target/release/bigblocks "${pkgdir}/usr/bin/bigblocks"
+    local id=org.communitybig.bigblocks
+    install -Dm644 "usr/share/icons/hicolor/scalable/apps/${id}.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/${id}.svg"
+    install -d "${pkgdir}/usr/share/applications" "${pkgdir}/usr/share/metainfo"
+    msgfmt --desktop -d locale --template "usr/share/applications/${id}.desktop" -o "${pkgdir}/usr/share/applications/${id}.desktop"
+    msgfmt --xml -d locale --template "usr/share/metainfo/${id}.metainfo.xml" -o "${pkgdir}/usr/share/metainfo/${id}.metainfo.xml"
+    local language
+    while read -r language; do
+        install -d "${pkgdir}/usr/share/locale/${language}/LC_MESSAGES"
+        msgfmt --check -o "${pkgdir}/usr/share/locale/${language}/LC_MESSAGES/bigblocks.mo" "locale/${language}.po"
+    done < locale/LINGUAS
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 }

@@ -1,0 +1,299 @@
+# Finnish translations for bigblocks package.
+# Copyright (C) 2026 BigCommunity
+# This file is distributed under the same license as the bigblocks package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bigblocks\n"
+"Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
+"POT-Creation-Date: 2026-12-22 13:50-0300\n"
+"PO-Revision-Date: 2026-12-22 13:50-0300\n"
+"Last-Translator: BigCommunity\n"
+"Language-Team: BigCommunity\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/board.rs
+msgid "Game board"
+msgstr "Pelilauta"
+
+#: src/window.rs
+msgid "Paused"
+msgstr "Tauolla"
+
+#: src/window.rs
+msgid "Pieces"
+msgstr "Palikat"
+
+#. Translators: times a clear left the board empty.
+#: src/window.rs
+msgid "Perfect Clears"
+msgstr "Täydet tyhjennykset"
+
+#. Translators: longest run of pieces in a row that cleared lines.
+#: src/window.rs
+msgid "Max Combo"
+msgstr "Paras kombo"
+
+#. Translators: times the BigLinux power was used.
+#: src/window.rs
+msgid "Super Uses"
+msgstr "Supervoimat"
+
+#: src/window.rs
+msgid "Continue"
+msgstr "Jatka"
+
+#: src/window.rs
+msgid "Game Over"
+msgstr "Peli päättyi"
+
+#: src/window.rs
+msgid "Score"
+msgstr "Pisteet"
+
+#: src/window.rs
+msgid "Level"
+msgstr "Taso"
+
+#: src/window.rs
+msgid "Lines"
+msgstr "Rivit"
+
+#: src/window.rs
+msgid "Play Again"
+msgstr "Pelaa uudelleen"
+
+#: src/window.rs
+msgid "Pause"
+msgstr "Tauko"
+
+#: src/window.rs
+msgid "Main Menu"
+msgstr "Päävalikko"
+
+#: src/window.rs
+msgid "Top Scores"
+msgstr "Huipputulokset"
+
+#: src/window.rs
+msgid "About Big Blocks"
+msgstr "Tietoja: Big Blocks"
+
+#: src/window.rs
+msgid "Dismiss"
+msgstr "Ohita"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not read the top scores: {error}"
+msgstr "Huipputuloksia ei voitu lukea: {error}"
+
+#: src/window.rs
+msgid "BIGLINUX SUPER MODE!"
+msgstr "BIGLINUX-SUPERTILA!"
+
+#: src/window.rs
+#, rust-format
+msgid "{count} LINE!"
+msgid_plural "{count} LINES!"
+msgstr[0] "{count} RIVI!"
+msgstr[1] "{count} RIVIÄ!"
+
+#. Translators: shown after "2 LINES!"; a run of pieces that cleared lines.
+#: src/window.rs
+#, rust-format
+msgid "COMBO x{combo}"
+msgstr "KOMBO x{combo}"
+
+#: src/window.rs
+msgid "PERFECT CLEAR!"
+msgstr "PUHDAS LAUTA!"
+
+#: src/window.rs
+#, rust-format
+msgid "LEVEL {level}!"
+msgstr "TASO {level}!"
+
+#: src/window.rs
+msgid "New Best Score!"
+msgstr "Uusi ennätys!"
+
+#. Translators: {place} is 2 to 5, a place among the five best scores.
+#: src/window.rs
+#, rust-format
+msgid "Top {place} Score!"
+msgstr "{place}. paras tulos!"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the top scores: {error}"
+msgstr "Huipputuloksia ei voitu tallentaa: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Game over. Score {score}"
+msgstr "Peli päättyi. Pisteet {score}"
+
+#: src/window.rs
+msgid "Exit Game?"
+msgstr "Lopetetaanko peli?"
+
+#: src/window.rs
+msgid "Are you sure you want to quit?"
+msgstr "Haluatko varmasti lopettaa?"
+
+#. Translators: the letter after _ answers the question from the keyboard.
+#: src/window.rs
+msgid "_No"
+msgstr "_Ei"
+
+#: src/window.rs
+msgid "_Yes"
+msgstr "_Kyllä"
+
+#: src/window.rs
+msgid "Top 5 Scores"
+msgstr "5 parasta tulosta"
+
+#: src/window.rs
+msgid "Move"
+msgstr "Siirto"
+
+#: src/window.rs
+msgid "Rotate"
+msgstr "Kääntö"
+
+#. Translators: Z is a key, not to be translated.
+#: src/window.rs
+msgid "↑ or Z"
+msgstr "↑ tai Z"
+
+#. Translators: makes the falling piece go down faster.
+#: src/window.rs
+msgid "Soft Drop"
+msgstr "Nopeampi pudotus"
+
+#. Translators: makes the falling piece land at once.
+#: src/window.rs
+msgid "Hard Drop"
+msgstr "Välitön pudotus"
+
+#: src/window.rs
+msgid "Space"
+msgstr "Välilyönti"
+
+#. Translators: verb: keeps the falling piece aside for later.
+#: src/window.rs
+msgid "Hold"
+msgstr "Säilytys"
+
+#: src/window.rs
+msgid "BigLinux Power"
+msgstr "BigLinux-voima"
+
+#: src/window.rs
+msgid "Space, when charged"
+msgstr "Välilyönti, kun ladattu"
+
+#: src/window.rs
+msgid "Exit"
+msgstr "Lopetus"
+
+#. Translators: the Esc key, as keyboards of this language name it.
+#: src/window.rs
+msgid "Esc"
+msgstr "Esc"
+
+#: src/window.rs
+msgid "Powered by BigCommunity"
+msgstr "Voimanlähteenä BigCommunity"
+
+#: src/window.rs
+#, rust-format
+msgid "{name} piece"
+msgstr "Palikka {name}"
+
+#: src/window.rs
+msgid "Start Game"
+msgstr "Aloita peli"
+
+#: src/window.rs
+msgid "Best"
+msgstr "Ennätys"
+
+#: src/window.rs
+msgid "Combo"
+msgstr "Kombo"
+
+#: src/window.rs
+msgid "Next"
+msgstr "Seuraava"
+
+#: src/window.rs
+msgid "Hold (C)"
+msgstr "Varalla (C)"
+
+#: src/window.rs
+#, rust-format
+msgid "Next piece: {name}"
+msgstr "Seuraava palikka: {name}"
+
+#: src/window.rs
+msgid "No held piece"
+msgstr "Ei säilytettyä palikkaa"
+
+#: src/window.rs
+#, rust-format
+msgid "Held piece: {name}"
+msgstr "Säilytetty palikka: {name}"
+
+#: src/window.rs
+msgid "Press Space!"
+msgstr "Paina välilyöntiä!"
+
+#: src/window.rs
+msgid "Clear lines to charge"
+msgstr "Lataa rivejä poistaen"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Big Blocks"
+msgstr "Big Blocks"
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "Fun and challenging block puzzle game with engaging gameplay."
+msgstr ""
+"Hauska ja haastava palikkapulmapeli mukaansatempaavalla pelattavuudella."
+
+#: usr/share/applications/org.communitybig.bigblocks.desktop
+msgid "game;puzzle;blocks;logic;challenge;entertainment;tetris;"
+msgstr "peli;pulma;palikat;logiikka;haaste;viihde;tetris;"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Stack falling blocks themed after Linux distributions"
+msgstr "Pinoa putoavia palikoita, joiden teemana ovat Linux-jakelut"
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Big Blocks is a falling-block puzzle where each piece stands for a Linux "
+"distribution. Complete rows to clear them, chain clears into combos and "
+"charge the BigLinux power, which empties the bottom of the board."
+msgstr ""
+"Big Blocks on putoavien palikoiden pulmapeli, jossa jokainen palikka edustaa "
+"Linux-jakelua. Täytä rivejä tyhjentääksesi ne, ketjuta tyhjennyksiä "
+"komboiksi ja lataa BigLinux-voima, joka tyhjentää laudan alaosan."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid ""
+"Hold a piece for later, see where the falling one will land, and keep your "
+"five best scores."
+msgstr ""
+"Säästä palikka myöhempään, näe mihin putoava palikka laskeutuu ja säilytä "
+"viisi parasta tulostasi."
+
+#: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
+msgid "Rewritten as a native GTK and libadwaita application."
+msgstr "Kirjoitettu uudelleen natiiviksi GTK- ja libadwaita-sovellukseksi."
