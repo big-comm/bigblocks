@@ -8,11 +8,14 @@ use big_gtk_kit::alert::Alert;
 use big_gtk_kit::timer::OnceTimer;
 use gtk::{gdk, gio, glib};
 
+use crate::achievements::Achievement;
 use crate::block::PieceView;
-use crate::board::{Board, Effect, GOLD, LIME, YELLOW};
+use crate::board::{Board, Effect, FIRE, GOLD, LIME, YELLOW};
 use crate::card;
 use crate::game::{Distro, FULL_POWER, Game, HEIGHT, Landing};
+use crate::progress::Progress;
 use crate::scores::TopScores;
+use crate::sound::{Sound, Speaker};
 use crate::translation::{ntr, tr};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -23,19 +26,47 @@ enum Phase {
     Over,
 }
 
+/// The day a challenge belongs to.
+struct Day {
+    /// Year, month and day in one number, which also deals the pieces.
+    number: u32,
+    text: glib::GString,
+}
+
+impl Day {
+    fn today() -> Option<Self> {
+        let now = glib::DateTime::now_local().ok()?;
+        let (year, month, day) = now.ymd();
+        Some(Self {
+            number: (year * 10_000 + month * 100 + day).unsigned_abs(),
+            text: now.format("%x").ok()?,
+        })
+    }
+}
+
 struct Ui {
     window: adw::ApplicationWindow,
     pages: gtk::Stack,
     banner: adw::Banner,
     pause_button: gtk::Button,
+    mute_button: gtk::Button,
     menu_button: gtk::MenuButton,
     board: Board,
     panel: Panel,
     pause_veil: Veil,
     over_veil: Veil,
     rank: gtk::Label,
+    daily_note: gtk::Label,
+    /// The achievements of this game.
+    earned: gtk::Label,
+    /// The best score of today's challenge, on the start page.
+    daily_best: gtk::Label,
     game: Rc<RefCell<Game>>,
+    /// The challenge being played, if the game is one.
+    daily: RefCell<Option<Day>>,
     scores: RefCell<TopScores>,
+    progress: RefCell<Progress>,
+    speaker: Speaker,
     phase: Cell<Phase>,
     gravity: OnceTimer,
 }
@@ -44,7 +75,8 @@ pub fn open(app: &adw::Application) {
     let ui = Ui::new(app);
     ui.connect();
     ui.load_scores();
-    ui.refresh();
+    ui.load_progress();
+    ui.set_phase(Phase::Start);
     ui.window.present();
     // The window owns its state: every other closure holds it weakly.
     let owner = RefCell::new(Some(Rc::clone(&ui)));
@@ -62,9 +94,18 @@ impl Ui {
             .css_classes(["title-2", "gold"])
             .visible(false)
             .build();
+        let note = || {
+            gtk::Label::builder()
+                .css_classes(["dimmed"])
+                .justify(gtk::Justification::Center)
+                .wrap(true)
+                .visible(false)
+                .build()
+        };
+        let (daily_note, earned) = (note(), note());
         let pause_veil = Veil::new(
             &tr("Paused"),
-            None,
+            &[],
             &[
                 tr("Pieces"),
                 // Translators: times a clear left the board empty.
@@ -78,7 +119,7 @@ impl Ui {
         );
         let over_veil = Veil::new(
             &tr("Game Over"),
-            Some(&rank),
+            &[&rank, &daily_note, &earned],
             &[tr("Score"), tr("Level"), tr("Lines"), tr("Max Combo")],
             &tr("Play Again"),
         );
@@ -109,7 +150,8 @@ impl Ui {
         let pages = gtk::Stack::builder()
             .transition_type(gtk::StackTransitionType::Crossfade)
             .build();
-        pages.add_named(&start_page(), Some("start"));
+        let daily_best = note();
+        pages.add_named(&start_page(&daily_best), Some("start"));
         pages.add_named(&play, Some("play"));
 
         let pause_button = big_gtk_kit::tooltip::icon_button(
@@ -119,17 +161,27 @@ impl Ui {
         );
         pause_button.set_action_name(Some("win.pause"));
         pause_button.set_focus_on_click(false);
+        let mute_button = big_gtk_kit::tooltip::icon_button(
+            "audio-volume-high-symbolic",
+            &tr("Mute"),
+            &["flat", "image-button"],
+        );
+        mute_button.set_action_name(Some("win.mute"));
+        mute_button.set_focus_on_click(false);
         let menu_button =
             big_gtk_kit::tooltip::icon_menu_button("open-menu-symbolic", &tr("Main Menu"), &[]);
         menu_button.set_primary(true);
         let menu = gio::Menu::new();
         menu.append(Some(&tr("Top Scores")), Some("win.top-scores"));
+        menu.append(Some(&tr("Achievements")), Some("win.achievements"));
+        menu.append(Some(&tr("Powers")), Some("win.powers"));
         menu.append(Some(&tr("About Big Blocks")), Some("win.about"));
         menu_button.set_menu_model(Some(&menu));
 
         let header = big_gtk_kit::window_handle::header_bar(adw::HeaderBar::builder());
         header.pack_start(&pause_button);
         header.pack_end(&menu_button);
+        header.pack_end(&mute_button);
         let banner = adw::Banner::builder().button_label(tr("Dismiss")).build();
         let view = adw::ToolbarView::builder().content(&pages).build();
         view.add_top_bar(&header);
@@ -149,14 +201,21 @@ impl Ui {
             pages,
             banner,
             pause_button,
+            mute_button,
             menu_button,
             board,
             panel,
             pause_veil,
             over_veil,
             rank,
+            daily_note,
+            earned,
+            daily_best,
             game,
+            daily: RefCell::default(),
             scores: RefCell::default(),
+            progress: RefCell::default(),
+            speaker: Speaker::new(),
             phase: Cell::new(Phase::Start),
             gravity: OnceTimer::new(),
         })
@@ -174,9 +233,13 @@ impl Ui {
             self.window.add_action(&action);
         };
         action("start", Self::start);
+        action("daily", Self::start_daily);
+        action("mute", Self::toggle_mute);
         action("pause", Self::toggle_pause);
         action("top-scores", Self::show_top_scores);
         action("about", Self::show_about);
+        action("achievements", Self::show_achievements);
+        action("powers", Self::show_powers);
         action("share", Self::show_share);
         self.pause_veil.button.set_action_name(Some("win.pause"));
         self.over_veil.button.set_action_name(Some("win.start"));
@@ -226,6 +289,50 @@ impl Ui {
         }
     }
 
+    fn load_progress(&self) {
+        match Progress::load() {
+            Ok(progress) => *self.progress.borrow_mut() = progress,
+            Err(error) => self.warn(
+                &tr("Could not read the achievements: {error}")
+                    .replace("{error}", &error.to_string()),
+            ),
+        }
+        self.show_mute();
+    }
+
+    fn save_progress(&self) {
+        if let Err(error) = self.progress.borrow().save() {
+            self.warn(
+                &tr("Could not save the achievements: {error}")
+                    .replace("{error}", &error.to_string()),
+            );
+        }
+    }
+
+    fn toggle_mute(self: &Rc<Self>) {
+        let muted = !self.progress.borrow().is_muted();
+        self.progress.borrow().set_muted(muted);
+        self.save_progress();
+        self.show_mute();
+        self.refresh();
+    }
+
+    fn show_mute(&self) {
+        let (icon, label) = if self.progress.borrow().is_muted() {
+            ("audio-volume-muted-symbolic", tr("Unmute"))
+        } else {
+            ("audio-volume-high-symbolic", tr("Mute"))
+        };
+        self.mute_button.set_icon_name(icon);
+        big_gtk_kit::tooltip::name_control(&self.mute_button, &label);
+    }
+
+    fn sound(&self, sound: Sound) {
+        if !self.progress.borrow().is_muted() {
+            self.speaker.play(sound);
+        }
+    }
+
     fn warn(&self, message: &str) {
         self.banner.set_title(message);
         self.banner.set_revealed(true);
@@ -242,6 +349,8 @@ impl Ui {
             (gdk::Key::Escape, Phase::Over) => self.set_phase(Phase::Start),
             (gdk::Key::Escape, _) => self.confirm_exit(),
             (gdk::Key::t, _) => self.show_top_scores(),
+            (gdk::Key::m, _) => self.toggle_mute(),
+            (gdk::Key::d, Phase::Start) => self.start_daily(),
             (gdk::Key::p, Phase::Playing | Phase::Paused) => self.toggle_pause(),
             (gdk::Key::Return | gdk::Key::KP_Enter, Phase::Start | Phase::Over) => self.start(),
             (key, Phase::Playing) => return self.play(key),
@@ -266,7 +375,9 @@ impl Ui {
                     None
                 }
                 gdk::Key::Up | gdk::Key::z => {
-                    game.rotate();
+                    if game.rotate() {
+                        self.sound(Sound::Rotate);
+                    }
                     None
                 }
                 gdk::Key::Down => game.soft_drop(),
@@ -276,6 +387,7 @@ impl Ui {
                 }
                 gdk::Key::space => {
                     if game.use_power() {
+                        self.sound(Sound::Power);
                         self.board.play(Effect::Tint);
                         self.say(&tr("BIGLINUX SUPER MODE!"), GOLD, HEIGHT / 2);
                         None
@@ -295,6 +407,7 @@ impl Ui {
         if let Some(landing) = landing {
             self.celebrate(&landing);
         }
+        self.award();
         if self.game.borrow().is_over() {
             self.finish();
         } else {
@@ -303,12 +416,28 @@ impl Ui {
     }
 
     fn celebrate(&self, landing: &Landing) {
+        if landing.panic {
+            self.sound(Sound::Panic);
+        }
         let Some(&first) = landing.cleared.first() else {
+            if landing.panic {
+                self.say(&tr("KERNEL PANIC!"), FIRE, HEIGHT - 5);
+            } else {
+                self.sound(Sound::Land);
+            }
             return;
         };
+        self.sound(Sound::Lines(landing.cleared.len()));
         for &row in &landing.cleared {
             self.board.play(Effect::Flash { row });
         }
+        if !landing.blasted.is_empty() {
+            self.sound(Sound::Blast);
+            self.board.play(Effect::Blast {
+                cells: landing.blasted.clone(),
+            });
+        }
+
         let (combo, level) = {
             let game = self.game.borrow();
             (game.combo, game.level)
@@ -323,16 +452,29 @@ impl Ui {
             let run = tr("COMBO x{combo}").replace("{combo}", &combo.to_string());
             lines = format!("{lines} {run}");
         }
-        self.say(&lines, YELLOW, first);
+        let mut messages = vec![(lines, YELLOW)];
+        if !landing.blasted.is_empty() {
+            messages.push((tr("BOOM!"), FIRE));
+        }
+        if landing.solved_panics > 0 {
+            messages.push((tr("PANIC SOLVED!"), GOLD));
+        }
+        let powers = landing.powers.iter();
+        messages.extend(powers.map(|&distro| (power_text(distro).0, LIME)));
         if landing.perfect {
-            self.say(&tr("PERFECT CLEAR!"), GOLD, HEIGHT / 2 - 2);
+            messages.push((tr("PERFECT CLEAR!"), GOLD));
         }
         if landing.level_up {
-            self.say(
-                &tr("LEVEL {level}!").replace("{level}", &level.to_string()),
-                LIME,
-                HEIGHT / 2,
-            );
+            let text = tr("LEVEL {level}!").replace("{level}", &level.to_string());
+            messages.push((text, LIME));
+        }
+        if landing.panic {
+            messages.push((tr("KERNEL PANIC!"), FIRE));
+        }
+        // They pile up from the cleared row, or from lower when that one is near the top.
+        let lowest = first.max(messages.len());
+        for (index, (text, color)) in messages.iter().enumerate() {
+            self.say(text, *color, lowest - index);
         }
     }
 
@@ -341,14 +483,71 @@ impl Ui {
             text: text.to_owned(),
             color,
             row,
+            lasting: false,
         });
         self.board
             .announce(text, gtk::AccessibleAnnouncementPriority::Medium);
     }
 
+    /// Gives the achievements the game has just earned.
+    fn award(&self) {
+        let is_daily = self.daily.borrow().is_some();
+        let new: Vec<&str> = {
+            let (game, progress) = (self.game.borrow(), self.progress.borrow());
+            Achievement::ALL
+                .into_iter()
+                .filter(|&each| !progress.has(each) && each.is_earned(&game, is_daily))
+                .inspect(|&each| progress.add(each))
+                .map(Achievement::title)
+                .collect()
+        };
+        if new.is_empty() {
+            return;
+        }
+        self.save_progress();
+        self.sound(Sound::Achievement);
+        for (index, title) in new.iter().enumerate() {
+            self.board.play(Effect::Words {
+                text: format!("★ {title}"),
+                color: GOLD,
+                row: 1 + index * 2,
+                lasting: true,
+            });
+            let text = tr("Achievement: {title}").replace("{title}", title);
+            self.board
+                .announce(&text, gtk::AccessibleAnnouncementPriority::Medium);
+            let earned = self.earned.label();
+            let line_break = if earned.is_empty() { "" } else { "\n" };
+            self.earned
+                .set_label(&format!("{earned}{line_break}★ {title}"));
+        }
+        self.earned.set_visible(true);
+    }
+
+    /// Another game of the same kind; from the start page, an ordinary one.
     fn start(self: &Rc<Self>) {
-        *self.game.borrow_mut() = Game::new();
+        if self.phase.get() != Phase::Start && self.daily.borrow().is_some() {
+            self.start_daily();
+        } else {
+            self.daily.take();
+            self.deal(Game::new());
+        }
+    }
+
+    fn start_daily(self: &Rc<Self>) {
+        let Some(today) = Day::today() else {
+            return;
+        };
+        let game = Game::with_seed(today.number);
+        self.daily.replace(Some(today));
+        self.deal(game);
+    }
+
+    fn deal(self: &Rc<Self>, game: Game) {
+        *self.game.borrow_mut() = game;
         self.board.clear_effects();
+        self.earned.set_label("");
+        self.earned.set_visible(false);
         self.set_phase(Phase::Playing);
     }
 
@@ -379,11 +578,36 @@ impl Ui {
                 );
             }
         }
+        self.finish_daily(score);
+        self.sound(Sound::GameOver);
         self.board.announce(
             &tr("Game over. Score {score}").replace("{score}", &score.to_string()),
             gtk::AccessibleAnnouncementPriority::High,
         );
         self.set_phase(Phase::Over);
+    }
+
+    fn finish_daily(&self, score: u32) {
+        let daily = self.daily.borrow();
+        self.daily_note.set_visible(daily.is_some());
+        let Some(day) = daily.as_ref() else {
+            return;
+        };
+        let best = self.progress.borrow().daily_best(day.number).max(score);
+        self.progress.borrow().set_daily_best(day.number, best);
+        self.save_progress();
+        self.daily_note.set_label(
+            &tr("Daily Challenge {date}\nBest today: {score}")
+                .replace("{date}", &day.text)
+                .replace("{score}", &best.to_string()),
+        );
+    }
+
+    fn show_daily_best(&self) {
+        let best = Day::today().map_or(0, |day| self.progress.borrow().daily_best(day.number));
+        self.daily_best.set_visible(best > 0);
+        self.daily_best
+            .set_label(&tr("Best today: {score}").replace("{score}", &best.to_string()));
     }
 
     /// The focus stays on the board under a veil, so a Space meant for the game
@@ -403,7 +627,9 @@ impl Ui {
         };
         self.pause_button.set_icon_name(icon);
         big_gtk_kit::tooltip::name_control(&self.pause_button, &label);
-        if phase != Phase::Start {
+        if phase == Phase::Start {
+            self.show_daily_best();
+        } else {
             self.board.grab_focus();
         }
         self.refresh();
@@ -427,6 +653,9 @@ impl Ui {
             .set_values([game.score, game.level, game.lines, game.max_combo]);
         self.panel.show(&game, self.scores.borrow().best());
         self.board.queue_draw();
+        self.speaker.set_music(
+            phase == Phase::Playing && !self.is_suspended() && !self.progress.borrow().is_muted(),
+        );
 
         if phase != Phase::Playing || self.is_suspended() {
             self.gravity.cancel();
@@ -495,15 +724,7 @@ impl Ui {
         if self.window.visible_dialog().is_some() {
             return;
         }
-        let list = gtk::ListBox::builder()
-            .selection_mode(gtk::SelectionMode::None)
-            .css_classes(["boxed-list"])
-            .margin_top(12)
-            .margin_bottom(24)
-            .margin_start(18)
-            .margin_end(18)
-            .valign(gtk::Align::Start)
-            .build();
+        let list = boxed_list();
         for (place, score) in self.scores.borrow().iter().enumerate() {
             let value = gtk::Label::builder()
                 .label(score.to_string())
@@ -519,13 +740,73 @@ impl Ui {
             row.add_suffix(&value);
             list.append(&row);
         }
-        let view = adw::ToolbarView::builder().content(&list).build();
+        self.present_page(&tr("Top 5 Scores"), 360, &list);
+    }
+
+    fn show_achievements(self: &Rc<Self>) {
+        let list = boxed_list();
+        let progress = self.progress.borrow();
+        for achievement in Achievement::ALL {
+            let is_earned = progress.has(achievement);
+            let (icon, state) = if is_earned {
+                ("starred-symbolic", tr("Achieved"))
+            } else {
+                ("non-starred-symbolic", tr("Not achieved yet"))
+            };
+            let star = gtk::Image::builder()
+                .icon_name(icon)
+                .accessible_role(gtk::AccessibleRole::Img)
+                .build();
+            star.update_property(&[gtk::accessible::Property::Label(&state)]);
+            star.add_css_class(if is_earned { "gold" } else { "dimmed" });
+            let row = text_row(achievement.title(), &achievement.description());
+            row.add_prefix(&star);
+            list.append(&row);
+        }
+        self.present_page(&tr("Achievements"), 440, &list);
+    }
+
+    fn show_powers(self: &Rc<Self>) {
+        let list = boxed_list();
+        for distro in Distro::ALL {
+            let (power, what) = power_text(distro);
+            let piece = PieceView::new(10);
+            piece.show_piece(Some(distro), distro.name());
+            let row = text_row(&format!("{}: {power}", distro.name()), &what);
+            row.add_prefix(&piece);
+            list.append(&row);
+        }
+        list.append(&text_row(
+            &tr("Kernel Panic"),
+            &tr("From level 2, a gray row with one gap pushes the board up now and then. Clearing it pays 500 points for each level."),
+        ));
+        let how = gtk::Label::builder()
+            .label(tr("Complete a line with four or more blocks of one distribution to trigger its power."))
+            .wrap(true)
+            .xalign(0.0)
+            .margin_top(12)
+            .margin_start(18)
+            .margin_end(18)
+            .build();
+        let column = gtk::Box::new(gtk::Orientation::Vertical, 6);
+        column.append(&how);
+        column.append(&list);
+        self.present_page(&tr("Powers"), 480, &column);
+    }
+
+    fn present_page(&self, title: &str, width: i32, content: &impl IsA<gtk::Widget>) {
+        let scroller = gtk::ScrolledWindow::builder()
+            .hscrollbar_policy(gtk::PolicyType::Never)
+            .propagate_natural_height(true)
+            .child(content)
+            .build();
+        let view = adw::ToolbarView::builder().content(&scroller).build();
         view.add_top_bar(&big_gtk_kit::window_handle::header_bar(
             adw::HeaderBar::builder(),
         ));
         big_gtk_kit::dialog::Dialog::builder(Some(&self.window))
-            .title(tr("Top 5 Scores"))
-            .content_width(360)
+            .title(title)
+            .content_width(width)
             .child(&view)
             .build()
             .present();
@@ -537,7 +818,9 @@ impl Ui {
         }
         let game = self.game.borrow();
         let rank = self.rank.is_visible().then(|| self.rank.label());
-        let Some(picture) = card::render(&self.board, &game, rank.as_deref()) else {
+        let daily = self.daily.borrow();
+        let date = daily.as_ref().map(|day| day.text.as_str());
+        let Some(picture) = card::render(&self.board, &game, rank.as_deref(), date) else {
             return;
         };
         let preview = gtk::Picture::builder()
@@ -594,7 +877,7 @@ impl Ui {
 }
 
 /// What each key does, as (action, keys).
-fn controls_text() -> [(String, String); 9] {
+fn controls_text() -> [(String, String); 11] {
     [
         (tr("Move"), "← →".to_owned()),
         (
@@ -610,7 +893,9 @@ fn controls_text() -> [(String, String); 9] {
         (tr("Hold"), "C".to_owned()),
         (tr("BigLinux Power"), tr("Space, when charged")),
         (tr("Pause"), "P".to_owned()),
+        (tr("Daily Challenge"), "D".to_owned()),
         (tr("Top Scores"), "T".to_owned()),
+        (tr("Mute"), "M".to_owned()),
         (
             tr("Exit"),
             // Translators: the Esc key, as keyboards of this language name it.
@@ -619,7 +904,69 @@ fn controls_text() -> [(String, String); 9] {
     ]
 }
 
-fn start_page() -> gtk::ScrolledWindow {
+/// The name of a distribution's power and what it does.
+fn power_text(distro: Distro) -> (String, String) {
+    match distro {
+        Distro::Ubuntu => (
+            // Translators: Ubuntu's power, after its Long Term Support releases.
+            tr("LTS"),
+            tr("The combo survives one piece that clears nothing"),
+        ),
+        Distro::Debian => (
+            // Translators: Debian's power, after its fame.
+            tr("Stability"),
+            tr("Pieces fall at half speed for 10 seconds"),
+        ),
+        Distro::Fedora => (
+            // Translators: Fedora's power, after software too new to be tested.
+            tr("Bleeding Edge"),
+            tr("The next lines are worth double"),
+        ),
+        Distro::Arch => (
+            // Translators: Arch's power, after the way it is updated.
+            tr("Rolling Release"),
+            tr("Swaps the next piece for another"),
+        ),
+        Distro::Mint => (
+            // Translators: Linux Mint's power, a play on the fresh taste of mint.
+            tr("Fresh Mint"),
+            tr("The bottom row goes away"),
+        ),
+        Distro::OpenSuse => (
+            // Translators: openSUSE's power, after the animal of its logo.
+            tr("Chameleon"),
+            tr("The next piece turns into the BigLinux cross"),
+        ),
+        Distro::BigLinux => (
+            // Translators: what the BigLinux cross does, a play on its name.
+            tr("Big Bang"),
+            tr("Any line it completes blows up the blocks around it"),
+        ),
+    }
+}
+
+fn boxed_list() -> gtk::ListBox {
+    gtk::ListBox::builder()
+        .selection_mode(gtk::SelectionMode::None)
+        .css_classes(["boxed-list"])
+        .margin_top(12)
+        .margin_bottom(24)
+        .margin_start(18)
+        .margin_end(18)
+        .valign(gtk::Align::Start)
+        .build()
+}
+
+fn text_row(title: &str, subtitle: &str) -> adw::ActionRow {
+    adw::ActionRow::builder()
+        .use_markup(false)
+        .title(title)
+        .subtitle(subtitle)
+        .focusable(false)
+        .build()
+}
+
+fn start_page(daily_best: &gtk::Label) -> gtk::ScrolledWindow {
     let title = gtk::Label::builder()
         .label("BIG BLOCKS")
         .css_classes(["title-1", "gold"])
@@ -677,9 +1024,19 @@ fn start_page() -> gtk::ScrolledWindow {
     let start = gtk::Button::builder()
         .label(tr("Start Game"))
         .action_name("win.start")
-        .halign(gtk::Align::Center)
         .css_classes(["pill", "suggested-action"])
         .build();
+    let daily = gtk::Button::builder()
+        .label(tr("Daily Challenge"))
+        .action_name("win.daily")
+        .css_classes(["pill"])
+        .build();
+    let buttons = gtk::Box::builder()
+        .spacing(12)
+        .halign(gtk::Align::Center)
+        .build();
+    buttons.append(&start);
+    buttons.append(&daily);
 
     let column = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
@@ -696,7 +1053,8 @@ fn start_page() -> gtk::ScrolledWindow {
     column.append(&heading);
     column.append(&pieces);
     column.append(&card);
-    column.append(&start);
+    column.append(&buttons);
+    column.append(daily_best);
     let clamp = adw::Clamp::builder()
         .maximum_size(560)
         .child(&column)
@@ -719,8 +1077,10 @@ fn latin(key: gdk::Key, keycode: u32) -> gdk::Key {
     match keycode {
         28 => gdk::Key::t,
         33 => gdk::Key::p,
+        40 => gdk::Key::d,
         52 => gdk::Key::z,
         54 => gdk::Key::c,
+        58 => gdk::Key::m,
         _ => key,
     }
 }
@@ -751,6 +1111,7 @@ struct Panel {
     held: PieceView,
     power: gtk::ProgressBar,
     power_hint: gtk::Label,
+    lasting: gtk::Label,
 }
 
 impl Panel {
@@ -815,6 +1176,12 @@ impl Panel {
         power_column.append(&power_caption);
         power_column.append(&power);
         power_column.append(&power_hint);
+        let lasting = gtk::Label::builder()
+            .xalign(0.0)
+            .wrap(true)
+            .css_classes(["caption-heading", "ready"])
+            .build();
+        power_column.append(&lasting);
 
         root.append(&score_column);
         root.append(&pair(&best_column, &combo_column));
@@ -832,6 +1199,7 @@ impl Panel {
             held,
             power,
             power_hint,
+            lasting,
         }
     }
 
@@ -872,6 +1240,11 @@ impl Panel {
         } else {
             self.power_hint.remove_css_class("ready");
         }
+        let lasting: Vec<String> = game
+            .lasting_powers()
+            .map(|distro| power_text(distro).0)
+            .collect();
+        self.lasting.set_label(&lasting.join(" · "));
     }
 }
 
@@ -885,7 +1258,7 @@ struct Veil {
 }
 
 impl Veil {
-    fn new(title: &str, note: Option<&gtk::Label>, names: &[String; 4], button: &str) -> Self {
+    fn new(title: &str, notes: &[&gtk::Label], names: &[String; 4], button: &str) -> Self {
         let title = gtk::Label::builder()
             .label(title)
             .css_classes(["title-1"])
@@ -933,7 +1306,7 @@ impl Veil {
             .hexpand(true)
             .build();
         column.append(&title);
-        if let Some(note) = note {
+        for &note in notes {
             column.append(note);
         }
         column.append(&card);

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigblocks\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
-"POT-Creation-Date: 2026-12-22 14:41-0300\n"
+"POT-Creation-Date: 2026-12-22 15:23-0300\n"
 "PO-Revision-Date: 2026-12-22 13:50-0300\n"
 "Last-Translator: BigCommunity\n"
 "Language-Team: BigCommunity\n"
@@ -15,6 +15,46 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/achievements.rs
+msgid "Clear a line"
+msgstr "Töröljön egy sort"
+
+#: src/achievements.rs
+msgid "Clear four lines at once with the Arch piece"
+msgstr "Töröljön egyszerre négy sort az Arch elemmel"
+
+#: src/achievements.rs
+msgid "Blow blocks up with the BigLinux cross"
+msgstr "Robbantson fel kockákat a BigLinux-kereszttel"
+
+#: src/achievements.rs
+msgid "Clear a Kernel Panic row"
+msgstr "Töröljön egy Kernel Panic sort"
+
+#: src/achievements.rs
+msgid "Reach a x5 combo"
+msgstr "Érjen el x5 kombót"
+
+#: src/achievements.rs
+msgid "Use the BigLinux Power twice in one game"
+msgstr "Használja a BigLinux-erőt kétszer egy játékban"
+
+#: src/achievements.rs
+msgid "Empty the whole board"
+msgstr "Ürítse ki az egész táblát"
+
+#: src/achievements.rs
+msgid "Reach level 5"
+msgstr "Érje el az 5. szintet"
+
+#: src/achievements.rs
+msgid "Trigger the power of all six distributions in one game"
+msgstr "Aktiválja mind a hat disztribúció erejét egy játékban"
+
+#: src/achievements.rs
+msgid "Finish a Daily Challenge"
+msgstr "Teljesítsen egy Napi kihívást"
 
 #: src/board.rs
 msgid "Game board"
@@ -36,6 +76,10 @@ msgstr "Sorok"
 #: src/card.rs src/window.rs
 msgid "Max Combo"
 msgstr "Max. kombó"
+
+#: src/card.rs src/window.rs
+msgid "Daily Challenge"
+msgstr "Napi kihívás"
 
 #: src/window.rs
 msgid "Paused"
@@ -77,12 +121,24 @@ msgid "Pause"
 msgstr "Szünet"
 
 #: src/window.rs
+msgid "Mute"
+msgstr "Némítás"
+
+#: src/window.rs
 msgid "Main Menu"
 msgstr "Főmenü"
 
 #: src/window.rs
 msgid "Top Scores"
 msgstr "Legjobb pontszámok"
+
+#: src/window.rs
+msgid "Achievements"
+msgstr "Teljesítmények"
+
+#: src/window.rs
+msgid "Powers"
+msgstr "Erők"
 
 #: src/window.rs
 msgid "About Big Blocks"
@@ -98,8 +154,26 @@ msgid "Could not read the top scores: {error}"
 msgstr "A legjobb pontszámok nem olvashatók be: {error}"
 
 #: src/window.rs
+#, rust-format
+msgid "Could not read the achievements: {error}"
+msgstr "A teljesítmények nem olvashatók be: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the achievements: {error}"
+msgstr "A teljesítmények nem menthetők: {error}"
+
+#: src/window.rs
+msgid "Unmute"
+msgstr "Hang bekapcsolása"
+
+#: src/window.rs
 msgid "BIGLINUX SUPER MODE!"
 msgstr "BIGLINUX SZUPER MÓD!"
+
+#: src/window.rs
+msgid "KERNEL PANIC!"
+msgstr "KERNEL PANIC!"
 
 #: src/window.rs
 #, rust-format
@@ -115,6 +189,14 @@ msgid "COMBO x{combo}"
 msgstr "KOMBÓ x{combo}"
 
 #: src/window.rs
+msgid "BOOM!"
+msgstr "BUMM!"
+
+#: src/window.rs
+msgid "PANIC SOLVED!"
+msgstr "PÁNIK ELHÁRÍTVA!"
+
+#: src/window.rs
 msgid "PERFECT CLEAR!"
 msgstr "TELJES TÖRLÉS!"
 
@@ -122,6 +204,11 @@ msgstr "TELJES TÖRLÉS!"
 #, rust-format
 msgid "LEVEL {level}!"
 msgstr "{level}. SZINT!"
+
+#: src/window.rs
+#, rust-format
+msgid "Achievement: {title}"
+msgstr "Teljesítmény: {title}"
 
 #: src/window.rs
 msgid "New Best Score!"
@@ -144,6 +231,20 @@ msgid "Game over. Score {score}"
 msgstr "Játék vége. Pontszám: {score}"
 
 #: src/window.rs
+#, rust-format
+msgid ""
+"Daily Challenge {date}\n"
+"Best today: {score}"
+msgstr ""
+"Napi kihívás {date}\n"
+"Mai legjobb: {score}"
+
+#: src/window.rs
+#, rust-format
+msgid "Best today: {score}"
+msgstr "Mai legjobb: {score}"
+
+#: src/window.rs
 msgid "Exit Game?"
 msgstr "Kilép a játékból?"
 
@@ -163,6 +264,34 @@ msgstr "_Igen"
 #: src/window.rs
 msgid "Top 5 Scores"
 msgstr "Az 5 legjobb pontszám"
+
+#: src/window.rs
+msgid "Achieved"
+msgstr "Teljesítve"
+
+#: src/window.rs
+msgid "Not achieved yet"
+msgstr "Még nincs teljesítve"
+
+#: src/window.rs
+msgid "Kernel Panic"
+msgstr "Kernel Panic"
+
+#: src/window.rs
+msgid ""
+"From level 2, a gray row with one gap pushes the board up now and then. "
+"Clearing it pays 500 points for each level."
+msgstr ""
+"A 2. szinttől egy szürke, egylyukú sor időnként feljebb tolja a táblát. A "
+"törlése szintenként 500 pontot ér."
+
+#: src/window.rs
+msgid ""
+"Complete a line with four or more blocks of one distribution to trigger its "
+"power."
+msgstr ""
+"Töröljön egy sort egy disztribúció legalább négy kockájával, és aktiválódik "
+"az ereje."
 
 #: src/window.rs
 msgid "Copy Image"
@@ -224,6 +353,69 @@ msgstr "Kilépés"
 #: src/window.rs
 msgid "Esc"
 msgstr "Esc"
+
+#. Translators: Ubuntu's power, after its Long Term Support releases.
+#: src/window.rs
+msgid "LTS"
+msgstr "LTS"
+
+#: src/window.rs
+msgid "The combo survives one piece that clears nothing"
+msgstr "A kombó túlél egy elemet, amely nem töröl sort"
+
+#. Translators: Debian's power, after its fame.
+#: src/window.rs
+msgid "Stability"
+msgstr "Stabilitás"
+
+#: src/window.rs
+msgid "Pieces fall at half speed for 10 seconds"
+msgstr "Az elemek 10 másodpercig fele sebességgel esnek"
+
+#. Translators: Fedora's power, after software too new to be tested.
+#: src/window.rs
+msgid "Bleeding Edge"
+msgstr "Bleeding Edge"
+
+#: src/window.rs
+msgid "The next lines are worth double"
+msgstr "A következő sorok duplán érnek"
+
+#. Translators: Arch's power, after the way it is updated.
+#: src/window.rs
+msgid "Rolling Release"
+msgstr "Rolling Release"
+
+#: src/window.rs
+msgid "Swaps the next piece for another"
+msgstr "A következő elemet másikra cseréli"
+
+#. Translators: Linux Mint's power, a play on the fresh taste of mint.
+#: src/window.rs
+msgid "Fresh Mint"
+msgstr "Friss menta"
+
+#: src/window.rs
+msgid "The bottom row goes away"
+msgstr "Eltűnik a legalsó sor"
+
+#. Translators: openSUSE's power, after the animal of its logo.
+#: src/window.rs
+msgid "Chameleon"
+msgstr "Kaméleon"
+
+#: src/window.rs
+msgid "The next piece turns into the BigLinux cross"
+msgstr "A következő elem BigLinux-kereszt lesz"
+
+#. Translators: what the BigLinux cross does, a play on its name.
+#: src/window.rs
+msgid "Big Bang"
+msgstr "Nagy Bumm"
+
+#: src/window.rs
+msgid "Any line it completes blows up the blocks around it"
+msgstr "Az általa befejezett sor felrobbantja a környező kockákat"
 
 #: src/window.rs
 msgid "Powered by BigCommunity"
@@ -301,8 +493,8 @@ msgid ""
 "charge the BigLinux power, which empties the bottom of the board."
 msgstr ""
 "A Big Blocks hulló kockás logikai játék, amelyben minden elem egy Linux-"
-"disztribúciót jelképez. Töltsön ki sorokat a törlésükhöz, fűzze a törléseket "
-"kombókba, és töltse fel a BigLinux-erőt, amely kiüríti a tábla alját."
+"disztribúciót jelképez. Töltsön ki sorokat a törlésükhöz, fűzze a törléseket"
+" kombókba, és töltse fel a BigLinux-erőt, amely kiüríti a tábla alját."
 
 #: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
 msgid ""

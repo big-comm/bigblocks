@@ -19,6 +19,7 @@
 
 <p align="center">
   <a href="#how-to-play">How to play</a> •
+  <a href="#powers">Powers</a> •
   <a href="#scoring">Scoring</a> •
   <a href="#installation">Installation</a> •
   <a href="#building-from-source">Building</a> •
@@ -27,14 +28,19 @@
 
 <p align="center">
   <img src="docs/screenshots/start.png" alt="Start page with the seven pieces and the keys" width="49%">
-  <img src="docs/screenshots/game.png" alt="A game in progress: a cleared line makes a x2 combo" width="49%">
+  <img src="docs/screenshots/game.png" alt="A game in progress: a cleared line triggers the powers of Mint and Debian" width="49%">
 </p>
 
-Stack Ubuntu, Debian, Fedora, Arch, Mint, openSUSE and BigLinux, complete rows and chain combos. Each cleared line charges the **BigLinux Power**, ready to sweep the bottom of the board when the stack gets too high.
+Stack Ubuntu, Debian, Fedora, Arch, Mint, openSUSE and BigLinux, complete rows and chain combos. Every distribution has a power of its own, and the **BigLinux cross**, the piece with a fifth block, blows up whatever surrounds the line it completes.
 
 ## Features
 
-- **Seven pieces**, each with the color and the initial of its distribution. The five-block BigLinux cross is the rare one.
+- **Seven pieces**, each with the color and the initial of its distribution. The five-block BigLinux cross is the rare one, and explodes when it completes a line.
+- **Distribution powers**, from Debian's stability to Arch's rolling release.
+- **Kernel Panic** rows that push the board up, and pay well when cleared.
+- **A Daily Challenge** that deals the same pieces to everyone.
+- **Ten achievements**, for those who read man pages.
+- **Sound effects and music**, which M silences.
 - **BigLinux Power**, a charge that empties the three bottom rows.
 - **Hold and next piece**, with a preview of where the falling piece will land.
 - **Combos, perfect clears and levels** that speed the game up.
@@ -43,8 +49,8 @@ Stack Ubuntu, Debian, Fedora, Arch, Mint, openSUSE and BigLinux, complete rows a
 - **Native and light**: Rust, GTK 4 and libadwaita, in 30 languages.
 
 <p align="center">
-  <img src="docs/screenshots/power.png" alt="The BigLinux Power emptying the bottom of the board" width="49%">
-  <img src="docs/screenshots/scores.png" alt="The five best scores" width="49%">
+  <img src="docs/screenshots/powers.png" alt="The power of each distribution" width="49%">
+  <img src="docs/screenshots/achievements.png" alt="The ten achievements, six of them earned" width="49%">
 </p>
 
 ## How to play
@@ -57,9 +63,24 @@ Stack Ubuntu, Debian, Fedora, Arch, Mint, openSUSE and BigLinux, complete rows a
 | <kbd>Space</kbd> | Hard drop, or the BigLinux Power when it is charged |
 | <kbd>C</kbd> | Hold the piece, once per piece |
 | <kbd>P</kbd> | Pause and continue |
+| <kbd>D</kbd> | Daily Challenge, from the start page |
 | <kbd>T</kbd> | Top scores |
+| <kbd>M</kbd> | Sound on or off |
 | <kbd>Enter</kbd> | Start, or play again |
 | <kbd>Esc</kbd> | Exit, or go back to the start page after a game |
+
+## Powers
+
+A line with four or more blocks of one distribution triggers its power.
+
+| Distribution | Power | What it does |
+|--------------|-------|--------------|
+| Ubuntu | LTS | The combo survives one piece that clears nothing |
+| Debian | Stability | Pieces fall at half speed for 10 seconds |
+| Fedora | Bleeding Edge | The next lines are worth double |
+| Arch | Rolling Release | Swaps the next piece for another |
+| Mint | Fresh Mint | The bottom row goes away |
+| openSUSE | Chameleon | The next piece turns into the BigLinux cross |
 
 ## Scoring
 
@@ -69,6 +90,8 @@ Stack Ubuntu, Debian, Fedora, Arch, Mint, openSUSE and BigLinux, complete rows a
 | Combo | +50% for each clear in a row before this one |
 | Perfect clear (empty board) | 1000 × level |
 | BigLinux Power | 500 × level |
+| Kernel Panic row | 500 × level |
+| Block blown up by the BigLinux cross | 10 × level |
 | Soft drop, hard drop | 1 or 2 for each row |
 
 Every 10 lines raise the level, and each level makes the pieces fall faster. Each line charges 15% of the BigLinux Power.
@@ -112,7 +135,7 @@ It needs GTK 4.24 and libadwaita 1.10 or newer. The top scores are in `~/.local/
 ## Building from source
 
 ```bash
-sudo pacman -S --needed base-devel git rust gtk4 libadwaita
+sudo pacman -S --needed base-devel git rust gtk4 libadwaita libpulse
 git clone https://github.com/big-comm/bigblocks.git
 cd bigblocks
 cargo run --release

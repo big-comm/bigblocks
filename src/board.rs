@@ -6,22 +6,24 @@ use std::time::Duration;
 
 use adw::prelude::*;
 use adw::subclass::prelude::*;
-use gtk::{gdk, glib, graphene, pango};
+use gtk::{gdk, glib, graphene, gsk, pango};
 
 use crate::block;
-use crate::game::{Distro, Game, HEIGHT, Piece, WIDTH};
+use crate::game::{Block, Distro, Game, HEIGHT, Piece, WIDTH};
 use crate::translation::tr;
 
 const MIN_CELL: i32 = 16;
 const NATURAL_CELL: i32 = 30;
 const FLASH_MICROS: i64 = 400_000;
 const EFFECT_MICROS: i64 = 1_000_000;
+const LASTING_MICROS: i64 = 2_500_000;
 
 const BACKGROUND: gdk::RGBA = gdk::RGBA::new(0.0, 0.0, 0.0, 0.7);
 const LINE: gdk::RGBA = gdk::RGBA::new(1.0, 1.0, 1.0, 0.1);
 const GHOST: gdk::RGBA = gdk::RGBA::new(1.0, 1.0, 1.0, 0.2);
 const SYMBOL: gdk::RGBA = gdk::RGBA::new(1.0, 1.0, 1.0, 0.8);
 pub const GOLD: gdk::RGBA = gdk::RGBA::new(1.0, 0.84, 0.0, 1.0);
+pub const FIRE: gdk::RGBA = gdk::RGBA::new(1.0, 0.55, 0.1, 1.0);
 pub const YELLOW: gdk::RGBA = gdk::RGBA::new(1.0, 1.0, 0.0, 1.0);
 pub const LIME: gdk::RGBA = gdk::RGBA::new(0.0, 1.0, 0.0, 1.0);
 
@@ -33,7 +35,11 @@ pub enum Effect {
         text: String,
         color: gdk::RGBA,
         row: usize,
+        /// Stays long enough to be read during play.
+        lasting: bool,
     },
+    /// Cells the BigLinux cross blew up, as (column, row).
+    Blast { cells: Vec<(usize, usize)> },
     /// The board under the BigLinux power.
     Tint,
 }
@@ -42,7 +48,8 @@ impl Effect {
     fn duration(&self) -> i64 {
         match self {
             Self::Flash { .. } => FLASH_MICROS,
-            Self::Words { .. } | Self::Tint => EFFECT_MICROS,
+            Self::Words { lasting: true, .. } => LASTING_MICROS,
+            Self::Words { .. } | Self::Blast { .. } | Self::Tint => EFFECT_MICROS,
         }
     }
 }
@@ -55,7 +62,8 @@ struct Running {
 /// The block letters, laid out for one cell size.
 struct Symbols {
     cell: i32,
-    layouts: [pango::Layout; Distro::ALL.len()],
+    distros: [pango::Layout; Distro::ALL.len()],
+    panic: pango::Layout,
 }
 
 mod imp {
@@ -124,15 +132,15 @@ mod imp {
             draw_lines(snapshot, cell);
             for (row, blocks) in game.grid().iter().enumerate() {
                 for (column, block) in blocks.iter().enumerate() {
-                    if let Some(distro) = *block {
-                        self.draw_block(snapshot, distro, (column as i32, row as i32), cell);
+                    if let Some(block) = *block {
+                        self.draw_block(snapshot, block, (column as i32, row as i32), cell);
                     }
                 }
             }
             if !game.is_over() {
                 draw_ghost(snapshot, game.ghost(), cell);
                 for position in game.piece().cells() {
-                    self.draw_block(snapshot, game.piece().distro, position, cell);
+                    self.draw_block(snapshot, Block::Of(game.piece().distro), position, cell);
                 }
             }
         }
@@ -140,21 +148,25 @@ mod imp {
         fn draw_block(
             &self,
             snapshot: &gtk::Snapshot,
-            distro: Distro,
+            block: Block,
             (column, row): (i32, i32),
             cell: i32,
         ) {
-            block::draw(snapshot, distro, &area(column, row, 1, 1, cell));
+            block::draw(snapshot, block, &area(column, row, 1, 1, cell));
             let mut symbols = self.symbols.borrow_mut();
             let symbols = match &mut *symbols {
                 Some(symbols) if symbols.cell == cell => symbols,
                 outdated => outdated.insert(Symbols {
                     cell,
-                    layouts: Distro::ALL
+                    distros: Distro::ALL
                         .map(|distro| self.layout(distro.symbol(), f64::from(cell) * 0.5)),
+                    panic: self.layout("!", f64::from(cell) * 0.5),
                 }),
             };
-            let layout = &symbols.layouts[distro as usize];
+            let layout = match block {
+                Block::Of(distro) => &symbols.distros[distro as usize],
+                Block::Panic => &symbols.panic,
+            };
             let (width, height) = layout.pixel_size();
             let x = column * cell + (cell - width) / 2;
             let y = row * cell + (cell - height) / 2;
@@ -183,11 +195,28 @@ mod imp {
                         &area(0, *row as i32, WIDTH, 1, cell),
                     ),
                     Effect::Flash { .. } => {}
+                    Effect::Blast { cells } => {
+                        // Each spark grows out of its cell while it burns out.
+                        let grow = if animated {
+                            elapsed * cell as f32 * 0.6
+                        } else {
+                            0.0
+                        };
+                        for &(column, row) in cells {
+                            let spark = area(column as i32, row as i32, 1, 1, cell);
+                            snapshot.append_color(
+                                &FIRE.with_alpha(0.6 * left),
+                                &spark.inset_r(-grow, -grow),
+                            );
+                        }
+                    }
                     Effect::Tint => {
                         snapshot
                             .append_color(&GOLD.with_alpha(0.15), &area(0, 0, WIDTH, HEIGHT, cell));
                     }
-                    Effect::Words { text, color, row } => {
+                    Effect::Words {
+                        text, color, row, ..
+                    } => {
                         let layout = self.layout(text, f64::from(cell) * 0.75);
                         layout.set_width(cell * WIDTH as i32 * pango::SCALE);
                         layout.set_alignment(pango::Alignment::Center);
@@ -199,7 +228,14 @@ mod imp {
                         // A long message wraps, and still ends inside the board.
                         let lowest = HEIGHT as i32 * cell - layout.pixel_size().1;
                         let y = (*row as i32 * cell).min(lowest) as f32 - rise;
+                        // A dark outline keeps the words readable over blocks of any color.
+                        let dark = gdk::RGBA::BLACK.with_alpha(opacity);
+                        let edge = cell as f32 * 0.05;
+                        let outline = [(-edge, -edge), (edge, -edge), (-edge, edge), (edge, edge)]
+                            .map(|(dx, dy)| gsk::Shadow::new(dark, dx, dy, 0.0));
+                        snapshot.push_shadow(&outline);
                         draw_layout(snapshot, &layout, &color.with_alpha(opacity), 0.0, y);
+                        snapshot.pop();
                     }
                 }
             }
@@ -234,7 +270,7 @@ fn draw_ghost(snapshot: &gtk::Snapshot, ghost: Piece, cell: i32) {
         let bounds = area(column, row, 1, 1, cell);
         snapshot.append_color(&GHOST, &bounds);
         snapshot.append_border(
-            &gtk::gsk::RoundedRect::from_rect(bounds, 0.0),
+            &gsk::RoundedRect::from_rect(bounds, 0.0),
             &[1.0; 4],
             &[GHOST; 4],
         );

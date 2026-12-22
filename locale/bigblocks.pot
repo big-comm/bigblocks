@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigblocks\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
-"POT-Creation-Date: 2026-12-22 14:41-0300\n"
+"POT-Creation-Date: 2026-12-22 15:53-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,46 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: src/achievements.rs
+msgid "Clear a line"
+msgstr ""
+
+#: src/achievements.rs
+msgid "Clear four lines at once with the Arch piece"
+msgstr ""
+
+#: src/achievements.rs
+msgid "Blow blocks up with the BigLinux cross"
+msgstr ""
+
+#: src/achievements.rs
+msgid "Clear a Kernel Panic row"
+msgstr ""
+
+#: src/achievements.rs
+msgid "Reach a x5 combo"
+msgstr ""
+
+#: src/achievements.rs
+msgid "Use the BigLinux Power twice in one game"
+msgstr ""
+
+#: src/achievements.rs
+msgid "Empty the whole board"
+msgstr ""
+
+#: src/achievements.rs
+msgid "Reach level 5"
+msgstr ""
+
+#: src/achievements.rs
+msgid "Trigger the power of all six distributions in one game"
+msgstr ""
+
+#: src/achievements.rs
+msgid "Finish a Daily Challenge"
+msgstr ""
 
 #: src/board.rs
 msgid "Game board"
@@ -37,6 +77,10 @@ msgstr ""
 #. Translators: longest run of pieces in a row that cleared lines.
 #: src/card.rs src/window.rs
 msgid "Max Combo"
+msgstr ""
+
+#: src/card.rs src/window.rs
+msgid "Daily Challenge"
 msgstr ""
 
 #: src/window.rs
@@ -79,11 +123,23 @@ msgid "Pause"
 msgstr ""
 
 #: src/window.rs
+msgid "Mute"
+msgstr ""
+
+#: src/window.rs
 msgid "Main Menu"
 msgstr ""
 
 #: src/window.rs
 msgid "Top Scores"
+msgstr ""
+
+#: src/window.rs
+msgid "Achievements"
+msgstr ""
+
+#: src/window.rs
+msgid "Powers"
 msgstr ""
 
 #: src/window.rs
@@ -100,7 +156,25 @@ msgid "Could not read the top scores: {error}"
 msgstr ""
 
 #: src/window.rs
+#, rust-format
+msgid "Could not read the achievements: {error}"
+msgstr ""
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the achievements: {error}"
+msgstr ""
+
+#: src/window.rs
+msgid "Unmute"
+msgstr ""
+
+#: src/window.rs
 msgid "BIGLINUX SUPER MODE!"
+msgstr ""
+
+#: src/window.rs
+msgid "KERNEL PANIC!"
 msgstr ""
 
 #: src/window.rs
@@ -117,12 +191,25 @@ msgid "COMBO x{combo}"
 msgstr ""
 
 #: src/window.rs
+msgid "BOOM!"
+msgstr ""
+
+#: src/window.rs
+msgid "PANIC SOLVED!"
+msgstr ""
+
+#: src/window.rs
 msgid "PERFECT CLEAR!"
 msgstr ""
 
 #: src/window.rs
 #, rust-format
 msgid "LEVEL {level}!"
+msgstr ""
+
+#: src/window.rs
+#, rust-format
+msgid "Achievement: {title}"
 msgstr ""
 
 #: src/window.rs
@@ -146,6 +233,18 @@ msgid "Game over. Score {score}"
 msgstr ""
 
 #: src/window.rs
+#, rust-format
+msgid ""
+"Daily Challenge {date}\n"
+"Best today: {score}"
+msgstr ""
+
+#: src/window.rs
+#, rust-format
+msgid "Best today: {score}"
+msgstr ""
+
+#: src/window.rs
 msgid "Exit Game?"
 msgstr ""
 
@@ -164,6 +263,30 @@ msgstr ""
 
 #: src/window.rs
 msgid "Top 5 Scores"
+msgstr ""
+
+#: src/window.rs
+msgid "Achieved"
+msgstr ""
+
+#: src/window.rs
+msgid "Not achieved yet"
+msgstr ""
+
+#: src/window.rs
+msgid "Kernel Panic"
+msgstr ""
+
+#: src/window.rs
+msgid ""
+"From level 2, a gray row with one gap pushes the board up now and then. "
+"Clearing it pays 500 points for each level."
+msgstr ""
+
+#: src/window.rs
+msgid ""
+"Complete a line with four or more blocks of one distribution to trigger its "
+"power."
 msgstr ""
 
 #: src/window.rs
@@ -225,6 +348,69 @@ msgstr ""
 #. Translators: the Esc key, as keyboards of this language name it.
 #: src/window.rs
 msgid "Esc"
+msgstr ""
+
+#. Translators: Ubuntu's power, after its Long Term Support releases.
+#: src/window.rs
+msgid "LTS"
+msgstr ""
+
+#: src/window.rs
+msgid "The combo survives one piece that clears nothing"
+msgstr ""
+
+#. Translators: Debian's power, after its fame.
+#: src/window.rs
+msgid "Stability"
+msgstr ""
+
+#: src/window.rs
+msgid "Pieces fall at half speed for 10 seconds"
+msgstr ""
+
+#. Translators: Fedora's power, after software too new to be tested.
+#: src/window.rs
+msgid "Bleeding Edge"
+msgstr ""
+
+#: src/window.rs
+msgid "The next lines are worth double"
+msgstr ""
+
+#. Translators: Arch's power, after the way it is updated.
+#: src/window.rs
+msgid "Rolling Release"
+msgstr ""
+
+#: src/window.rs
+msgid "Swaps the next piece for another"
+msgstr ""
+
+#. Translators: Linux Mint's power, a play on the fresh taste of mint.
+#: src/window.rs
+msgid "Fresh Mint"
+msgstr ""
+
+#: src/window.rs
+msgid "The bottom row goes away"
+msgstr ""
+
+#. Translators: openSUSE's power, after the animal of its logo.
+#: src/window.rs
+msgid "Chameleon"
+msgstr ""
+
+#: src/window.rs
+msgid "The next piece turns into the BigLinux cross"
+msgstr ""
+
+#. Translators: what the BigLinux cross does, a play on its name.
+#: src/window.rs
+msgid "Big Bang"
+msgstr ""
+
+#: src/window.rs
+msgid "Any line it completes blows up the blocks around it"
 msgstr ""
 
 #: src/window.rs

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigblocks\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
-"POT-Creation-Date: 2026-12-22 14:41-0300\n"
+"POT-Creation-Date: 2026-12-22 15:23-0300\n"
 "PO-Revision-Date: 2026-12-22 13:50-0300\n"
 "Last-Translator: BigCommunity\n"
 "Language-Team: BigCommunity\n"
@@ -15,6 +15,46 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/achievements.rs
+msgid "Clear a line"
+msgstr "한 줄 지우기"
+
+#: src/achievements.rs
+msgid "Clear four lines at once with the Arch piece"
+msgstr "Arch 블록으로 네 줄 한 번에 지우기"
+
+#: src/achievements.rs
+msgid "Blow blocks up with the BigLinux cross"
+msgstr "BigLinux 십자로 블록 폭파하기"
+
+#: src/achievements.rs
+msgid "Clear a Kernel Panic row"
+msgstr "Kernel Panic 줄 지우기"
+
+#: src/achievements.rs
+msgid "Reach a x5 combo"
+msgstr "x5 콤보 달성하기"
+
+#: src/achievements.rs
+msgid "Use the BigLinux Power twice in one game"
+msgstr "한 게임에서 BigLinux 파워 두 번 사용하기"
+
+#: src/achievements.rs
+msgid "Empty the whole board"
+msgstr "게임판 전체 비우기"
+
+#: src/achievements.rs
+msgid "Reach level 5"
+msgstr "레벨 5 도달하기"
+
+#: src/achievements.rs
+msgid "Trigger the power of all six distributions in one game"
+msgstr "한 게임에서 여섯 배포판의 파워 모두 발동하기"
+
+#: src/achievements.rs
+msgid "Finish a Daily Challenge"
+msgstr "일일 도전 완료하기"
 
 #: src/board.rs
 msgid "Game board"
@@ -36,6 +76,10 @@ msgstr "라인"
 #: src/card.rs src/window.rs
 msgid "Max Combo"
 msgstr "최대 콤보"
+
+#: src/card.rs src/window.rs
+msgid "Daily Challenge"
+msgstr "일일 도전"
 
 #: src/window.rs
 msgid "Paused"
@@ -77,12 +121,24 @@ msgid "Pause"
 msgstr "일시 정지"
 
 #: src/window.rs
+msgid "Mute"
+msgstr "음소거"
+
+#: src/window.rs
 msgid "Main Menu"
 msgstr "메인 메뉴"
 
 #: src/window.rs
 msgid "Top Scores"
 msgstr "최고 점수"
+
+#: src/window.rs
+msgid "Achievements"
+msgstr "업적"
+
+#: src/window.rs
+msgid "Powers"
+msgstr "파워"
 
 #: src/window.rs
 msgid "About Big Blocks"
@@ -98,8 +154,26 @@ msgid "Could not read the top scores: {error}"
 msgstr "최고 점수를 읽을 수 없습니다: {error}"
 
 #: src/window.rs
+#, rust-format
+msgid "Could not read the achievements: {error}"
+msgstr "업적을 읽을 수 없습니다: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the achievements: {error}"
+msgstr "업적을 저장할 수 없습니다: {error}"
+
+#: src/window.rs
+msgid "Unmute"
+msgstr "음소거 해제"
+
+#: src/window.rs
 msgid "BIGLINUX SUPER MODE!"
 msgstr "BIGLINUX 슈퍼 모드!"
+
+#: src/window.rs
+msgid "KERNEL PANIC!"
+msgstr "KERNEL PANIC!"
 
 #: src/window.rs
 #, rust-format
@@ -114,6 +188,14 @@ msgid "COMBO x{combo}"
 msgstr "{combo} 콤보!"
 
 #: src/window.rs
+msgid "BOOM!"
+msgstr "쾅!"
+
+#: src/window.rs
+msgid "PANIC SOLVED!"
+msgstr "패닉 해결!"
+
+#: src/window.rs
 msgid "PERFECT CLEAR!"
 msgstr "퍼펙트 클리어!"
 
@@ -121,6 +203,11 @@ msgstr "퍼펙트 클리어!"
 #, rust-format
 msgid "LEVEL {level}!"
 msgstr "레벨 {level}!"
+
+#: src/window.rs
+#, rust-format
+msgid "Achievement: {title}"
+msgstr "업적 달성: {title}"
 
 #: src/window.rs
 msgid "New Best Score!"
@@ -143,6 +230,20 @@ msgid "Game over. Score {score}"
 msgstr "게임 오버. 점수 {score}"
 
 #: src/window.rs
+#, rust-format
+msgid ""
+"Daily Challenge {date}\n"
+"Best today: {score}"
+msgstr ""
+"일일 도전 {date}\n"
+"오늘의 최고: {score}"
+
+#: src/window.rs
+#, rust-format
+msgid "Best today: {score}"
+msgstr "오늘의 최고: {score}"
+
+#: src/window.rs
 msgid "Exit Game?"
 msgstr "게임을 종료할까요?"
 
@@ -162,6 +263,30 @@ msgstr "예(_Y)"
 #: src/window.rs
 msgid "Top 5 Scores"
 msgstr "최고 점수 TOP 5"
+
+#: src/window.rs
+msgid "Achieved"
+msgstr "달성함"
+
+#: src/window.rs
+msgid "Not achieved yet"
+msgstr "아직 달성하지 못함"
+
+#: src/window.rs
+msgid "Kernel Panic"
+msgstr "Kernel Panic"
+
+#: src/window.rs
+msgid ""
+"From level 2, a gray row with one gap pushes the board up now and then. "
+"Clearing it pays 500 points for each level."
+msgstr "레벨 2부터는 빈칸이 하나 있는 회색 줄이 가끔 게임판을 밀어 올립니다. 이 줄을 지우면 레벨당 500점을 얻습니다."
+
+#: src/window.rs
+msgid ""
+"Complete a line with four or more blocks of one distribution to trigger its "
+"power."
+msgstr "같은 배포판 블록이 네 개 이상 든 줄을 지우면 그 파워가 발동합니다."
 
 #: src/window.rs
 msgid "Copy Image"
@@ -224,6 +349,69 @@ msgstr "종료"
 msgid "Esc"
 msgstr "Esc"
 
+#. Translators: Ubuntu's power, after its Long Term Support releases.
+#: src/window.rs
+msgid "LTS"
+msgstr "LTS"
+
+#: src/window.rs
+msgid "The combo survives one piece that clears nothing"
+msgstr "줄을 못 지운 블록 하나까지는 콤보 유지"
+
+#. Translators: Debian's power, after its fame.
+#: src/window.rs
+msgid "Stability"
+msgstr "안정성"
+
+#: src/window.rs
+msgid "Pieces fall at half speed for 10 seconds"
+msgstr "10초 동안 블록이 절반 속도로 떨어짐"
+
+#. Translators: Fedora's power, after software too new to be tested.
+#: src/window.rs
+msgid "Bleeding Edge"
+msgstr "블리딩 엣지"
+
+#: src/window.rs
+msgid "The next lines are worth double"
+msgstr "다음에 지우는 줄은 점수 두 배"
+
+#. Translators: Arch's power, after the way it is updated.
+#: src/window.rs
+msgid "Rolling Release"
+msgstr "롤링 릴리스"
+
+#: src/window.rs
+msgid "Swaps the next piece for another"
+msgstr "다음 블록을 다른 블록으로 교체"
+
+#. Translators: Linux Mint's power, a play on the fresh taste of mint.
+#: src/window.rs
+msgid "Fresh Mint"
+msgstr "상쾌한 민트"
+
+#: src/window.rs
+msgid "The bottom row goes away"
+msgstr "맨 아랫줄이 사라짐"
+
+#. Translators: openSUSE's power, after the animal of its logo.
+#: src/window.rs
+msgid "Chameleon"
+msgstr "카멜레온"
+
+#: src/window.rs
+msgid "The next piece turns into the BigLinux cross"
+msgstr "다음 블록이 BigLinux 십자로 변신"
+
+#. Translators: what the BigLinux cross does, a play on its name.
+#: src/window.rs
+msgid "Big Bang"
+msgstr "빅뱅"
+
+#: src/window.rs
+msgid "Any line it completes blows up the blocks around it"
+msgstr "이 십자가 완성한 줄은 주변 블록까지 폭파"
+
 #: src/window.rs
 msgid "Powered by BigCommunity"
 msgstr "Powered by BigCommunity"
@@ -281,8 +469,7 @@ msgstr "Big Blocks"
 
 #: usr/share/applications/org.communitybig.bigblocks.desktop
 msgid "Fun and challenging block puzzle game with engaging gameplay."
-msgstr ""
-"몰입감 있는 플레이를 즐길 수 있는 재미있고 도전적인 블록 퍼즐 게임입니다."
+msgstr "몰입감 있는 플레이를 즐길 수 있는 재미있고 도전적인 블록 퍼즐 게임입니다."
 
 #: usr/share/applications/org.communitybig.bigblocks.desktop
 msgid "game;puzzle;blocks;logic;challenge;entertainment;tetris;"
@@ -298,17 +485,14 @@ msgid ""
 "distribution. Complete rows to clear them, chain clears into combos and "
 "charge the BigLinux power, which empties the bottom of the board."
 msgstr ""
-"Big Blocks는 각 블록이 Linux 배포판을 나타내는 낙하 블록 퍼즐입니다. 가로줄"
-"을 채워 지우고, 연속으로 지워 콤보를 이어 가며, 게임판 아래쪽을 비우는 "
-"BigLinux 파워를 충전하세요."
+"Big Blocks는 각 블록이 Linux 배포판을 나타내는 낙하 블록 퍼즐입니다. 가로줄을 채워 지우고, 연속으로 지워 콤보를 이어 "
+"가며, 게임판 아래쪽을 비우는 BigLinux 파워를 충전하세요."
 
 #: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
 msgid ""
 "Hold a piece for later, see where the falling one will land, and keep your "
 "five best scores."
-msgstr ""
-"블록을 홀드해 두었다가 나중에 쓰고, 떨어지는 블록이 놓일 위치를 확인하며, 최"
-"고 점수 다섯 개를 기록하세요."
+msgstr "블록을 홀드해 두었다가 나중에 쓰고, 떨어지는 블록이 놓일 위치를 확인하며, 최고 점수 다섯 개를 기록하세요."
 
 #: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
 msgid "Rewritten as a native GTK and libadwaita application."
