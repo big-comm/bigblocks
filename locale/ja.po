@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigblocks\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
-"POT-Creation-Date: 2026-12-22 14:41-0300\n"
+"POT-Creation-Date: 2026-12-22 15:23-0300\n"
 "PO-Revision-Date: 2026-12-22 13:50-0300\n"
 "Last-Translator: BigCommunity\n"
 "Language-Team: BigCommunity\n"
@@ -15,6 +15,46 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/achievements.rs
+msgid "Clear a line"
+msgstr "ラインを1本消す"
+
+#: src/achievements.rs
+msgid "Clear four lines at once with the Arch piece"
+msgstr "Arch のブロックで4ライン同時に消す"
+
+#: src/achievements.rs
+msgid "Blow blocks up with the BigLinux cross"
+msgstr "BigLinux の十字でブロックを爆破する"
+
+#: src/achievements.rs
+msgid "Clear a Kernel Panic row"
+msgstr "Kernel Panic のラインを消す"
+
+#: src/achievements.rs
+msgid "Reach a x5 combo"
+msgstr "x5コンボを達成する"
+
+#: src/achievements.rs
+msgid "Use the BigLinux Power twice in one game"
+msgstr "1ゲーム中に BigLinuxパワーを2回使う"
+
+#: src/achievements.rs
+msgid "Empty the whole board"
+msgstr "盤面をすべて空にする"
+
+#: src/achievements.rs
+msgid "Reach level 5"
+msgstr "レベル5に到達する"
+
+#: src/achievements.rs
+msgid "Trigger the power of all six distributions in one game"
+msgstr "1ゲーム中に6つすべてのディストロのパワーを発動する"
+
+#: src/achievements.rs
+msgid "Finish a Daily Challenge"
+msgstr "デイリーチャレンジを最後までプレイする"
 
 #: src/board.rs
 msgid "Game board"
@@ -36,6 +76,10 @@ msgstr "ライン"
 #: src/card.rs src/window.rs
 msgid "Max Combo"
 msgstr "最大コンボ"
+
+#: src/card.rs src/window.rs
+msgid "Daily Challenge"
+msgstr "デイリーチャレンジ"
 
 #: src/window.rs
 msgid "Paused"
@@ -77,12 +121,24 @@ msgid "Pause"
 msgstr "一時停止"
 
 #: src/window.rs
+msgid "Mute"
+msgstr "ミュート"
+
+#: src/window.rs
 msgid "Main Menu"
 msgstr "メインメニュー"
 
 #: src/window.rs
 msgid "Top Scores"
 msgstr "ハイスコア"
+
+#: src/window.rs
+msgid "Achievements"
+msgstr "実績"
+
+#: src/window.rs
+msgid "Powers"
+msgstr "パワー"
 
 #: src/window.rs
 msgid "About Big Blocks"
@@ -98,8 +154,26 @@ msgid "Could not read the top scores: {error}"
 msgstr "ハイスコアを読み込めませんでした: {error}"
 
 #: src/window.rs
+#, rust-format
+msgid "Could not read the achievements: {error}"
+msgstr "実績を読み込めませんでした: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the achievements: {error}"
+msgstr "実績を保存できませんでした: {error}"
+
+#: src/window.rs
+msgid "Unmute"
+msgstr "ミュート解除"
+
+#: src/window.rs
 msgid "BIGLINUX SUPER MODE!"
 msgstr "BIGLINUXスーパーモード!"
+
+#: src/window.rs
+msgid "KERNEL PANIC!"
+msgstr "KERNEL PANIC!"
 
 #: src/window.rs
 #, rust-format
@@ -114,6 +188,14 @@ msgid "COMBO x{combo}"
 msgstr "{combo}コンボ!"
 
 #: src/window.rs
+msgid "BOOM!"
+msgstr "ドカーン!"
+
+#: src/window.rs
+msgid "PANIC SOLVED!"
+msgstr "パニック解決!"
+
+#: src/window.rs
 msgid "PERFECT CLEAR!"
 msgstr "全消し!"
 
@@ -121,6 +203,11 @@ msgstr "全消し!"
 #, rust-format
 msgid "LEVEL {level}!"
 msgstr "レベル{level}!"
+
+#: src/window.rs
+#, rust-format
+msgid "Achievement: {title}"
+msgstr "実績解除: {title}"
 
 #: src/window.rs
 msgid "New Best Score!"
@@ -143,6 +230,20 @@ msgid "Game over. Score {score}"
 msgstr "ゲームオーバー。スコア {score}"
 
 #: src/window.rs
+#, rust-format
+msgid ""
+"Daily Challenge {date}\n"
+"Best today: {score}"
+msgstr ""
+"デイリーチャレンジ {date}\n"
+"今日のベスト: {score}"
+
+#: src/window.rs
+#, rust-format
+msgid "Best today: {score}"
+msgstr "今日のベスト: {score}"
+
+#: src/window.rs
 msgid "Exit Game?"
 msgstr "ゲームを終了しますか？"
 
@@ -162,6 +263,30 @@ msgstr "はい(_Y)"
 #: src/window.rs
 msgid "Top 5 Scores"
 msgstr "ハイスコア トップ5"
+
+#: src/window.rs
+msgid "Achieved"
+msgstr "解除済み"
+
+#: src/window.rs
+msgid "Not achieved yet"
+msgstr "未解除"
+
+#: src/window.rs
+msgid "Kernel Panic"
+msgstr "Kernel Panic"
+
+#: src/window.rs
+msgid ""
+"From level 2, a gray row with one gap pushes the board up now and then. "
+"Clearing it pays 500 points for each level."
+msgstr "レベル2以降、隙間が1つある灰色のラインがときどき盤面を押し上げます。消すとレベルごとに500点獲得できます。"
+
+#: src/window.rs
+msgid ""
+"Complete a line with four or more blocks of one distribution to trigger its "
+"power."
+msgstr "同じディストロのブロックを4個以上含むラインを消すと、そのパワーが発動します。"
 
 #: src/window.rs
 msgid "Copy Image"
@@ -223,6 +348,69 @@ msgstr "終了"
 #: src/window.rs
 msgid "Esc"
 msgstr "Esc"
+
+#. Translators: Ubuntu's power, after its Long Term Support releases.
+#: src/window.rs
+msgid "LTS"
+msgstr "LTS"
+
+#: src/window.rs
+msgid "The combo survives one piece that clears nothing"
+msgstr "ラインを消せないブロックが1回あってもコンボが続く"
+
+#. Translators: Debian's power, after its fame.
+#: src/window.rs
+msgid "Stability"
+msgstr "安定性"
+
+#: src/window.rs
+msgid "Pieces fall at half speed for 10 seconds"
+msgstr "10秒間、ブロックの落下速度が半分になる"
+
+#. Translators: Fedora's power, after software too new to be tested.
+#: src/window.rs
+msgid "Bleeding Edge"
+msgstr "ブリーディングエッジ"
+
+#: src/window.rs
+msgid "The next lines are worth double"
+msgstr "次に消すラインの得点が2倍になる"
+
+#. Translators: Arch's power, after the way it is updated.
+#: src/window.rs
+msgid "Rolling Release"
+msgstr "ローリングリリース"
+
+#: src/window.rs
+msgid "Swaps the next piece for another"
+msgstr "次のブロックを別のものに入れ替える"
+
+#. Translators: Linux Mint's power, a play on the fresh taste of mint.
+#: src/window.rs
+msgid "Fresh Mint"
+msgstr "フレッシュミント"
+
+#: src/window.rs
+msgid "The bottom row goes away"
+msgstr "一番下のラインが消える"
+
+#. Translators: openSUSE's power, after the animal of its logo.
+#: src/window.rs
+msgid "Chameleon"
+msgstr "カメレオン"
+
+#: src/window.rs
+msgid "The next piece turns into the BigLinux cross"
+msgstr "次のブロックが BigLinux の十字に変わる"
+
+#. Translators: what the BigLinux cross does, a play on its name.
+#: src/window.rs
+msgid "Big Bang"
+msgstr "ビッグバン"
+
+#: src/window.rs
+msgid "Any line it completes blows up the blocks around it"
+msgstr "この十字でラインを消すと、周りのブロックも爆発する"
 
 #: src/window.rs
 msgid "Powered by BigCommunity"
@@ -297,17 +485,15 @@ msgid ""
 "distribution. Complete rows to clear them, chain clears into combos and "
 "charge the BigLinux power, which empties the bottom of the board."
 msgstr ""
-"Big Blocks は、各ブロックが Linux ディストリビューションを表す落ちものパズル"
-"です。横一列をそろえて消し、連続で消してコンボをつなぎ、盤面の下部を一掃する "
-"BigLinux パワーをチャージしましょう。"
+"Big Blocks は、各ブロックが Linux "
+"ディストリビューションを表す落ちものパズルです。横一列をそろえて消し、連続で消してコンボをつなぎ、盤面の下部を一掃する BigLinux "
+"パワーをチャージしましょう。"
 
 #: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
 msgid ""
 "Hold a piece for later, see where the falling one will land, and keep your "
 "five best scores."
-msgstr ""
-"ブロックをホールドして後で使い、落下中のブロックの着地点を確認し、ベストスコ"
-"アを5件まで記録できます。"
+msgstr "ブロックをホールドして後で使い、落下中のブロックの着地点を確認し、ベストスコアを5件まで記録できます。"
 
 #: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
 msgid "Rewritten as a native GTK and libadwaita application."

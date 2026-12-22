@@ -1,10 +1,14 @@
 //! Big Blocks: a falling-block puzzle with Linux distributions for pieces.
 
+mod achievements;
 mod block;
 mod board;
 mod card;
 mod game;
+mod progress;
 mod scores;
+mod sound;
+mod storage;
 mod translation;
 mod window;
 

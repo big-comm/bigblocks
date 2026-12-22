@@ -2,7 +2,7 @@
 
 pkgname=bigblocks
 pkgdesc="Falling-block puzzle game themed after Linux distributions"
-depends=('gtk4>=1:4.24' 'libadwaita>=1:1.10' 'glib2' 'pango' 'graphene' 'gcc-libs' 'glibc' 'hicolor-icon-theme')
+depends=('gtk4>=1:4.24' 'libadwaita>=1:1.10' 'glib2' 'pango' 'graphene' 'libpulse' 'gcc-libs' 'glibc' 'hicolor-icon-theme')
 makedepends=('cargo' 'git' 'gettext')
 options=('!debug')
 pkgver=$(date +%y.%m.%d)

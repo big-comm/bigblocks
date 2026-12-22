@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigblocks\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
-"POT-Creation-Date: 2026-12-22 14:41-0300\n"
+"POT-Creation-Date: 2026-12-22 15:23-0300\n"
 "PO-Revision-Date: 2026-12-22 13:50-0300\n"
 "Last-Translator: BigCommunity\n"
 "Language-Team: BigCommunity\n"
@@ -15,6 +15,46 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/achievements.rs
+msgid "Clear a line"
+msgstr "Rensa en rad"
+
+#: src/achievements.rs
+msgid "Clear four lines at once with the Arch piece"
+msgstr "Rensa fyra rader på en gång med Arch-biten"
+
+#: src/achievements.rs
+msgid "Blow blocks up with the BigLinux cross"
+msgstr "Spräng block med BigLinux-korset"
+
+#: src/achievements.rs
+msgid "Clear a Kernel Panic row"
+msgstr "Rensa en Kernel Panic-rad"
+
+#: src/achievements.rs
+msgid "Reach a x5 combo"
+msgstr "Nå en x5-kombo"
+
+#: src/achievements.rs
+msgid "Use the BigLinux Power twice in one game"
+msgstr "Använd BigLinux-kraften två gånger i samma spel"
+
+#: src/achievements.rs
+msgid "Empty the whole board"
+msgstr "Töm hela spelplanen"
+
+#: src/achievements.rs
+msgid "Reach level 5"
+msgstr "Nå nivå 5"
+
+#: src/achievements.rs
+msgid "Trigger the power of all six distributions in one game"
+msgstr "Utlös alla sex distributionernas krafter i samma spel"
+
+#: src/achievements.rs
+msgid "Finish a Daily Challenge"
+msgstr "Klara en daglig utmaning"
 
 #: src/board.rs
 msgid "Game board"
@@ -36,6 +76,10 @@ msgstr "Rader"
 #: src/card.rs src/window.rs
 msgid "Max Combo"
 msgstr "Max kombo"
+
+#: src/card.rs src/window.rs
+msgid "Daily Challenge"
+msgstr "Daglig utmaning"
 
 #: src/window.rs
 msgid "Paused"
@@ -77,12 +121,24 @@ msgid "Pause"
 msgstr "Pausa"
 
 #: src/window.rs
+msgid "Mute"
+msgstr "Stäng av ljudet"
+
+#: src/window.rs
 msgid "Main Menu"
 msgstr "Huvudmeny"
 
 #: src/window.rs
 msgid "Top Scores"
 msgstr "Topplista"
+
+#: src/window.rs
+msgid "Achievements"
+msgstr "Prestationer"
+
+#: src/window.rs
+msgid "Powers"
+msgstr "Krafter"
 
 #: src/window.rs
 msgid "About Big Blocks"
@@ -98,8 +154,26 @@ msgid "Could not read the top scores: {error}"
 msgstr "Kunde inte läsa topplistan: {error}"
 
 #: src/window.rs
+#, rust-format
+msgid "Could not read the achievements: {error}"
+msgstr "Kunde inte läsa prestationerna: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the achievements: {error}"
+msgstr "Kunde inte spara prestationerna: {error}"
+
+#: src/window.rs
+msgid "Unmute"
+msgstr "Slå på ljudet"
+
+#: src/window.rs
 msgid "BIGLINUX SUPER MODE!"
 msgstr "BIGLINUX-SUPERLÄGE!"
+
+#: src/window.rs
+msgid "KERNEL PANIC!"
+msgstr "KERNEL PANIC!"
 
 #: src/window.rs
 #, rust-format
@@ -115,6 +189,14 @@ msgid "COMBO x{combo}"
 msgstr "KOMBO x{combo}"
 
 #: src/window.rs
+msgid "BOOM!"
+msgstr "BOOM!"
+
+#: src/window.rs
+msgid "PANIC SOLVED!"
+msgstr "PANIKEN ÄR LÖST!"
+
+#: src/window.rs
 msgid "PERFECT CLEAR!"
 msgstr "ALLT RENSAT!"
 
@@ -122,6 +204,11 @@ msgstr "ALLT RENSAT!"
 #, rust-format
 msgid "LEVEL {level}!"
 msgstr "NIVÅ {level}!"
+
+#: src/window.rs
+#, rust-format
+msgid "Achievement: {title}"
+msgstr "Prestation: {title}"
 
 #: src/window.rs
 msgid "New Best Score!"
@@ -144,6 +231,20 @@ msgid "Game over. Score {score}"
 msgstr "Spelet är slut. Poäng: {score}"
 
 #: src/window.rs
+#, rust-format
+msgid ""
+"Daily Challenge {date}\n"
+"Best today: {score}"
+msgstr ""
+"Daglig utmaning {date}\n"
+"Bäst i dag: {score}"
+
+#: src/window.rs
+#, rust-format
+msgid "Best today: {score}"
+msgstr "Bäst i dag: {score}"
+
+#: src/window.rs
 msgid "Exit Game?"
 msgstr "Avsluta spelet?"
 
@@ -163,6 +264,34 @@ msgstr "_Ja"
 #: src/window.rs
 msgid "Top 5 Scores"
 msgstr "Topp 5-resultat"
+
+#: src/window.rs
+msgid "Achieved"
+msgstr "Uppnådd"
+
+#: src/window.rs
+msgid "Not achieved yet"
+msgstr "Inte uppnådd än"
+
+#: src/window.rs
+msgid "Kernel Panic"
+msgstr "Kernel Panic"
+
+#: src/window.rs
+msgid ""
+"From level 2, a gray row with one gap pushes the board up now and then. "
+"Clearing it pays 500 points for each level."
+msgstr ""
+"Från nivå 2 trycker en grå rad med en lucka upp spelplanen då och då. Att "
+"rensa den ger 500 poäng per nivå."
+
+#: src/window.rs
+msgid ""
+"Complete a line with four or more blocks of one distribution to trigger its "
+"power."
+msgstr ""
+"Fyll en rad med minst fyra block från samma distribution för att utlösa dess"
+" kraft."
 
 #: src/window.rs
 msgid "Copy Image"
@@ -224,6 +353,69 @@ msgstr "Avsluta"
 #: src/window.rs
 msgid "Esc"
 msgstr "Esc"
+
+#. Translators: Ubuntu's power, after its Long Term Support releases.
+#: src/window.rs
+msgid "LTS"
+msgstr "LTS"
+
+#: src/window.rs
+msgid "The combo survives one piece that clears nothing"
+msgstr "Kombon överlever en bit som inte rensar något"
+
+#. Translators: Debian's power, after its fame.
+#: src/window.rs
+msgid "Stability"
+msgstr "Stabilitet"
+
+#: src/window.rs
+msgid "Pieces fall at half speed for 10 seconds"
+msgstr "Bitarna faller med halv hastighet i 10 sekunder"
+
+#. Translators: Fedora's power, after software too new to be tested.
+#: src/window.rs
+msgid "Bleeding Edge"
+msgstr "Bleeding Edge"
+
+#: src/window.rs
+msgid "The next lines are worth double"
+msgstr "De kommande raderna är värda dubbelt"
+
+#. Translators: Arch's power, after the way it is updated.
+#: src/window.rs
+msgid "Rolling Release"
+msgstr "Rolling Release"
+
+#: src/window.rs
+msgid "Swaps the next piece for another"
+msgstr "Byter ut nästa bit mot en annan"
+
+#. Translators: Linux Mint's power, a play on the fresh taste of mint.
+#: src/window.rs
+msgid "Fresh Mint"
+msgstr "Frisk mynta"
+
+#: src/window.rs
+msgid "The bottom row goes away"
+msgstr "Den nedersta raden försvinner"
+
+#. Translators: openSUSE's power, after the animal of its logo.
+#: src/window.rs
+msgid "Chameleon"
+msgstr "Kameleont"
+
+#: src/window.rs
+msgid "The next piece turns into the BigLinux cross"
+msgstr "Nästa bit blir BigLinux-korset"
+
+#. Translators: what the BigLinux cross does, a play on its name.
+#: src/window.rs
+msgid "Big Bang"
+msgstr "Big Bang"
+
+#: src/window.rs
+msgid "Any line it completes blows up the blocks around it"
+msgstr "Varje rad det fyller spränger blocken runt omkring"
 
 #: src/window.rs
 msgid "Powered by BigCommunity"

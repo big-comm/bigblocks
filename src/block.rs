@@ -1,4 +1,4 @@
-//! How a distribution's block looks, and [`PieceView`], a whole piece on its own.
+//! How a block looks, and [`PieceView`], a whole piece on its own.
 
 use std::cell::Cell;
 
@@ -6,29 +6,30 @@ use adw::prelude::*;
 use adw::subclass::prelude::*;
 use gtk::{gdk, glib, graphene, gsk};
 
-use crate::game::Distro;
+use crate::game::{Block, Distro};
 
 /// Cells along each side of a [`PieceView`].
 const VIEW_CELLS: i32 = 4;
 
-fn color(distro: Distro) -> gdk::RGBA {
-    let [_, red, green, blue] = match distro {
-        Distro::Ubuntu => 0xE9_5420_u32,
-        Distro::Debian => 0xD7_0A53,
-        Distro::Fedora => 0x29_4172,
-        Distro::Arch => 0x17_93D1,
-        Distro::Mint => 0x87_CF3E,
-        Distro::OpenSuse => 0x73_BA25,
-        Distro::BigLinux => 0xFF_D700,
+fn color(block: Block) -> gdk::RGBA {
+    let [_, red, green, blue] = match block {
+        Block::Of(Distro::Ubuntu) => 0xE9_5420_u32,
+        Block::Of(Distro::Debian) => 0xD7_0A53,
+        Block::Of(Distro::Fedora) => 0x29_4172,
+        Block::Of(Distro::Arch) => 0x17_93D1,
+        Block::Of(Distro::Mint) => 0x87_CF3E,
+        Block::Of(Distro::OpenSuse) => 0x73_BA25,
+        Block::Of(Distro::BigLinux) => 0xFF_D700,
+        Block::Panic => 0x5A_5F6B,
     }
     .to_be_bytes()
     .map(|channel| f32::from(channel) / 255.0);
     gdk::RGBA::new(red, green, blue, 1.0)
 }
 
-/// Paints one block: the distribution's color inside a lighter edge.
-pub fn draw(snapshot: &gtk::Snapshot, distro: Distro, bounds: &graphene::Rect) {
-    let fill = color(distro);
+/// Paints one block: its color inside a lighter edge.
+pub fn draw(snapshot: &gtk::Snapshot, block: Block, bounds: &graphene::Rect) {
+    let fill = color(block);
     let lighter = |channel: f32| channel + (1.0 - channel) * 0.4;
     let edge = gdk::RGBA::new(
         lighter(fill.red()),
@@ -36,7 +37,11 @@ pub fn draw(snapshot: &gtk::Snapshot, distro: Distro, bounds: &graphene::Rect) {
         lighter(fill.blue()),
         1.0,
     );
-    let width = if distro == Distro::BigLinux { 2.0 } else { 1.0 };
+    let width = if block == Block::Of(Distro::BigLinux) {
+        2.0
+    } else {
+        1.0
+    };
     snapshot.append_color(&fill, bounds);
     snapshot.append_border(
         &gsk::RoundedRect::from_rect(*bounds, 0.0),
@@ -101,7 +106,7 @@ mod imp {
                     cell,
                     cell,
                 );
-                draw(snapshot, distro, &bounds);
+                draw(snapshot, Block::Of(distro), &bounds);
             }
         }
     }

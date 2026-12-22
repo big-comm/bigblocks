@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigblocks\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
-"POT-Creation-Date: 2026-12-22 14:41-0300\n"
+"POT-Creation-Date: 2026-12-22 15:23-0300\n"
 "PO-Revision-Date: 2026-12-22 13:50-0300\n"
 "Last-Translator: BigCommunity\n"
 "Language-Team: BigCommunity\n"
@@ -15,6 +15,46 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/achievements.rs
+msgid "Clear a line"
+msgstr "Καθαρίστε μια γραμμή"
+
+#: src/achievements.rs
+msgid "Clear four lines at once with the Arch piece"
+msgstr "Καθαρίστε τέσσερις γραμμές μαζί με το κομμάτι Arch"
+
+#: src/achievements.rs
+msgid "Blow blocks up with the BigLinux cross"
+msgstr "Ανατινάξτε τουβλάκια με τον σταυρό του BigLinux"
+
+#: src/achievements.rs
+msgid "Clear a Kernel Panic row"
+msgstr "Καθαρίστε μια σειρά Kernel Panic"
+
+#: src/achievements.rs
+msgid "Reach a x5 combo"
+msgstr "Πετύχετε κόμπο x5"
+
+#: src/achievements.rs
+msgid "Use the BigLinux Power twice in one game"
+msgstr "Χρησιμοποιήστε τη Δύναμη BigLinux δύο φορές σε ένα παιχνίδι"
+
+#: src/achievements.rs
+msgid "Empty the whole board"
+msgstr "Αδειάστε όλο το ταμπλό"
+
+#: src/achievements.rs
+msgid "Reach level 5"
+msgstr "Φτάστε στο επίπεδο 5"
+
+#: src/achievements.rs
+msgid "Trigger the power of all six distributions in one game"
+msgstr "Ενεργοποιήστε τη δύναμη και των έξι διανομών σε ένα παιχνίδι"
+
+#: src/achievements.rs
+msgid "Finish a Daily Challenge"
+msgstr "Ολοκληρώστε μια ημερήσια πρόκληση"
 
 #: src/board.rs
 msgid "Game board"
@@ -36,6 +76,10 @@ msgstr "Γραμμές"
 #: src/card.rs src/window.rs
 msgid "Max Combo"
 msgstr "Μέγ. κόμπο"
+
+#: src/card.rs src/window.rs
+msgid "Daily Challenge"
+msgstr "Ημερήσια πρόκληση"
 
 #: src/window.rs
 msgid "Paused"
@@ -77,12 +121,24 @@ msgid "Pause"
 msgstr "Παύση"
 
 #: src/window.rs
+msgid "Mute"
+msgstr "Σίγαση"
+
+#: src/window.rs
 msgid "Main Menu"
 msgstr "Κύριο μενού"
 
 #: src/window.rs
 msgid "Top Scores"
 msgstr "Κορυφαία σκορ"
+
+#: src/window.rs
+msgid "Achievements"
+msgstr "Επιτεύγματα"
+
+#: src/window.rs
+msgid "Powers"
+msgstr "Δυνάμεις"
 
 #: src/window.rs
 msgid "About Big Blocks"
@@ -98,8 +154,26 @@ msgid "Could not read the top scores: {error}"
 msgstr "Αδύνατη η ανάγνωση των κορυφαίων σκορ: {error}"
 
 #: src/window.rs
+#, rust-format
+msgid "Could not read the achievements: {error}"
+msgstr "Αδύνατη η ανάγνωση των επιτευγμάτων: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the achievements: {error}"
+msgstr "Αδύνατη η αποθήκευση των επιτευγμάτων: {error}"
+
+#: src/window.rs
+msgid "Unmute"
+msgstr "Αναίρεση σίγασης"
+
+#: src/window.rs
 msgid "BIGLINUX SUPER MODE!"
 msgstr "ΥΠΕΡΔΥΝΑΜΗ BIGLINUX!"
+
+#: src/window.rs
+msgid "KERNEL PANIC!"
+msgstr "KERNEL PANIC!"
 
 #: src/window.rs
 #, rust-format
@@ -115,6 +189,14 @@ msgid "COMBO x{combo}"
 msgstr "ΚΟΜΠΟ x{combo}"
 
 #: src/window.rs
+msgid "BOOM!"
+msgstr "ΜΠΟΥΜ!"
+
+#: src/window.rs
+msgid "PANIC SOLVED!"
+msgstr "Ο ΠΑΝΙΚΟΣ ΛΥΘΗΚΕ!"
+
+#: src/window.rs
 msgid "PERFECT CLEAR!"
 msgstr "ΤΕΛΕΙΟ ΚΑΘΑΡΙΣΜΑ!"
 
@@ -122,6 +204,11 @@ msgstr "ΤΕΛΕΙΟ ΚΑΘΑΡΙΣΜΑ!"
 #, rust-format
 msgid "LEVEL {level}!"
 msgstr "ΕΠΙΠΕΔΟ {level}!"
+
+#: src/window.rs
+#, rust-format
+msgid "Achievement: {title}"
+msgstr "Επίτευγμα: {title}"
 
 #: src/window.rs
 msgid "New Best Score!"
@@ -144,6 +231,20 @@ msgid "Game over. Score {score}"
 msgstr "Τέλος παιχνιδιού. Σκορ {score}"
 
 #: src/window.rs
+#, rust-format
+msgid ""
+"Daily Challenge {date}\n"
+"Best today: {score}"
+msgstr ""
+"Ημερήσια πρόκληση {date}\n"
+"Καλύτερο σήμερα: {score}"
+
+#: src/window.rs
+#, rust-format
+msgid "Best today: {score}"
+msgstr "Καλύτερο σήμερα: {score}"
+
+#: src/window.rs
 msgid "Exit Game?"
 msgstr "Έξοδος από το παιχνίδι;"
 
@@ -163,6 +264,34 @@ msgstr "_Ναι"
 #: src/window.rs
 msgid "Top 5 Scores"
 msgstr "5 κορυφαία σκορ"
+
+#: src/window.rs
+msgid "Achieved"
+msgstr "Επιτεύχθηκε"
+
+#: src/window.rs
+msgid "Not achieved yet"
+msgstr "Δεν έχει επιτευχθεί ακόμα"
+
+#: src/window.rs
+msgid "Kernel Panic"
+msgstr "Kernel Panic"
+
+#: src/window.rs
+msgid ""
+"From level 2, a gray row with one gap pushes the board up now and then. "
+"Clearing it pays 500 points for each level."
+msgstr ""
+"Από το επίπεδο 2, μια γκρίζα σειρά με ένα κενό σπρώχνει πού και πού το "
+"ταμπλό προς τα πάνω. Το καθάρισμά της δίνει 500 πόντους ανά επίπεδο."
+
+#: src/window.rs
+msgid ""
+"Complete a line with four or more blocks of one distribution to trigger its "
+"power."
+msgstr ""
+"Συμπληρώστε γραμμή με τέσσερα ή περισσότερα τουβλάκια μιας διανομής για να "
+"ενεργοποιήσετε τη δύναμή της."
 
 #: src/window.rs
 msgid "Copy Image"
@@ -224,6 +353,69 @@ msgstr "Έξοδος"
 #: src/window.rs
 msgid "Esc"
 msgstr "Esc"
+
+#. Translators: Ubuntu's power, after its Long Term Support releases.
+#: src/window.rs
+msgid "LTS"
+msgstr "LTS"
+
+#: src/window.rs
+msgid "The combo survives one piece that clears nothing"
+msgstr "Το κόμπο αντέχει ένα κομμάτι που δεν καθαρίζει τίποτα"
+
+#. Translators: Debian's power, after its fame.
+#: src/window.rs
+msgid "Stability"
+msgstr "Σταθερότητα"
+
+#: src/window.rs
+msgid "Pieces fall at half speed for 10 seconds"
+msgstr "Τα κομμάτια πέφτουν με τη μισή ταχύτητα για 10 δευτερόλεπτα"
+
+#. Translators: Fedora's power, after software too new to be tested.
+#: src/window.rs
+msgid "Bleeding Edge"
+msgstr "Bleeding Edge"
+
+#: src/window.rs
+msgid "The next lines are worth double"
+msgstr "Οι επόμενες γραμμές μετράνε διπλά"
+
+#. Translators: Arch's power, after the way it is updated.
+#: src/window.rs
+msgid "Rolling Release"
+msgstr "Rolling Release"
+
+#: src/window.rs
+msgid "Swaps the next piece for another"
+msgstr "Αλλάζει το επόμενο κομμάτι με άλλο"
+
+#. Translators: Linux Mint's power, a play on the fresh taste of mint.
+#: src/window.rs
+msgid "Fresh Mint"
+msgstr "Φρέσκια μέντα"
+
+#: src/window.rs
+msgid "The bottom row goes away"
+msgstr "Η κάτω σειρά εξαφανίζεται"
+
+#. Translators: openSUSE's power, after the animal of its logo.
+#: src/window.rs
+msgid "Chameleon"
+msgstr "Χαμαιλέοντας"
+
+#: src/window.rs
+msgid "The next piece turns into the BigLinux cross"
+msgstr "Το επόμενο κομμάτι γίνεται ο σταυρός του BigLinux"
+
+#. Translators: what the BigLinux cross does, a play on its name.
+#: src/window.rs
+msgid "Big Bang"
+msgstr "Big Bang"
+
+#: src/window.rs
+msgid "Any line it completes blows up the blocks around it"
+msgstr "Κάθε γραμμή που συμπληρώνει ανατινάζει τα γύρω τουβλάκια"
 
 #: src/window.rs
 msgid "Powered by BigCommunity"
@@ -301,8 +493,8 @@ msgid ""
 msgstr ""
 "Το Big Blocks είναι ένα παζλ με τουβλάκια που πέφτουν, όπου κάθε κομμάτι "
 "αντιπροσωπεύει μια διανομή Linux. Συμπληρώστε σειρές για να τις καθαρίσετε, "
-"ενώστε καθαρίσματα σε κόμπο και φορτίστε τη δύναμη BigLinux, που αδειάζει το "
-"κάτω μέρος του ταμπλό."
+"ενώστε καθαρίσματα σε κόμπο και φορτίστε τη δύναμη BigLinux, που αδειάζει το"
+" κάτω μέρος του ταμπλό."
 
 #: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
 msgid ""

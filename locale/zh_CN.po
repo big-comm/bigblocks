@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigblocks\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
-"POT-Creation-Date: 2026-12-22 14:41-0300\n"
+"POT-Creation-Date: 2026-12-22 15:23-0300\n"
 "PO-Revision-Date: 2026-12-22 13:50-0300\n"
 "Last-Translator: BigCommunity\n"
 "Language-Team: BigCommunity\n"
@@ -16,6 +16,46 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/achievements.rs
+msgid "Clear a line"
+msgstr "消除一行"
+
+#: src/achievements.rs
+msgid "Clear four lines at once with the Arch piece"
+msgstr "用 Arch 方块一次消除四行"
+
+#: src/achievements.rs
+msgid "Blow blocks up with the BigLinux cross"
+msgstr "用 BigLinux 十字炸掉方块"
+
+#: src/achievements.rs
+msgid "Clear a Kernel Panic row"
+msgstr "消除一行 Kernel Panic"
+
+#: src/achievements.rs
+msgid "Reach a x5 combo"
+msgstr "达成 x5 连击"
+
+#: src/achievements.rs
+msgid "Use the BigLinux Power twice in one game"
+msgstr "在一局中使用两次 BigLinux 能量"
+
+#: src/achievements.rs
+msgid "Empty the whole board"
+msgstr "清空整个面板"
+
+#: src/achievements.rs
+msgid "Reach level 5"
+msgstr "达到等级 5"
+
+#: src/achievements.rs
+msgid "Trigger the power of all six distributions in one game"
+msgstr "在一局中触发全部六个发行版的能力"
+
+#: src/achievements.rs
+msgid "Finish a Daily Challenge"
+msgstr "完成一次每日挑战"
 
 #: src/board.rs
 msgid "Game board"
@@ -37,6 +77,10 @@ msgstr "行数"
 #: src/card.rs src/window.rs
 msgid "Max Combo"
 msgstr "最大连击"
+
+#: src/card.rs src/window.rs
+msgid "Daily Challenge"
+msgstr "每日挑战"
 
 #: src/window.rs
 msgid "Paused"
@@ -78,12 +122,24 @@ msgid "Pause"
 msgstr "暂停"
 
 #: src/window.rs
+msgid "Mute"
+msgstr "静音"
+
+#: src/window.rs
 msgid "Main Menu"
 msgstr "主菜单"
 
 #: src/window.rs
 msgid "Top Scores"
 msgstr "排行榜"
+
+#: src/window.rs
+msgid "Achievements"
+msgstr "成就"
+
+#: src/window.rs
+msgid "Powers"
+msgstr "能力"
 
 #: src/window.rs
 msgid "About Big Blocks"
@@ -99,8 +155,26 @@ msgid "Could not read the top scores: {error}"
 msgstr "无法读取排行榜：{error}"
 
 #: src/window.rs
+#, rust-format
+msgid "Could not read the achievements: {error}"
+msgstr "无法读取成就：{error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the achievements: {error}"
+msgstr "无法保存成就：{error}"
+
+#: src/window.rs
+msgid "Unmute"
+msgstr "取消静音"
+
+#: src/window.rs
 msgid "BIGLINUX SUPER MODE!"
 msgstr "BIGLINUX 超级模式！"
+
+#: src/window.rs
+msgid "KERNEL PANIC!"
+msgstr "KERNEL PANIC！"
 
 #: src/window.rs
 #, rust-format
@@ -115,6 +189,14 @@ msgid "COMBO x{combo}"
 msgstr "连击 x{combo}"
 
 #: src/window.rs
+msgid "BOOM!"
+msgstr "轰！"
+
+#: src/window.rs
+msgid "PANIC SOLVED!"
+msgstr "恐慌解除！"
+
+#: src/window.rs
 msgid "PERFECT CLEAR!"
 msgstr "全消！"
 
@@ -122,6 +204,11 @@ msgstr "全消！"
 #, rust-format
 msgid "LEVEL {level}!"
 msgstr "等级 {level}！"
+
+#: src/window.rs
+#, rust-format
+msgid "Achievement: {title}"
+msgstr "成就：{title}"
 
 #: src/window.rs
 msgid "New Best Score!"
@@ -144,6 +231,20 @@ msgid "Game over. Score {score}"
 msgstr "游戏结束。分数 {score}"
 
 #: src/window.rs
+#, rust-format
+msgid ""
+"Daily Challenge {date}\n"
+"Best today: {score}"
+msgstr ""
+"每日挑战 {date}\n"
+"今日最佳：{score}"
+
+#: src/window.rs
+#, rust-format
+msgid "Best today: {score}"
+msgstr "今日最佳：{score}"
+
+#: src/window.rs
 msgid "Exit Game?"
 msgstr "退出游戏？"
 
@@ -163,6 +264,30 @@ msgstr "是(_Y)"
 #: src/window.rs
 msgid "Top 5 Scores"
 msgstr "最高分前 5 名"
+
+#: src/window.rs
+msgid "Achieved"
+msgstr "已达成"
+
+#: src/window.rs
+msgid "Not achieved yet"
+msgstr "尚未达成"
+
+#: src/window.rs
+msgid "Kernel Panic"
+msgstr "Kernel Panic"
+
+#: src/window.rs
+msgid ""
+"From level 2, a gray row with one gap pushes the board up now and then. "
+"Clearing it pays 500 points for each level."
+msgstr "从等级 2 起，带一个缺口的灰色行会不时将面板向上顶。消除它可获得 500 分乘以当前等级。"
+
+#: src/window.rs
+msgid ""
+"Complete a line with four or more blocks of one distribution to trigger its "
+"power."
+msgstr "消除含有四个及以上同一发行版方块的行，即可触发它的能力。"
 
 #: src/window.rs
 msgid "Copy Image"
@@ -224,6 +349,69 @@ msgstr "退出"
 #: src/window.rs
 msgid "Esc"
 msgstr "Esc"
+
+#. Translators: Ubuntu's power, after its Long Term Support releases.
+#: src/window.rs
+msgid "LTS"
+msgstr "LTS"
+
+#: src/window.rs
+msgid "The combo survives one piece that clears nothing"
+msgstr "允许一个方块未消行而不中断连击"
+
+#. Translators: Debian's power, after its fame.
+#: src/window.rs
+msgid "Stability"
+msgstr "稳定性"
+
+#: src/window.rs
+msgid "Pieces fall at half speed for 10 seconds"
+msgstr "方块下落速度减半，持续 10 秒"
+
+#. Translators: Fedora's power, after software too new to be tested.
+#: src/window.rs
+msgid "Bleeding Edge"
+msgstr "抢先尝鲜"
+
+#: src/window.rs
+msgid "The next lines are worth double"
+msgstr "接下来消除的行得分翻倍"
+
+#. Translators: Arch's power, after the way it is updated.
+#: src/window.rs
+msgid "Rolling Release"
+msgstr "滚动发行"
+
+#: src/window.rs
+msgid "Swaps the next piece for another"
+msgstr "将下一个方块换成另一个"
+
+#. Translators: Linux Mint's power, a play on the fresh taste of mint.
+#: src/window.rs
+msgid "Fresh Mint"
+msgstr "清凉薄荷"
+
+#: src/window.rs
+msgid "The bottom row goes away"
+msgstr "最底下一行消失"
+
+#. Translators: openSUSE's power, after the animal of its logo.
+#: src/window.rs
+msgid "Chameleon"
+msgstr "变色龙"
+
+#: src/window.rs
+msgid "The next piece turns into the BigLinux cross"
+msgstr "下一个方块变成 BigLinux 十字"
+
+#. Translators: what the BigLinux cross does, a play on its name.
+#: src/window.rs
+msgid "Big Bang"
+msgstr "大爆炸"
+
+#: src/window.rs
+msgid "Any line it completes blows up the blocks around it"
+msgstr "它消除任意一行时都会炸掉周围的方块"
 
 #: src/window.rs
 msgid "Powered by BigCommunity"
@@ -298,8 +486,8 @@ msgid ""
 "distribution. Complete rows to clear them, chain clears into combos and "
 "charge the BigLinux power, which empties the bottom of the board."
 msgstr ""
-"Big Blocks 是一款下落方块益智游戏，每种方块代表一个 Linux 发行版。填满整行即"
-"可消除，连续消除可形成连击，并为 BigLinux 能量蓄力，释放后可清空面板底部。"
+"Big Blocks 是一款下落方块益智游戏，每种方块代表一个 Linux 发行版。填满整行即可消除，连续消除可形成连击，并为 BigLinux "
+"能量蓄力，释放后可清空面板底部。"
 
 #: usr/share/metainfo/org.communitybig.bigblocks.metainfo.xml
 msgid ""

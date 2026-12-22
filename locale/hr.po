@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigblocks\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
-"POT-Creation-Date: 2026-12-22 14:41-0300\n"
+"POT-Creation-Date: 2026-12-22 15:23-0300\n"
 "PO-Revision-Date: 2026-12-22 13:50-0300\n"
 "Last-Translator: BigCommunity\n"
 "Language-Team: BigCommunity\n"
@@ -14,8 +14,47 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: src/achievements.rs
+msgid "Clear a line"
+msgstr "Očistite jedan red"
+
+#: src/achievements.rs
+msgid "Clear four lines at once with the Arch piece"
+msgstr "Očistite četiri reda odjednom figurom Archa"
+
+#: src/achievements.rs
+msgid "Blow blocks up with the BigLinux cross"
+msgstr "Raznesite blokove križem BigLinuxa"
+
+#: src/achievements.rs
+msgid "Clear a Kernel Panic row"
+msgstr "Očistite red Kernel Panic"
+
+#: src/achievements.rs
+msgid "Reach a x5 combo"
+msgstr "Ostvarite combo x5"
+
+#: src/achievements.rs
+msgid "Use the BigLinux Power twice in one game"
+msgstr "Iskoristite Moć BigLinuxa dvaput u jednoj igri"
+
+#: src/achievements.rs
+msgid "Empty the whole board"
+msgstr "Ispraznite cijelu ploču"
+
+#: src/achievements.rs
+msgid "Reach level 5"
+msgstr "Dosegnite razinu 5"
+
+#: src/achievements.rs
+msgid "Trigger the power of all six distributions in one game"
+msgstr "Aktivirajte moći svih šest distribucija u jednoj igri"
+
+#: src/achievements.rs
+msgid "Finish a Daily Challenge"
+msgstr "Dovršite jedan Dnevni izazov"
 
 #: src/board.rs
 msgid "Game board"
@@ -37,6 +76,10 @@ msgstr "Redovi"
 #: src/card.rs src/window.rs
 msgid "Max Combo"
 msgstr "Maks. combo"
+
+#: src/card.rs src/window.rs
+msgid "Daily Challenge"
+msgstr "Dnevni izazov"
 
 #: src/window.rs
 msgid "Paused"
@@ -78,12 +121,24 @@ msgid "Pause"
 msgstr "Pauziraj"
 
 #: src/window.rs
+msgid "Mute"
+msgstr "Isključi zvuk"
+
+#: src/window.rs
 msgid "Main Menu"
 msgstr "Glavni izbornik"
 
 #: src/window.rs
 msgid "Top Scores"
 msgstr "Najbolji rezultati"
+
+#: src/window.rs
+msgid "Achievements"
+msgstr "Postignuća"
+
+#: src/window.rs
+msgid "Powers"
+msgstr "Moći"
 
 #: src/window.rs
 msgid "About Big Blocks"
@@ -99,8 +154,26 @@ msgid "Could not read the top scores: {error}"
 msgstr "Nije moguće pročitati najbolje rezultate: {error}"
 
 #: src/window.rs
+#, rust-format
+msgid "Could not read the achievements: {error}"
+msgstr "Nije moguće pročitati postignuća: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the achievements: {error}"
+msgstr "Nije moguće spremiti postignuća: {error}"
+
+#: src/window.rs
+msgid "Unmute"
+msgstr "Uključi zvuk"
+
+#: src/window.rs
 msgid "BIGLINUX SUPER MODE!"
 msgstr "BIGLINUX SUPER MOD!"
+
+#: src/window.rs
+msgid "KERNEL PANIC!"
+msgstr "KERNEL PANIC!"
 
 #: src/window.rs
 #, rust-format
@@ -117,6 +190,14 @@ msgid "COMBO x{combo}"
 msgstr "COMBO x{combo}"
 
 #: src/window.rs
+msgid "BOOM!"
+msgstr "BUM!"
+
+#: src/window.rs
+msgid "PANIC SOLVED!"
+msgstr "PANIKA RIJEŠENA!"
+
+#: src/window.rs
 msgid "PERFECT CLEAR!"
 msgstr "SAVRŠENO ČIŠĆENJE!"
 
@@ -124,6 +205,11 @@ msgstr "SAVRŠENO ČIŠĆENJE!"
 #, rust-format
 msgid "LEVEL {level}!"
 msgstr "RAZINA {level}!"
+
+#: src/window.rs
+#, rust-format
+msgid "Achievement: {title}"
+msgstr "Postignuće: {title}"
 
 #: src/window.rs
 msgid "New Best Score!"
@@ -146,6 +232,20 @@ msgid "Game over. Score {score}"
 msgstr "Kraj igre. Bodovi: {score}"
 
 #: src/window.rs
+#, rust-format
+msgid ""
+"Daily Challenge {date}\n"
+"Best today: {score}"
+msgstr ""
+"Dnevni izazov {date}\n"
+"Najbolje danas: {score}"
+
+#: src/window.rs
+#, rust-format
+msgid "Best today: {score}"
+msgstr "Najbolje danas: {score}"
+
+#: src/window.rs
 msgid "Exit Game?"
 msgstr "Izaći iz igre?"
 
@@ -165,6 +265,34 @@ msgstr "_Da"
 #: src/window.rs
 msgid "Top 5 Scores"
 msgstr "5 najboljih rezultata"
+
+#: src/window.rs
+msgid "Achieved"
+msgstr "Ostvareno"
+
+#: src/window.rs
+msgid "Not achieved yet"
+msgstr "Još nije ostvareno"
+
+#: src/window.rs
+msgid "Kernel Panic"
+msgstr "Kernel Panic"
+
+#: src/window.rs
+msgid ""
+"From level 2, a gray row with one gap pushes the board up now and then. "
+"Clearing it pays 500 points for each level."
+msgstr ""
+"Od razine 2 sivi red s jednom rupom povremeno pogura ploču prema gore. Kad "
+"ga očistite, dobivate 500 bodova po razini."
+
+#: src/window.rs
+msgid ""
+"Complete a line with four or more blocks of one distribution to trigger its "
+"power."
+msgstr ""
+"Očistite red s četiri ili više blokova jedne distribucije da aktivirate "
+"njezinu moć."
 
 #: src/window.rs
 msgid "Copy Image"
@@ -226,6 +354,69 @@ msgstr "Izlaz"
 #: src/window.rs
 msgid "Esc"
 msgstr "Esc"
+
+#. Translators: Ubuntu's power, after its Long Term Support releases.
+#: src/window.rs
+msgid "LTS"
+msgstr "LTS"
+
+#: src/window.rs
+msgid "The combo survives one piece that clears nothing"
+msgstr "Combo preživi jednu figuru koja ne očisti nijedan red"
+
+#. Translators: Debian's power, after its fame.
+#: src/window.rs
+msgid "Stability"
+msgstr "Stabilnost"
+
+#: src/window.rs
+msgid "Pieces fall at half speed for 10 seconds"
+msgstr "Figure 10 sekundi padaju upola sporije"
+
+#. Translators: Fedora's power, after software too new to be tested.
+#: src/window.rs
+msgid "Bleeding Edge"
+msgstr "Bleeding Edge"
+
+#: src/window.rs
+msgid "The next lines are worth double"
+msgstr "Sljedeći redovi vrijede dvostruko"
+
+#. Translators: Arch's power, after the way it is updated.
+#: src/window.rs
+msgid "Rolling Release"
+msgstr "Rolling Release"
+
+#: src/window.rs
+msgid "Swaps the next piece for another"
+msgstr "Mijenja sljedeću figuru za drugu"
+
+#. Translators: Linux Mint's power, a play on the fresh taste of mint.
+#: src/window.rs
+msgid "Fresh Mint"
+msgstr "Svježa menta"
+
+#: src/window.rs
+msgid "The bottom row goes away"
+msgstr "Donji red nestaje"
+
+#. Translators: openSUSE's power, after the animal of its logo.
+#: src/window.rs
+msgid "Chameleon"
+msgstr "Kameleon"
+
+#: src/window.rs
+msgid "The next piece turns into the BigLinux cross"
+msgstr "Sljedeća figura postaje križ BigLinuxa"
+
+#. Translators: what the BigLinux cross does, a play on its name.
+#: src/window.rs
+msgid "Big Bang"
+msgstr "Veliki prasak"
+
+#: src/window.rs
+msgid "Any line it completes blows up the blocks around it"
+msgstr "Svaki red koji popuni raznese blokove oko sebe"
 
 #: src/window.rs
 msgid "Powered by BigCommunity"

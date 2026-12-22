@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigblocks\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
-"POT-Creation-Date: 2026-12-22 14:41-0300\n"
+"POT-Creation-Date: 2026-12-22 15:23-0300\n"
 "PO-Revision-Date: 2026-12-22 13:50-0300\n"
 "Last-Translator: BigCommunity\n"
 "Language-Team: BigCommunity\n"
@@ -15,6 +15,46 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/achievements.rs
+msgid "Clear a line"
+msgstr "Bir satır temizleyin"
+
+#: src/achievements.rs
+msgid "Clear four lines at once with the Arch piece"
+msgstr "Arch parçasıyla tek seferde dört satır temizleyin"
+
+#: src/achievements.rs
+msgid "Blow blocks up with the BigLinux cross"
+msgstr "BigLinux artısıyla blok patlatın"
+
+#: src/achievements.rs
+msgid "Clear a Kernel Panic row"
+msgstr "Bir Kernel Panic satırını temizleyin"
+
+#: src/achievements.rs
+msgid "Reach a x5 combo"
+msgstr "x5 komboya ulaşın"
+
+#: src/achievements.rs
+msgid "Use the BigLinux Power twice in one game"
+msgstr "BigLinux Gücü'nü bir oyunda iki kez kullanın"
+
+#: src/achievements.rs
+msgid "Empty the whole board"
+msgstr "Tahtanın tamamını boşaltın"
+
+#: src/achievements.rs
+msgid "Reach level 5"
+msgstr "5. seviyeye ulaşın"
+
+#: src/achievements.rs
+msgid "Trigger the power of all six distributions in one game"
+msgstr "Altı dağıtımın da gücünü tek oyunda tetikleyin"
+
+#: src/achievements.rs
+msgid "Finish a Daily Challenge"
+msgstr "Bir Günlük Meydan Okuma bitirin"
 
 #: src/board.rs
 msgid "Game board"
@@ -36,6 +76,10 @@ msgstr "Satır"
 #: src/card.rs src/window.rs
 msgid "Max Combo"
 msgstr "En uzun kombo"
+
+#: src/card.rs src/window.rs
+msgid "Daily Challenge"
+msgstr "Günlük Meydan Okuma"
 
 #: src/window.rs
 msgid "Paused"
@@ -77,12 +121,24 @@ msgid "Pause"
 msgstr "Duraklat"
 
 #: src/window.rs
+msgid "Mute"
+msgstr "Sesi Kapat"
+
+#: src/window.rs
 msgid "Main Menu"
 msgstr "Ana Menü"
 
 #: src/window.rs
 msgid "Top Scores"
 msgstr "En İyi Skorlar"
+
+#: src/window.rs
+msgid "Achievements"
+msgstr "Başarımlar"
+
+#: src/window.rs
+msgid "Powers"
+msgstr "Güçler"
 
 #: src/window.rs
 msgid "About Big Blocks"
@@ -98,8 +154,26 @@ msgid "Could not read the top scores: {error}"
 msgstr "En iyi skorlar okunamadı: {error}"
 
 #: src/window.rs
+#, rust-format
+msgid "Could not read the achievements: {error}"
+msgstr "Başarımlar okunamadı: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the achievements: {error}"
+msgstr "Başarımlar kaydedilemedi: {error}"
+
+#: src/window.rs
+msgid "Unmute"
+msgstr "Sesi Aç"
+
+#: src/window.rs
 msgid "BIGLINUX SUPER MODE!"
 msgstr "BIGLINUX SÜPER MOD!"
+
+#: src/window.rs
+msgid "KERNEL PANIC!"
+msgstr "KERNEL PANIC!"
 
 #: src/window.rs
 #, rust-format
@@ -115,6 +189,14 @@ msgid "COMBO x{combo}"
 msgstr "KOMBO x{combo}"
 
 #: src/window.rs
+msgid "BOOM!"
+msgstr "GÜM!"
+
+#: src/window.rs
+msgid "PANIC SOLVED!"
+msgstr "PANİK ÇÖZÜLDÜ!"
+
+#: src/window.rs
 msgid "PERFECT CLEAR!"
 msgstr "TAM TEMİZLİK!"
 
@@ -122,6 +204,11 @@ msgstr "TAM TEMİZLİK!"
 #, rust-format
 msgid "LEVEL {level}!"
 msgstr "SEVİYE {level}!"
+
+#: src/window.rs
+#, rust-format
+msgid "Achievement: {title}"
+msgstr "Başarım: {title}"
 
 #: src/window.rs
 msgid "New Best Score!"
@@ -144,6 +231,20 @@ msgid "Game over. Score {score}"
 msgstr "Oyun bitti. Skor {score}"
 
 #: src/window.rs
+#, rust-format
+msgid ""
+"Daily Challenge {date}\n"
+"Best today: {score}"
+msgstr ""
+"Günlük Meydan Okuma {date}\n"
+"Bugünün en iyisi: {score}"
+
+#: src/window.rs
+#, rust-format
+msgid "Best today: {score}"
+msgstr "Bugünün en iyisi: {score}"
+
+#: src/window.rs
 msgid "Exit Game?"
 msgstr "Oyundan Çıkılsın mı?"
 
@@ -163,6 +264,33 @@ msgstr "_Evet"
 #: src/window.rs
 msgid "Top 5 Scores"
 msgstr "En İyi 5 Skor"
+
+#: src/window.rs
+msgid "Achieved"
+msgstr "Kazanıldı"
+
+#: src/window.rs
+msgid "Not achieved yet"
+msgstr "Henüz kazanılmadı"
+
+#: src/window.rs
+msgid "Kernel Panic"
+msgstr "Kernel Panic"
+
+#: src/window.rs
+msgid ""
+"From level 2, a gray row with one gap pushes the board up now and then. "
+"Clearing it pays 500 points for each level."
+msgstr ""
+"2. seviyeden itibaren tek boşluklu gri bir satır ara sıra tahtayı yukarı "
+"iter. Onu temizlemek seviye başına 500 puan kazandırır."
+
+#: src/window.rs
+msgid ""
+"Complete a line with four or more blocks of one distribution to trigger its "
+"power."
+msgstr ""
+"Bir dağıtımın en az dört bloğunu içeren satırı temizleyip gücünü tetikleyin."
 
 #: src/window.rs
 msgid "Copy Image"
@@ -224,6 +352,69 @@ msgstr "Çıkış"
 #: src/window.rs
 msgid "Esc"
 msgstr "Esc"
+
+#. Translators: Ubuntu's power, after its Long Term Support releases.
+#: src/window.rs
+msgid "LTS"
+msgstr "LTS"
+
+#: src/window.rs
+msgid "The combo survives one piece that clears nothing"
+msgstr "Kombo, satır temizlemeyen bir parçada bozulmaz"
+
+#. Translators: Debian's power, after its fame.
+#: src/window.rs
+msgid "Stability"
+msgstr "Kararlılık"
+
+#: src/window.rs
+msgid "Pieces fall at half speed for 10 seconds"
+msgstr "Parçalar 10 saniye boyunca yarı hızda düşer"
+
+#. Translators: Fedora's power, after software too new to be tested.
+#: src/window.rs
+msgid "Bleeding Edge"
+msgstr "Bleeding Edge"
+
+#: src/window.rs
+msgid "The next lines are worth double"
+msgstr "Sonraki satırlar iki kat puan verir"
+
+#. Translators: Arch's power, after the way it is updated.
+#: src/window.rs
+msgid "Rolling Release"
+msgstr "Rolling Release"
+
+#: src/window.rs
+msgid "Swaps the next piece for another"
+msgstr "Sıradaki parçayı başkasıyla değiştirir"
+
+#. Translators: Linux Mint's power, a play on the fresh taste of mint.
+#: src/window.rs
+msgid "Fresh Mint"
+msgstr "Ferah Nane"
+
+#: src/window.rs
+msgid "The bottom row goes away"
+msgstr "En alttaki satır yok olur"
+
+#. Translators: openSUSE's power, after the animal of its logo.
+#: src/window.rs
+msgid "Chameleon"
+msgstr "Bukalemun"
+
+#: src/window.rs
+msgid "The next piece turns into the BigLinux cross"
+msgstr "Sıradaki parça BigLinux artısına dönüşür"
+
+#. Translators: what the BigLinux cross does, a play on its name.
+#: src/window.rs
+msgid "Big Bang"
+msgstr "Büyük Patlama"
+
+#: src/window.rs
+msgid "Any line it completes blows up the blocks around it"
+msgstr "Tamamladığı her satır çevresindeki blokları patlatır"
 
 #: src/window.rs
 msgid "Powered by BigCommunity"

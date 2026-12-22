@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bigblocks\n"
 "Report-Msgid-Bugs-To: https://github.com/big-comm/bigblocks/issues\n"
-"POT-Creation-Date: 2026-12-22 14:41-0300\n"
+"POT-Creation-Date: 2026-12-22 15:23-0300\n"
 "PO-Revision-Date: 2026-12-22 13:50-0300\n"
 "Last-Translator: BigCommunity\n"
 "Language-Team: BigCommunity\n"
@@ -15,6 +15,46 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#: src/achievements.rs
+msgid "Clear a line"
+msgstr "Zmažte jeden rad"
+
+#: src/achievements.rs
+msgid "Clear four lines at once with the Arch piece"
+msgstr "Zmažte dielikom Archu štyri rady naraz"
+
+#: src/achievements.rs
+msgid "Blow blocks up with the BigLinux cross"
+msgstr "Vyhoďte do vzduchu kocky krížom BigLinuxu"
+
+#: src/achievements.rs
+msgid "Clear a Kernel Panic row"
+msgstr "Zmažte rad Kernel Panic"
+
+#: src/achievements.rs
+msgid "Reach a x5 combo"
+msgstr "Dosiahnite kombo x5"
+
+#: src/achievements.rs
+msgid "Use the BigLinux Power twice in one game"
+msgstr "Použite Silu BigLinuxu dvakrát v jednej hre"
+
+#: src/achievements.rs
+msgid "Empty the whole board"
+msgstr "Vyprázdnite celú hraciu plochu"
+
+#: src/achievements.rs
+msgid "Reach level 5"
+msgstr "Dosiahnite úroveň 5"
+
+#: src/achievements.rs
+msgid "Trigger the power of all six distributions in one game"
+msgstr "Spustite v jednej hre silu všetkých šiestich distribúcií"
+
+#: src/achievements.rs
+msgid "Finish a Daily Challenge"
+msgstr "Dokončite Dennú výzvu"
 
 #: src/board.rs
 msgid "Game board"
@@ -36,6 +76,10 @@ msgstr "Rady"
 #: src/card.rs src/window.rs
 msgid "Max Combo"
 msgstr "Max. kombo"
+
+#: src/card.rs src/window.rs
+msgid "Daily Challenge"
+msgstr "Denná výzva"
 
 #: src/window.rs
 msgid "Paused"
@@ -77,12 +121,24 @@ msgid "Pause"
 msgstr "Pozastaviť"
 
 #: src/window.rs
+msgid "Mute"
+msgstr "Stlmiť"
+
+#: src/window.rs
 msgid "Main Menu"
 msgstr "Hlavná ponuka"
 
 #: src/window.rs
 msgid "Top Scores"
 msgstr "Najlepšie skóre"
+
+#: src/window.rs
+msgid "Achievements"
+msgstr "Úspechy"
+
+#: src/window.rs
+msgid "Powers"
+msgstr "Sily"
 
 #: src/window.rs
 msgid "About Big Blocks"
@@ -98,8 +154,26 @@ msgid "Could not read the top scores: {error}"
 msgstr "Nepodarilo sa načítať najlepšie skóre: {error}"
 
 #: src/window.rs
+#, rust-format
+msgid "Could not read the achievements: {error}"
+msgstr "Nepodarilo sa načítať úspechy: {error}"
+
+#: src/window.rs
+#, rust-format
+msgid "Could not save the achievements: {error}"
+msgstr "Nepodarilo sa uložiť úspechy: {error}"
+
+#: src/window.rs
+msgid "Unmute"
+msgstr "Zapnúť zvuk"
+
+#: src/window.rs
 msgid "BIGLINUX SUPER MODE!"
 msgstr "SUPER REŽIM BIGLINUX"
+
+#: src/window.rs
+msgid "KERNEL PANIC!"
+msgstr "KERNEL PANIC!"
 
 #: src/window.rs
 #, rust-format
@@ -116,6 +190,14 @@ msgid "COMBO x{combo}"
 msgstr "KOMBO x{combo}"
 
 #: src/window.rs
+msgid "BOOM!"
+msgstr "BUM!"
+
+#: src/window.rs
+msgid "PANIC SOLVED!"
+msgstr "PANIKA ZAŽEHNANÁ!"
+
+#: src/window.rs
 msgid "PERFECT CLEAR!"
 msgstr "ČISTÝ STÔL!"
 
@@ -123,6 +205,11 @@ msgstr "ČISTÝ STÔL!"
 #, rust-format
 msgid "LEVEL {level}!"
 msgstr "ÚROVEŇ {level}!"
+
+#: src/window.rs
+#, rust-format
+msgid "Achievement: {title}"
+msgstr "Úspech: {title}"
 
 #: src/window.rs
 msgid "New Best Score!"
@@ -145,6 +232,20 @@ msgid "Game over. Score {score}"
 msgstr "Koniec hry. Skóre {score}"
 
 #: src/window.rs
+#, rust-format
+msgid ""
+"Daily Challenge {date}\n"
+"Best today: {score}"
+msgstr ""
+"Denná výzva {date}\n"
+"Dnešné najlepšie: {score}"
+
+#: src/window.rs
+#, rust-format
+msgid "Best today: {score}"
+msgstr "Dnešné najlepšie: {score}"
+
+#: src/window.rs
 msgid "Exit Game?"
 msgstr "Ukončiť hru?"
 
@@ -164,6 +265,34 @@ msgstr "_Áno"
 #: src/window.rs
 msgid "Top 5 Scores"
 msgstr "5 najlepších skóre"
+
+#: src/window.rs
+msgid "Achieved"
+msgstr "Splnené"
+
+#: src/window.rs
+msgid "Not achieved yet"
+msgstr "Zatiaľ nesplnené"
+
+#: src/window.rs
+msgid "Kernel Panic"
+msgstr "Kernel Panic"
+
+#: src/window.rs
+msgid ""
+"From level 2, a gray row with one gap pushes the board up now and then. "
+"Clearing it pays 500 points for each level."
+msgstr ""
+"Od úrovne 2 občas sivý rad s jednou medzerou vytlačí plochu nahor. Za jeho "
+"zmazanie je 500 bodov za každú úroveň."
+
+#: src/window.rs
+msgid ""
+"Complete a line with four or more blocks of one distribution to trigger its "
+"power."
+msgstr ""
+"Zmažte rad so štyrmi a viacerými kockami jednej distribúcie a spustíte jej "
+"silu."
 
 #: src/window.rs
 msgid "Copy Image"
@@ -225,6 +354,69 @@ msgstr "Ukončenie"
 #: src/window.rs
 msgid "Esc"
 msgstr "Esc"
+
+#. Translators: Ubuntu's power, after its Long Term Support releases.
+#: src/window.rs
+msgid "LTS"
+msgstr "LTS"
+
+#: src/window.rs
+msgid "The combo survives one piece that clears nothing"
+msgstr "Kombo prežije jeden dielik, ktorý nezmaže žiadny rad"
+
+#. Translators: Debian's power, after its fame.
+#: src/window.rs
+msgid "Stability"
+msgstr "Stabilita"
+
+#: src/window.rs
+msgid "Pieces fall at half speed for 10 seconds"
+msgstr "Dieliky padajú 10 sekúnd polovičnou rýchlosťou"
+
+#. Translators: Fedora's power, after software too new to be tested.
+#: src/window.rs
+msgid "Bleeding Edge"
+msgstr "Bleeding Edge"
+
+#: src/window.rs
+msgid "The next lines are worth double"
+msgstr "Ďalšie rady majú dvojnásobnú hodnotu"
+
+#. Translators: Arch's power, after the way it is updated.
+#: src/window.rs
+msgid "Rolling Release"
+msgstr "Rolling release"
+
+#: src/window.rs
+msgid "Swaps the next piece for another"
+msgstr "Vymení ďalší dielik za iný"
+
+#. Translators: Linux Mint's power, a play on the fresh taste of mint.
+#: src/window.rs
+msgid "Fresh Mint"
+msgstr "Svieža mäta"
+
+#: src/window.rs
+msgid "The bottom row goes away"
+msgstr "Spodný rad zmizne"
+
+#. Translators: openSUSE's power, after the animal of its logo.
+#: src/window.rs
+msgid "Chameleon"
+msgstr "Chameleón"
+
+#: src/window.rs
+msgid "The next piece turns into the BigLinux cross"
+msgstr "Ďalší dielik sa zmení na kríž BigLinuxu"
+
+#. Translators: what the BigLinux cross does, a play on its name.
+#: src/window.rs
+msgid "Big Bang"
+msgstr "Veľký tresk"
+
+#: src/window.rs
+msgid "Any line it completes blows up the blocks around it"
+msgstr "Každý rad, ktorý doplní, vyhodí do vzduchu kocky okolo"
 
 #: src/window.rs
 msgid "Powered by BigCommunity"

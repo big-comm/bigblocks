@@ -16,8 +16,14 @@ const EDGE: gdk::RGBA = gdk::RGBA::new(0.04, 0.055, 0.153, 1.0);
 const MIDDLE: gdk::RGBA = gdk::RGBA::new(0.082, 0.098, 0.2, 1.0);
 const DIMMED: gdk::RGBA = gdk::RGBA::new(1.0, 1.0, 1.0, 0.6);
 
-/// Paints the board beside the results. `rank` is the place the score earned, in words.
-pub fn render(board: &Board, game: &Game, rank: Option<&str>) -> Option<gdk::Texture> {
+/// Paints the board beside the results. `rank` is the place the score earned, in words,
+/// and `daily` the date of a Daily Challenge.
+pub fn render(
+    board: &Board,
+    game: &Game,
+    rank: Option<&str>,
+    daily: Option<&str>,
+) -> Option<gdk::Texture> {
     let snapshot = gtk::Snapshot::new();
     let bounds = graphene::Rect::new(0.0, 0.0, CARD_WIDTH, CARD_HEIGHT);
     snapshot.append_linear_gradient(
@@ -71,14 +77,11 @@ pub fn render(board: &Board, game: &Game, rank: Option<&str>) -> Option<gdk::Tex
         );
     }
     let bottom = MARGIN + (HEIGHT as i32 * CELL) as f32;
-    write(
-        "communitybig.org",
-        24.0,
-        &DIMMED,
-        left,
-        bottom - 30.0,
-        width,
+    let origin = daily.map_or_else(
+        || "communitybig.org".to_owned(),
+        |date| format!("{} {date} · communitybig.org", tr("Daily Challenge")),
     );
+    write(&origin, 24.0, &DIMMED, left, bottom - 30.0, width);
 
     let renderer = board.native()?.renderer()?;
     Some(renderer.render_texture(snapshot.to_node()?, Some(&bounds)))
